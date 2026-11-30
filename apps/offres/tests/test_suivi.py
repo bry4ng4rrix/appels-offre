@@ -14,6 +14,8 @@ from django.utils import timezone
 
 from apps.offres.auth import empreinte, engendrer
 from apps.offres.models import PRESUMEE_CLOSE_JOURS, CleApi, Offre, Suivi
+from apps.offres.requetes import annoter
+from apps.offres.tests.outils import ids_filtres, poster_json
 
 
 class SuiviTests(TestCase):
@@ -26,60 +28,50 @@ class SuiviTests(TestCase):
             pertinent=True, nature="marche", secteur="informatique",
             date_ajout=maintenant, date_maj=maintenant)
 
+    def decider(self, corps):
+        return poster_json(self.client, reverse("api-v1-admin-decision", args=[self.offre.pk]), corps)
+
     def test_une_decision_est_enregistree(self):
-        reponse = self.client.post(
-            reverse("web-decider", args=[self.offre.pk]),
-            {"statut": Suivi.CANDIDATURE, "note": "dossier depose le 4"})
-        self.assertEqual(reponse.status_code, 302)
+        reponse = self.decider({"statut": Suivi.CANDIDATURE, "note": "dossier depose le 4"})
+        self.assertEqual(reponse.status_code, 201)
         suivi = Suivi.objects.get(offre_id=self.offre.pk)
         self.assertEqual(suivi.statut, Suivi.CANDIDATURE)
         self.assertEqual(suivi.note, "dossier depose le 4")
         self.assertEqual(suivi.decide_par, self.utilisateur)
 
     def test_une_seconde_decision_remplace_la_premiere(self):
-        url = reverse("web-decider", args=[self.offre.pk])
-        self.client.post(url, {"statut": Suivi.A_ETUDIER})
-        self.client.post(url, {"statut": Suivi.GAGNE, "note": "signe"})
+        self.decider({"statut": Suivi.A_ETUDIER})
+        self.assertEqual(self.decider({"statut": Suivi.GAGNE, "note": "signe"}).status_code, 200)
         self.assertEqual(Suivi.objects.filter(offre_id=self.offre.pk).count(), 1)
         self.assertEqual(Suivi.objects.get(offre_id=self.offre.pk).statut, Suivi.GAGNE)
 
     def test_un_get_ne_decide_rien(self):
         # Un prechargement de navigateur ou un robot ne doit pas pouvoir
         # changer l'etat commercial d'une offre.
-        reponse = self.client.get(reverse("web-decider", args=[self.offre.pk]))
+        reponse = self.client.get(reverse("api-v1-admin-decision", args=[self.offre.pk]))
         self.assertEqual(reponse.status_code, 405)
         self.assertFalse(Suivi.objects.exists())
 
     def test_un_statut_inconnu_est_refuse(self):
-        self.client.post(reverse("web-decider", args=[self.offre.pk]),
-                         {"statut": "invente"})
+        self.assertEqual(self.decider({"statut": "invente"}).status_code, 400)
         self.assertFalse(Suivi.objects.exists())
 
     def test_la_route_decider_n_est_pas_avalee_par_la_fiche(self):
         # <path:> accepte les barres obliques : si l'ordre des routes etait
         # inverse, cette URL rendrait la fiche d'une offre "essai-1/decider".
-        resolue = reverse("web-decider", args=[self.offre.pk])
-        self.assertTrue(resolue.endswith("/decider/"))
+        resolue = reverse("api-v1-admin-decision", args=[self.offre.pk])
+        self.assertTrue(resolue.endswith("/decision/"))
         self.assertEqual(self.client.get(resolue).status_code, 405)
 
     def test_le_suivi_survit_a_un_re_tri_de_l_offre(self):
         # db.enregistrer reecrit la ligne d'offres a chaque re-tri. Le suivi
         # vit dans une autre table, precisement pour ne pas etre efface.
-        self.client.post(reverse("web-decider", args=[self.offre.pk]),
-                         {"statut": Suivi.CANDIDATURE})
+        self.decider({"statut": Suivi.CANDIDATURE})
         Offre.objects.filter(pk=self.offre.pk).update(
             pertinent=False, secteur="autre", categorie="Non pertinent")
         self.assertEqual(Suivi.objects.get(offre_id=self.offre.pk).statut,
                          Suivi.CANDIDATURE)
 
-    def test_l_entonnoir_compte_les_etapes(self):
-        reponse = self.client.get(reverse("web-suivi"))
-        self.assertEqual(reponse.status_code, 302)
-        self.assertEqual(reponse.url, reverse("web-liste"))
-
-    def test_la_page_est_ouverte_sans_compte(self):
-        self.client.logout()
-        self.assertEqual(self.client.get(reverse("web-suivi")).status_code, 302)
 
 
 class PresomptionClotureTests(TestCase):
@@ -123,8 +115,7 @@ class PresomptionClotureTests(TestCase):
         # Cette classe vérifie les règles d'actionnabilité, indépendamment du
         # nouvel affichage général qui exclut aussi les offres clôturées.
         params.setdefault("etat", "actionnables")
-        reponse = self.client.get(reverse("web-liste"), params)
-        return {o.id for o in reponse.context["page"].object_list}
+        return ids_filtres(**params)
 
     def test_une_offre_sans_date_recente_reste_actionnable(self):
         assert self.recente.id in self._ids()
@@ -159,9 +150,9 @@ class PresomptionClotureTests(TestCase):
         assert self.publication_fraiche.id in self._ids()
 
     def test_l_ecran_dit_pourquoi_et_depuis_quand(self):
-        reponse = self.client.get(reverse("web-detail", args=[self.ancienne.id]))
-        assert reponse.context["offre"].etat_echeance == "presumee"
-        assert reponse.context["offre"].jours >= PRESUMEE_CLOSE_JOURS
+        offre = annoter(Offre.objects.get(pk=self.ancienne.id))
+        assert offre.etat_echeance == "presumee"
+        assert offre.jours >= PRESUMEE_CLOSE_JOURS
 
     def test_l_api_applique_la_meme_regle_que_l_ecran(self):
         """Sans cela, n8n et le site public proposeraient des offres que
@@ -214,8 +205,7 @@ class LienRetireTests(TestCase):
         self.jamais_vue = offre("lien-jamais-verifie", None)
 
     def _ids(self, **params):
-        reponse = self.client.get(reverse("web-liste"), params)
-        return {o.id for o in reponse.context["page"].object_list}
+        return ids_filtres(**params)
 
     def test_une_offre_retiree_sort_des_actionnables(self):
         actionnables = self._ids()
@@ -270,9 +260,9 @@ class EcheanceManuelleTests(TestCase):
             date_ajout=maintenant, date_maj=maintenant)
 
     def test_la_saisie_ecrit_aux_deux_endroits(self):
-        reponse = self.client.post(reverse("web-dater", args=[self.offre.pk]),
-                                   {"echeance": "2026-10-15"})
-        self.assertEqual(reponse.status_code, 302)
+        reponse = poster_json(self.client, reverse("api-v1-admin-echeance", args=[self.offre.pk]),
+                              {"echeance": "2026-10-15"})
+        self.assertEqual(reponse.status_code, 200)
         self.offre.refresh_from_db()
         self.assertEqual(str(self.offre.date_limite), "2026-10-15")
         suivi = Suivi.objects.get(offre_id=self.offre.pk)
@@ -281,20 +271,12 @@ class EcheanceManuelleTests(TestCase):
         self.assertIsNotNone(suivi.echeance_saisie_le)
 
     def test_une_date_illisible_est_refusee(self):
-        self.client.post(reverse("web-dater", args=[self.offre.pk]),
-                         {"echeance": "15/10/2026"})
+        poster_json(self.client, reverse("api-v1-admin-echeance", args=[self.offre.pk]),
+                    {"echeance": "15/10/2026"})
         self.offre.refresh_from_db()
         self.assertIsNone(self.offre.date_limite)
         self.assertFalse(Suivi.objects.filter(offre_id=self.offre.pk).exists())
 
     def test_un_get_ne_date_rien(self):
-        reponse = self.client.get(reverse("web-dater", args=[self.offre.pk]))
+        reponse = self.client.get(reverse("api-v1-admin-echeance", args=[self.offre.pk]))
         self.assertEqual(reponse.status_code, 405)
-
-    def test_ancienne_file_a_dater_redirige_vers_les_offres(self):
-        reponse = self.client.get(reverse("web-a-dater"))
-        self.assertEqual(reponse.status_code, 302)
-        self.assertEqual(reponse.url, reverse("web-liste"))
-        reponse_bm = self.client.get(reverse("web-a-dater-bm"))
-        self.assertEqual(reponse_bm.status_code, 302)
-        self.assertEqual(reponse_bm.url, reverse("web-liste"))

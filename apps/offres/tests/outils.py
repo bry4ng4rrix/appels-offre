@@ -30,3 +30,19 @@ class AvecAdmin(TestCase):
     def setUp(self):
         super().setUp()
         self.admin = connecter(self.client)
+
+
+def ids_filtres(**params) -> set:
+    """Les offres que retient la selection de la liste (requetes.filtrer, celle de l'API),
+    dans l'ordre et la taille de sa premiere page."""
+    from django.test import RequestFactory
+
+    from apps.offres.requetes import PAR_PAGE, filtrer
+    lot, _ = filtrer(RequestFactory().get("/", params))
+    return set(lot.order_by("date_limite", "-date_ajout").values_list("id", flat=True)[:PAR_PAGE])
+
+
+def poster_json(client, url, corps):
+    """POST JSON avec la session du client de test (SessionAuthentication de l'API)."""
+    import json
+    return client.post(url, json.dumps(corps), content_type="application/json")

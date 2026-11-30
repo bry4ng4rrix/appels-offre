@@ -10,16 +10,18 @@ donnees du pipeline. Le modele Offre etant `managed = False`, sa table y est
 posee par config.test_runner.
 """
 
+import json
 from datetime import timedelta
 
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from apps.offres.services import geo
 from apps.offres.auth import empreinte, engendrer
 from apps.offres.models import CleApi, Offre, Pays, Suivi
-from apps.offres.tests.outils import connecter
+from apps.offres.requetes import annoter
+from apps.offres.tests.outils import ids_filtres, poster_json
 
 #: Toutes les routes de l'API. Une nouvelle ajoutee sans decorateur serait
 #: publique sans que rien ne le signale : la liste est donc verifiee ici,
@@ -482,16 +484,13 @@ class ApiFermeeSansCle(TestCase):
         self.assertIn("cle_api", reponse.json()["erreur"])
 
 
-class InterfaceWeb(TestCase):
-    """L'interface HTML : session, pas jeton.
+class SelectionDeLaListe(TestCase):
+    """Les regles de la liste des offres (requetes.filtrer, celle de /api/v1/offres/).
 
-    Elle s'adresse a une personne devant un navigateur. Un jeton d'API
-    n'aurait aucun sens ici, il faudrait le coller dans un en-tete a chaque
-    page.
+    L'ecran est le frontend Next.js : Django ne sert plus de pages, son adresse y renvoie.
     """
 
     def setUp(self):
-        self.utilisateur = User.objects.create_user("testeur", password="mot-de-passe-de-test")
         Offre.objects.create(
             id="conservation-abc", source="conservation",
             titre="Biodiversity Hotspots Global Platform: Website Design",
@@ -517,51 +516,30 @@ class InterfaceWeb(TestCase):
             raison="Hors perimetre", lien="https://exemple.org/c",
             date_ajout=timezone.now(), date_maj=timezone.now())
 
-    def connecter(self):
-        self.client.login(username="testeur", password="mot-de-passe-de-test")
+    # --- Plus de pages Django ---
 
-    # --- Acces ---
-
-    def test_un_visiteur_est_renvoye_a_la_connexion(self):
-        for url in ("/offres/", "/offre/conservation-abc/", "/exporter/"):
+    @override_settings(FRONTEND_URL="https://site.exemple.org")
+    def test_l_adresse_de_django_mene_au_frontend(self):
+        self.assertRedirects(self.client.get("/"), "https://site.exemple.org/", fetch_redirect_response=False)
+        # Les liens des anciens emails d'alerte.
+        self.assertRedirects(self.client.get("/offre/conservation-abc/"),
+                             "https://site.exemple.org/offres/conservation-abc", fetch_redirect_response=False)
+        for url in ("/offres/", "/profil/", "/comptes/login/", "/parametres/"):
             with self.subTest(url=url):
                 reponse = self.client.get(url)
-                self.assertEqual(reponse.status_code, 302)
-                self.assertTrue(reponse["Location"].startswith("/comptes/login/"))
-        self.assertEqual(self.client.get("/comptes/login/").status_code, 200)
-
-    def test_une_decision_sans_compte_est_refusee(self):
-        self.client.post("/offre/conservation-abc/decider/", {"statut": "candidature"})
-        self.assertFalse(Suivi.objects.filter(offre_id="conservation-abc").exists())
-
-    def test_une_decision_d_admin_garde_son_auteur(self):
-        self.utilisateur.is_staff = True
-        self.utilisateur.save()
-        self.connecter()
-        self.client.post("/offre/conservation-abc/decider/", {"statut": "candidature"})
-        suivi = Suivi.objects.get(offre_id="conservation-abc")
-        self.assertEqual((suivi.statut, suivi.decide_par), ("candidature", self.utilisateur))
+                self.assertEqual(reponse.status_code, 404)
+                self.assertIn("frontend", reponse.json()["erreur"])
+        self.assertIn("Disallow: /", self.client.get("/robots.txt").content.decode())
 
     # --- Liste ---
 
     def test_la_liste_montre_toute_la_base_par_defaut(self):
-        self.connecter()
-        reponse = self.client.get("/offres/")
-        self.assertEqual(reponse.status_code, 200)
-        self.assertContains(reponse, "Biodiversity Hotspots")
-        self.assertContains(reponse, "Software Developer")
-        self.assertContains(reponse, "Fourniture de ciment")
-        self.assertEqual(reponse.context["filtres"]["etat"], "toutes")
+        self.assertEqual(ids_filtres(), {"conservation-abc", "unjobnet-xyz", "bad-ecartee"})
 
     def test_les_actionnables_restent_accessibles_comme_filtre(self):
-        self.connecter()
-        reponse = self.client.get("/offres/?etat=actionnables")
-        self.assertContains(reponse, "Biodiversity Hotspots")
-        self.assertContains(reponse, "Software Developer")
-        self.assertNotContains(reponse, "Fourniture de ciment")
+        self.assertEqual(ids_filtres(etat="actionnables"), {"conservation-abc", "unjobnet-xyz"})
 
     def test_le_filtre_cloturees_regroupe_dates_passees_et_retraits_source(self):
-        self.connecter()
         aujourdhui = timezone.now().date()
         Offre.objects.create(
             id="offre-date-passee", source="test", titre="Échéance passée",
@@ -571,99 +549,36 @@ class InterfaceWeb(TestCase):
             id="offre-retiree", source="test", titre="Retirée par la source",
             date_limite=aujourdhui + timedelta(days=10), pertinent=True,
             lien_etat="close", lien="https://exemple.org/retiree")
-
-        base = self.client.get("/offres/")
-        self.assertNotContains(base, "Échéance passée")
-        self.assertNotContains(base, "Retirée par la source")
-
-        reponse = self.client.get("/offres/?etat=cloturees")
-        self.assertContains(reponse, "Échéance passée")
-        self.assertContains(reponse, "Retirée par la source")
-        self.assertNotContains(reponse, "Software Developer")
+        base = ids_filtres()
+        self.assertNotIn("offre-date-passee", base)
+        self.assertNotIn("offre-retiree", base)
+        cloturees = ids_filtres(etat="cloturees")
+        self.assertTrue({"offre-date-passee", "offre-retiree"} <= cloturees)
+        self.assertNotIn("unjobnet-xyz", cloturees)
 
     def test_le_filtre_de_nature_separe_marches_et_postes(self):
-        self.connecter()
-        marches = self.client.get("/offres/?nature=marche")
-        self.assertContains(marches, "Biodiversity Hotspots")
-        self.assertNotContains(marches, "Software Developer")
-        postes = self.client.get("/offres/?nature=emploi")
-        self.assertContains(postes, "Software Developer")
-        self.assertNotContains(postes, "Biodiversity Hotspots")
+        self.assertIn("conservation-abc", ids_filtres(nature="marche"))
+        self.assertNotIn("unjobnet-xyz", ids_filtres(nature="marche"))
+        self.assertEqual(ids_filtres(nature="emploi"), {"unjobnet-xyz"})
 
     def test_les_ecartees_sont_accessibles_a_la_demande(self):
-        self.connecter()
-        reponse = self.client.get("/offres/?etat=ecartees")
-        self.assertContains(reponse, "Fourniture de ciment")
-        self.assertNotContains(reponse, "Biodiversity Hotspots")
+        self.assertEqual(ids_filtres(etat="ecartees"), {"bad-ecartee"})
 
     def test_la_recherche_porte_sur_plusieurs_champs(self):
-        self.connecter()
-        self.assertContains(self.client.get("/offres/?q=Biodiversity"), "Biodiversity Hotspots")
-        self.assertContains(self.client.get("/offres/?q=PNUD"), "Software Developer")
-        self.assertContains(self.client.get("/offres/?q=developpement"), "Biodiversity Hotspots")
-
-    def test_une_recherche_infructueuse_le_dit(self):
-        self.connecter()
-        reponse = self.client.get("/offres/?q=zzzzintrouvable")
-        self.assertContains(reponse, "Aucune offre")
-
-    def test_les_compteurs_suivent_la_selection(self):
-        """Ils decrivent ce que l'on regarde, pas toute la base."""
-        self.connecter()
-        tout = self.client.get("/offres/").context["compte"]
-        self.assertEqual(tout["total"], 3)
-        self.assertEqual(tout["informatique"], 2)
-        filtre = self.client.get("/offres/?nature=marche").context["compte"]
-        self.assertEqual(filtre["total"], 2)
+        self.assertEqual(ids_filtres(q="Biodiversity"), {"conservation-abc"})
+        self.assertEqual(ids_filtres(q="PNUD"), {"unjobnet-xyz"})
+        self.assertEqual(ids_filtres(q="developpement"), {"conservation-abc"})
+        self.assertEqual(ids_filtres(q="zzzzintrouvable"), set())
 
     # --- Echeances ---
 
     def test_l_echeance_proche_est_signalee(self):
-        self.connecter()
-        offres = {o.id: o for o in self.client.get("/offres/").context["page"]}
-        self.assertEqual(offres["unjobnet-xyz"].etat_echeance, "urgente")
-        self.assertEqual(offres["conservation-abc"].etat_echeance, "proche")
-
-    def test_les_barres_reprennent_les_etats_et_leurs_couleurs(self):
-        self.connecter()
-        page = self.client.get("/offres/")
-        self.assertContains(page, "bg-amber-500")  # échéance proche
-        self.assertContains(page, "bg-red-500")  # échéance urgente
-        Offre.objects.create(
-            id="offre-lointaine", source="test", titre="Offre lointaine",
-            date_limite=timezone.now().date() + timedelta(days=22),
-            pertinent=True, lien="https://exemple.org/lointaine")
-        page = self.client.get("/offres/")
-        self.assertContains(page, "bg-emerald-500")
-
-        Offre.objects.create(
-            id="offre-expiree", source="test", titre="Offre expirée",
-            date_limite=timezone.now().date() - timedelta(days=1),
-            date_publication=timezone.now().date() - timedelta(days=30),
-            pertinent=True, lien="https://exemple.org/expiree")
-        page = self.client.get("/offres/?etat=cloturees")
-        self.assertContains(page, "bg-red-700")
+        self.assertEqual(annoter(Offre.objects.get(pk="unjobnet-xyz")).etat_echeance, "urgente")
+        self.assertEqual(annoter(Offre.objects.get(pk="conservation-abc")).etat_echeance, "proche")
 
     def test_une_offre_sans_echeance_reste_actionnable(self):
         """Toute la source BAD est dans ce cas : la date est dans le PDF."""
-        self.connecter()
-        reponse = self.client.get("/offres/?etat=ecartees")
-        offre = reponse.context["page"][0]
-        self.assertEqual(offre.etat_echeance, "inconnue")
-
-    # --- Fiche ---
-
-    def test_la_fiche_montre_le_verdict_et_le_lien(self):
-        self.connecter()
-        reponse = self.client.get("/offre/conservation-abc/")
-        self.assertEqual(reponse.status_code, 200)
-        self.assertContains(reponse, "Developpement de plateforme")
-        self.assertContains(reponse, "/offre/conservation-abc/consulter/")  # le lien passe par le compteur
-        self.assertContains(reponse, "Retenue")
-
-    def test_une_fiche_inexistante_rend_404(self):
-        self.connecter()
-        self.assertEqual(self.client.get("/offre/nexiste-pas/").status_code, 404)
+        self.assertEqual(annoter(Offre.objects.get(pk="bad-ecartee")).etat_echeance, "inconnue")
 
 
 class Regions(TestCase):
@@ -730,7 +645,6 @@ class Regions(TestCase):
 class FiltreRegion(TestCase):
 
     def setUp(self):
-        self.utilisateur = User.objects.create_user("testeur", password="mdp-de-test")
         for oid, pays in [("a", "Madagascar"), ("b", "La Réunion (France)"),
                           ("c", "Nairobi"), ("d", "")]:
             Offre.objects.create(
@@ -739,55 +653,29 @@ class FiltreRegion(TestCase):
                 secteur="informatique", categorie="c", raison="r",
                 lien="https://exemple.org",
                 date_ajout=timezone.now(), date_maj=timezone.now())
-        self.client.login(username="testeur", password="mdp-de-test")
 
     def test_le_filtre_ne_retient_que_la_region_demandee(self):
-        reponse = self.client.get("/offres/?region=madagascar")
-        titres = [o.titre for o in reponse.context["page"]]
-        self.assertEqual(titres, ["Offre a"])
+        self.assertEqual(ids_filtres(region="madagascar"), {"a"})
 
     def test_l_ocean_indien_et_madagascar_sont_distincts(self):
         """Madagascar a sa propre region : c'est le marche domestique."""
-        oi = [o.titre for o in self.client.get("/offres/?region=ocean-indien").context["page"]]
-        self.assertEqual(oi, ["Offre b"])
+        self.assertEqual(ids_filtres(region="ocean-indien"), {"b"})
 
     def test_un_lieu_vide_tombe_en_region_inconnue(self):
-        r = [o.titre for o in self.client.get("/offres/?region=inconnue").context["page"]]
-        self.assertEqual(r, ["Offre d"])
+        self.assertEqual(ids_filtres(region="inconnue"), {"d"})
 
     def test_une_region_inventee_ne_filtre_rien(self):
         """Mieux vaut tout montrer qu'une page vide sans explication."""
-        reponse = self.client.get("/offres/?region=atlantide")
-        self.assertEqual(len(reponse.context["page"]), 4)
+        self.assertEqual(len(ids_filtres(region="atlantide")), 4)
 
     def test_le_filtre_par_lieu_exact_fonctionne(self):
         """C'est ce que la carte passe quand on clique un point : elle
         designe un lieu precis, pas une region."""
-        reponse = self.client.get("/offres/?lieu=Madagascar")
-        titres = [o.titre for o in reponse.context["page"]]
-        self.assertEqual(titres, ["Offre a"])
-
-    def test_le_lieu_filtre_est_annonce_et_retirable(self):
-        """Le lieu n'a pas de selecteur dans le formulaire : sans bandeau, on
-        ne comprendrait pas pourquoi la liste est courte."""
-        reponse = self.client.get("/offres/?lieu=Madagascar&nature=marche")
-        self.assertContains(reponse, "Madagascar")
-        self.assertContains(reponse, "retirer ce filtre")
-        # Le lien de retrait garde les autres filtres et perd le lieu.
-        sans = reponse.context["parametres_sans_lieu"]
-        self.assertIn("nature=marche", sans)
-        self.assertNotIn("lieu=", sans)
+        self.assertEqual(ids_filtres(lieu="Madagascar"), {"a"})
 
     def test_un_lieu_a_parentheses_et_accents_se_filtre(self):
         """"La Réunion (France)" doit survivre a l'aller-retour dans l'URL."""
-        reponse = self.client.get("/offres/", {"lieu": "La Réunion (France)"})
-        titres = [o.titre for o in reponse.context["page"]]
-        self.assertEqual(titres, ["Offre b"])
-
-    def test_la_colonne_apparait_dans_la_page(self):
-        reponse = self.client.get("/offres/")
-        self.assertContains(reponse, "Région")
-        self.assertContains(reponse, "reg-madagascar")
+        self.assertEqual(ids_filtres(lieu="La Réunion (France)"), {"b"})
 
 
 class Carte(TestCase):
@@ -810,17 +698,12 @@ class Carte(TestCase):
         self.client.login(username="testeur", password="mdp-de-test")
 
     def points(self, requete=""):
-        return self.client.get("/carte/points/" + requete).json()
+        return self.client.get("/api/v1/carte/points/" + requete).json()
 
     def test_les_points_complets_exigent_une_session(self):
         self.client.logout()
-        for url in ("/carte/points/",):  # /carte/ est publique : voir test_vitrine
-            with self.subTest(url=url):
-                self.assertEqual(self.client.get(url).status_code, 302)
+        self.assertEqual(self.client.get("/api/v1/carte/points/").status_code, 401)
 
-    def test_toute_la_base_est_affichee_par_defaut(self):
-        reponse = self.client.get("/carte/")
-        self.assertEqual(reponse.context["filtres"]["etat"], "toutes")
 
     def test_les_offres_sont_regroupees_par_lieu(self):
         d = self.points()
@@ -858,95 +741,6 @@ class Carte(TestCase):
     def test_les_points_sont_ordonnes_du_plus_gros_au_plus_petit(self):
         totaux = [p["total"] for p in self.points()["points"]]
         self.assertEqual(totaux, sorted(totaux, reverse=True))
-
-    def test_la_page_ne_fait_aucun_appel_externe(self):
-        """Le fond de carte est embarque : la page doit fonctionner hors ligne.
-
-        La version precedente chargeait Leaflet et les tuiles OpenStreetMap.
-        Sans reseau, la carte etait vide -- c'est la panne qui a motive ce
-        changement.
-        """
-        page = self.client.get("/carte/").content.decode("utf-8")
-        # Les seuls "http://" toleres sont des IDENTIFIANTS d'espace de noms
-        # XML. Ce sont des chaines conventionnelles, jamais telechargees : un
-        # navigateur hors ligne les traite exactement pareil.
-        reste = page
-        # Tailwind et HTMX viennent d'un CDN, a version epinglee (instructions.md) :
-        # ce sont les seules exceptions, le fond de carte reste embarque.
-        for espace_de_noms in ("http://www.w3.org/2000/svg",
-                               "http://www.w3.org/1999/xlink",
-                               "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js",
-                               "https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js",
-                               # Lien du pied de page : suivi au clic, jamais charge.
-                               'href="https://labeltechnology.mg"'):
-            reste = reste.replace(espace_de_noms, "")
-        self.assertNotIn("http://", reste)
-        self.assertNotIn("https://", reste)
-        self.assertNotIn("leaflet", page.lower())
-
-    def test_le_fond_de_carte_est_present(self):
-        page = self.client.get("/carte/").content.decode("utf-8")
-        self.assertIn('id="continents"', page)
-        self.assertIn('viewBox="0 0 2000 800"', page)
-        # 177 pays dans Natural Earth 110m ; en perdre signalerait un fond
-        # tronque.
-        self.assertGreater(page.count("<path d="), 150)
-
-    def test_chaque_point_est_un_lien_vers_ses_offres(self):
-        """Cliquer un point doit OUVRIR la liste du lieu, pas une fiche.
-
-        La version precedente montrait trois exemples et s'arretait la : un
-        cul-de-sac. Le lien est un <a> SVG, donc ouvrable dans un onglet et
-        atteignable au clavier sans qu'on ait a le reimplementer.
-        """
-        page = self.client.get("/carte/").content.decode("utf-8")
-        self.assertIn('createElementNS(SVG, "a")', page)
-        self.assertIn("lienListe", page)
-        # La fiche intermediaire ne doit plus exister.
-        self.assertNotIn("montrerFiche", page)
-        self.assertNotIn("fiche-lieu", page)
-
-    def test_le_pointeur_n_est_capture_qu_apres_un_deplacement(self):
-        """Le clic doit atteindre le lien du point.
-
-        La premiere version appelait setPointerCapture des le pointerdown.
-        Tous les evenements etaient alors detournes vers le <svg> et le clic
-        n'atteignait jamais le <a> : la page ne s'ouvrait pas. La capture
-        n'a desormais lieu qu'une fois le deplacement avere, au-dela d'un
-        seuil de quelques pixels.
-        """
-        page = self.client.get("/carte/").content.decode("utf-8")
-        debut = page.index('addEventListener("pointerdown"')
-        fin = page.index('addEventListener("pointermove"')
-        self.assertNotIn("setPointerCapture", page[debut:fin],
-                         "le pointeur est capture des l'appui")
-        self.assertIn("SEUIL_GLISSE", page)
-
-    def test_le_lien_est_pose_sous_les_deux_formes(self):
-        """href pour SVG 2, xlink:href pour les moteurs anciens. Un lien mort
-        ne se voit pas, il ne fait simplement rien."""
-        page = self.client.get("/carte/").content.decode("utf-8")
-        self.assertIn('setAttribute("href", url)', page)
-        self.assertIn("xlink:href", page)
-
-    def test_le_lien_reprend_les_filtres_courants(self):
-        """Cliquer un point ne doit pas elargir en douce ce qu'on regardait."""
-        page = self.client.get("/carte/?nature=marche").content.decode("utf-8")
-        self.assertIn("nature=marche", page)
-        self.assertIn("FILTRES_COURANTS", page)
-
-    def test_l_infobulle_ne_porte_que_trois_exemples(self):
-        """Au-dela, elle deviendrait une page."""
-        for i in range(6):
-            Offre.objects.create(
-                id=f"extra{i}", source="test", titre=f"Extra {i}",
-                organisation="O", pays="Madagascar", date_limite=None,
-                pertinent=True, nature="marche", secteur="informatique",
-                categorie="c", raison="r", lien="https://exemple.org",
-                date_ajout=timezone.now(), date_maj=timezone.now())
-        lieux = {p["lieu"]: p for p in self.points()["points"]}
-        self.assertEqual(len(lieux["Madagascar"]["exemples"]), 3)
-        self.assertEqual(lieux["Madagascar"]["total"], 8)
 
 
 class Coordonnees(TestCase):
@@ -1008,7 +802,6 @@ class FiltreSecteur(TestCase):
     """
 
     def setUp(self):
-        User.objects.create_user("testeur", password="mdp-de-test")
         for oid, secteur in [("i", "informatique"), ("c", "construction"),
                              ("a", "agriculture"), ("e", "eau"),
                              ("v", "environnement")]:
@@ -1018,66 +811,33 @@ class FiltreSecteur(TestCase):
                 nature="marche", secteur=secteur, categorie="c", raison="r",
                 lien="https://exemple.org",
                 date_ajout=timezone.now(), date_maj=timezone.now())
-        self.client.login(username="testeur", password="mdp-de-test")
 
     def test_chaque_secteur_se_filtre(self):
-        for secteur, attendu in [("informatique", "Offre i"),
-                                 ("construction", "Offre c"),
-                                 ("agriculture", "Offre a"),
-                                 ("eau", "Offre e"),
-                                 ("environnement", "Offre v")]:
+        for secteur, attendu in [("informatique", "i"), ("construction", "c"),
+                                 ("agriculture", "a"), ("eau", "e"),
+                                 ("environnement", "v")]:
             with self.subTest(secteur=secteur):
-                page = self.client.get(f"/offres/?secteur={secteur}").context["page"]
-                self.assertEqual([o.titre for o in page], [attendu])
+                self.assertEqual(ids_filtres(secteur=secteur), {attendu})
 
     def test_sans_filtre_les_cinq_sont_la(self):
-        page = self.client.get("/offres/").context["page"]
-        self.assertEqual(len(page), 5)
+        self.assertEqual(len(ids_filtres()), 5)
 
     def test_le_secteur_autre_n_est_pas_propose(self):
         """Une offre "autre" n'est jamais pertinente : l'exposer au filtre
         ferait croire a une categorie consultable."""
-        page = self.client.get("/offres/").content.decode("utf-8")
-        self.assertIn('value="informatique"', page)
-        self.assertNotIn('value="autre"', page)
+        from apps.offres.requetes import secteurs_disponibles
+        codes = [c for c, _ in secteurs_disponibles()]
+        self.assertIn("informatique", codes)
+        self.assertNotIn("autre", codes)
 
     def test_un_secteur_inconnu_ne_filtre_rien(self):
-        page = self.client.get("/offres/?secteur=peche-a-la-ligne").context["page"]
-        self.assertEqual(len(page), 5)
-
-    def test_les_compteurs_suivent_les_secteurs(self):
-        compte = self.client.get("/offres/").context["compte"]
-        for code in ("informatique", "construction", "agriculture",
-                     "eau", "environnement"):
-            with self.subTest(secteur=code):
-                self.assertEqual(compte[code], 1)
-
-    def test_les_secteurs_sont_declares_une_seule_fois(self):
-        """Le filtre, les compteurs et le gabarit lisent la meme liste.
-
-        En dupliquer une seconde ferait qu'un sixieme secteur apparaitrait
-        dans le selecteur sans compteur, ou l'inverse.
-        """
-        from apps.offres.requetes import secteurs_disponibles
-        reponse = self.client.get("/offres/")
-        attendus = [c for c, _ in secteurs_disponibles()]
-        self.assertEqual([c for c, _, _ in reponse.context["compteurs"]],
-                         attendus)
-        for code, libelle in secteurs_disponibles():
-            with self.subTest(secteur=code):
-                self.assertContains(reponse, f'value="{code}"')
-
-    def test_la_colonne_secteur_apparait(self):
-        page = self.client.get("/offres/").content.decode("utf-8")
-        self.assertIn("Secteur", page)
-        self.assertIn("sect-construction", page)
+        self.assertEqual(len(ids_filtres(secteur="peche-a-la-ligne")), 5)
 
 
 class FiltrePeriode(TestCase):
     """La période filtre les dates limites avec deux bornes inclusives."""
 
     def setUp(self):
-        connecter(self.client, admin=False)
         aujourd_hui = timezone.now().date()
         for identifiant, jours in (("hier", -1), ("bientot", 3), ("plus-tard", 14)):
             Offre.objects.create(
@@ -1087,19 +847,14 @@ class FiltrePeriode(TestCase):
 
     def test_le_filtre_de_de_a_inclut_les_deux_bornes(self):
         aujourd_hui = timezone.now().date()
-        reponse = self.client.get("/offres/", {
-            "etat": "toutes",
-            "date_de": (aujourd_hui + timedelta(days=3)).isoformat(),
-            "date_a": (aujourd_hui + timedelta(days=14)).isoformat(),
-        })
-        self.assertEqual(
-            {offre.id for offre in reponse.context["page"]},
-            {"bientot", "plus-tard"})
+        self.assertEqual(ids_filtres(etat="toutes",
+                                     date_de=(aujourd_hui + timedelta(days=3)).isoformat(),
+                                     date_a=(aujourd_hui + timedelta(days=14)).isoformat()),
+                         {"bientot", "plus-tard"})
 
     def test_une_date_mal_formee_ne_fait_pas_planter_la_recherche(self):
-        reponse = self.client.get("/offres/?etat=toutes&date_de=pas-une-date")
-        self.assertEqual(reponse.status_code, 200)
-        self.assertEqual(reponse.context["filtres"]["date_de"], "pas-une-date")
+        # Date illisible : ignoree, la selection est celle sans date.
+        self.assertEqual(ids_filtres(etat="toutes", date_de="pas-une-date"), ids_filtres(etat="toutes"))
 
 
 class GestionPays(TestCase):
@@ -1119,32 +874,22 @@ class GestionPays(TestCase):
         self.client.login(username="testeur", password="mdp-de-test")
 
     def test_un_pays_filtre_toutes_ses_graphies_normalisees(self):
-        reponse = self.client.get("/offres/?pays=cote-d-ivoire")
-        self.assertEqual(
-            {offre.id for offre in reponse.context["page"]}, {"ci-fr", "ci-alt"})
-        self.assertContains(reponse, 'value="cote-d-ivoire"')
-        self.assertContains(self.client.get("/carte/"), 'value="cote-d-ivoire"')
+        self.assertEqual(ids_filtres(pays="cote-d-ivoire"), {"ci-fr", "ci-alt"})
 
     def test_pays_ajouter_renommer_desactiver_et_reactiver(self):
-        reponse = self.client.post("/parametres/pays/creer/", {"nom": "Rwanda"},
-                                   HTTP_HX_REQUEST="true")
+        self.assertEqual(poster_json(self.client, "/api/v1/admin/pays/", {"nom": "Rwanda"}).status_code, 201)
         rwanda = Pays.objects.get(code="rwanda")
-        self.assertContains(reponse, "Rwanda")
-
-        reponse = self.client.post(
-            f"/parametres/pays/{rwanda.pk}/modifier/", {"nom": "République du Rwanda"},
-            HTTP_HX_REQUEST="true")
+        self.client.patch(f"/api/v1/admin/pays/{rwanda.pk}/", json.dumps({"nom": "République du Rwanda"}),
+                          content_type="application/json")
         rwanda.refresh_from_db()
         self.assertEqual(rwanda.nom, "République du Rwanda")
-        self.assertIn("Les lieux", reponse["HX-Trigger"])
-
-        self.client.post(f"/parametres/pays/{rwanda.pk}/basculer/", HTTP_HX_REQUEST="true")
+        self.client.post(f"/api/v1/admin/pays/{rwanda.pk}/basculer/")
         rwanda.refresh_from_db()
         self.assertFalse(rwanda.actif)
-        self.client.post(f"/parametres/pays/{rwanda.pk}/basculer/", HTTP_HX_REQUEST="true")
+        self.client.post(f"/api/v1/admin/pays/{rwanda.pk}/basculer/")
         rwanda.refresh_from_db()
         self.assertTrue(rwanda.actif)
-        self.client.post(f"/parametres/pays/{rwanda.pk}/supprimer/", HTTP_HX_REQUEST="true")
+        self.client.delete(f"/api/v1/admin/pays/{rwanda.pk}/")
         rwanda.refresh_from_db()
         self.assertFalse(rwanda.actif)
 
@@ -1161,5 +906,4 @@ class GestionPays(TestCase):
         madagascar = Pays.objects.get(code="madagascar")
         madagascar.actif = False
         madagascar.save(update_fields=["actif"])
-        page = self.client.get("/offres/?pays=madagascar").context["page"]
-        self.assertEqual(list(page), [])
+        self.assertEqual(ids_filtres(pays="madagascar"), set())
