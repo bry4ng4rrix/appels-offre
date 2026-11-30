@@ -1,12 +1,12 @@
 """API applicative /api/v1/ pour les frontends Next.js et Flutter (Django REST Framework).
 
-Connexion : django-allauth headless, sous /_allauth/app/v1/ (spec : /_allauth/openapi.html).
+Connexion : django-allauth headless, sous /_allauth/app/v1/.
 La connexion rend `meta.session_token`, a presenter ensuite dans l'en-tete
 X-Session-Token. Un navigateur peut aussi utiliser /_allauth/browser/v1/ et le
 cookie de session, avec l'en-tete X-CSRFToken pour ecrire.
 
-Contrat exact : /api/v1/schema/ (OpenAPI 3), lisible dans /api/v1/docs/. Les
-clients TypeScript et Dart s'en generent (voir docs/API.md). Socle commun
+Contrat exact : /api/v1/schema/ (OpenAPI 3). Les clients TypeScript et Dart
+s'en generent (voir docs/API.md). Socle commun
 (authentification, droits, debit, pagination, erreurs) : api_drf.py. Formes des
 donnees : serializers.py. Aucune regle metier ici : filtres et echeances
 (requetes), credits (models.Consultation), profil (forms), administration

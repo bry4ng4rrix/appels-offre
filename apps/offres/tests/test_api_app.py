@@ -111,6 +111,19 @@ class Connexion(Api):
 
 class Contrat(Api):
 
+    @override_settings(DEBUG=True)
+    def test_les_interfaces_html_django_sont_absentes(self):
+        for url in ("/api/v1/docs/", "/_allauth/openapi.html"):
+            with self.subTest(url=url):
+                reponse = self.client.get(url)
+                self.assertEqual(reponse.status_code, 404)
+                self.assertEqual(reponse["Content-Type"], "application/json")
+
+    def test_l_admin_django_reste_accessible(self):
+        reponse = self.client.get("/admin/login/")
+        self.assertEqual(reponse.status_code, 200)
+        self.assertTrue(reponse["Content-Type"].startswith("text/html"))
+
     def test_schema_openapi_reserve_aux_admins_hors_debug(self):
         self.assertEqual(self.client.get("/api/v1/schema/").status_code, 401)
         self.connecter_appli("chef@exemple.org", admin=True)

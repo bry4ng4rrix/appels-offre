@@ -119,7 +119,7 @@ Ce fichier est généré depuis le schéma OpenAPI de l'API (`/api/v1/schema/`).
 | PUT | [`/api/v1/profil/preferences/`](#put-api-v1-profil-preferences) | Connecté |
 | PUT | [`/api/v1/profil/pro/`](#put-api-v1-profil-pro) | Connecté |
 | GET | [`/api/v1/reference/`](#get-api-v1-reference) | Public |
-| GET | `/api/v1/schema/`, `/api/v1/docs/` | Admin (public si DEBUG) |
+| GET | `/api/v1/schema/` | Admin (public si DEBUG) |
 | | **3. API publique** `/api/public/` | Public |
 | | **4. API machine** `/api/` | Clé machine |
 
@@ -127,8 +127,8 @@ Ce fichier est généré depuis le schéma OpenAPI de l'API (`/api/v1/schema/`).
 
 <a id="connexion"></a>
 Servie par django-allauth. Les applis (Next.js côté serveur, Flutter) utilisent le
-client `app` ; toutes les routes commencent par `/_allauth/app/v1/`. Le détail complet
-est dans `/_allauth/openapi.html`.
+client `app` ; toutes les routes commencent par `/_allauth/app/v1/`. Les routes sont
+détaillées dans [docs/API.md](./API.md) ; Django ne sert pas de documentation HTML.
 
 | Méthode | Route | Corps | Rôle |
 |---|---|---|---|

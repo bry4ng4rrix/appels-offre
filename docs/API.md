@@ -8,8 +8,7 @@ connexion passe par django-allauth en mode « headless », sous `/_allauth/`.
 | Quoi | Où |
 |---|---|
 | Schéma de l'API (OpenAPI 3) | `/api/v1/schema/` (YAML ; JSON avec `Accept: application/json`) |
-| Documentation interactive | `/api/v1/docs/` |
-| Schéma de la connexion (allauth) | `/_allauth/openapi.json`, lisible dans `/_allauth/openapi.html` |
+| Connexion allauth | Routes JSON sous `/_allauth/app/v1/` |
 
 En développement (`DEBUG=True`), le schéma est ouvert à tous. En production, il est
 réservé aux admins connectés, car il décrit aussi les routes d'administration.
@@ -60,7 +59,7 @@ La réponse contient `meta.session_token`. Envoyez-le ensuite dans l'en-tête
 | Inscription | `POST /_allauth/app/v1/auth/signup` `{"email", "password"}` (renvoie aussi un jeton) |
 | Session en cours | `GET /_allauth/app/v1/auth/session` |
 | Déconnexion | `DELETE /_allauth/app/v1/auth/session` |
-| Mot de passe oublié, Google | voir `/_allauth/openapi.html` |
+| Mot de passe oublié, Google | routes `/_allauth/app/v1/auth/password/*` et `/_allauth/app/v1/auth/provider/*` |
 
 Un jeton absent, expiré ou inconnu renvoie **401** (avec l'en-tête `WWW-Authenticate:
 X-Session-Token`). Renvoyez alors l'utilisateur vers la connexion.

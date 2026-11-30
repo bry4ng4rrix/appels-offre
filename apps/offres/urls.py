@@ -13,7 +13,7 @@ from django.conf import settings
 from django.contrib.auth.decorators import login_not_required
 from django.http import HttpResponse, HttpResponseRedirect
 from django.urls import path, register_converter
-from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from drf_spectacular.views import SpectacularAPIView
 
 from . import views_api, views_app, views_public
 
@@ -69,9 +69,8 @@ urlpatterns = [
 
     # API APPLICATIVE des frontends (Next.js, Flutter), en Django REST Framework :
     # connexion par allauth headless (/_allauth/), puis X-Session-Token.
-    # Contrat : /api/v1/schema/ (OpenAPI), lisible dans /api/v1/docs/. Voir views_app.py.
+    # Schéma machine-readable OpenAPI ; Django ne sert pas de documentation HTML.
     path("api/v1/schema/", SpectacularAPIView.as_view(), name="api-v1-schema"),
-    path("api/v1/docs/", SpectacularSwaggerView.as_view(url_name="api-v1-schema"), name="api-v1-docs"),
     path("api/v1/reference/", views_app.reference, name="api-v1-reference"),
     path("api/v1/plans/", views_app.plans, name="api-v1-plans"),
     path("api/v1/moi/", views_app.moi, name="api-v1-moi"),

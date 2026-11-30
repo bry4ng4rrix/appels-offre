@@ -89,8 +89,7 @@ ROOT_URLCONF = "Offre.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        # Plus de pages : seuls l'admin Django, la doc de l'API et les emails d'allauth
-        # utilisent des gabarits, ceux de leurs paquets.
+        # Le moteur ne sert qu'aux gabarits internes des emails d'allauth.
         "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -177,8 +176,9 @@ SOCIALACCOUNT_PROVIDERS = {
 # passe oublie) menent au frontend (HEADLESS_FRONTEND_URLS, plus bas). Seul le retour
 # de Google passe encore par Django : /comptes/google/login/callback/.
 HEADLESS_ONLY = True
-# Specification OpenAPI de la connexion : /_allauth/openapi.html (et .json, .yaml).
-HEADLESS_SERVE_SPECIFICATION = True
+# Désactive les pages de documentation HTML d'allauth ; l'API applicative conserve
+# son schéma OpenAPI JSON/YAML sous /api/v1/schema/.
+HEADLESS_SERVE_SPECIFICATION = False
 
 # /api/v1/ : socle dans apps/offres/api_drf.py.
 REST_FRAMEWORK = {
@@ -209,7 +209,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "Label Collectes — API des frontends",
     "DESCRIPTION": ("Connexion : POST /_allauth/app/v1/auth/login, puis l'en-tête X-Session-Token "
-                    "(spécification : /_allauth/openapi.html). Erreurs : {\"erreur\", \"champs\"}."),
+                    "(routes d'authentification : /_allauth/app/v1/). Erreurs : {\"erreur\", \"champs\"}."),
     "VERSION": "1",
     "SCHEMA_PATH_PREFIX": r"/api/v1",
     "SERVE_INCLUDE_SCHEMA": False,
