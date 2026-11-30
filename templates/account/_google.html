@@ -1,8 +1,0 @@
-{% load socialaccount %}
-{% get_providers as fournisseurs %}
-{% if fournisseurs %}
-  <p class="my-6 flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400" role="separator">
-    <span class="h-px flex-1 bg-zinc-200 dark:bg-zinc-800"></span>ou<span class="h-px flex-1 bg-zinc-200 dark:bg-zinc-800"></span>
-  </p>
-  {% include "socialaccount/snippets/provider_list.html" with process="login" %}
-{% endif %}
