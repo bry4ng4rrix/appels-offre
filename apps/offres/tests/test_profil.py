@@ -218,9 +218,11 @@ class Alertes(TestCase):
         fiche = Profil.de(self.user)
         fiche.secteurs.add(Secteur.objects.get_or_create(code="informatique", defaults={"nom": "Informatique"})[0])
         fiche.competences.add(Competence.objects.create(nom="Python"))
-        Preferences.de(self.user)
+        # Tous les jours d'envoi, sans plafond : ces tests ne dependent pas du jour de la semaine.
+        Preferences.objects.update_or_create(user=self.user, defaults={"jours_alertes": list(range(7))})
         # Repere : seules les offres creees apres comptent.
-        Parametres.objects.update_or_create(pk=1, defaults={"alertes_depuis": timezone.now() - timedelta(seconds=1)})
+        Parametres.objects.update_or_create(pk=1, defaults={"alertes_depuis": timezone.now() - timedelta(seconds=1),
+                                                            "alertes_sans_abonnement": 7})
 
     def offre(self, id, **champs):
         return Offre.objects.create(**({"id": id, "source": "test", "titre": f"Developpeur Python {id}",
@@ -233,7 +235,7 @@ class Alertes(TestCase):
         self.assertIn("Developpeur Python o1", mail.outbox[0].body)
         n = Notification.objects.get()
         self.assertEqual((n.statut, n.score, n.tentatives), (Notification.ENVOYEE, 100, 1))
-        # Second passage, meme offre (repere remis en arriere) : aucun doublon.
+        # Second passage, meme offre (repere remis en arriere) : aucun doublon, un email par jour.
         Parametres.objects.update(alertes_depuis=timezone.now() - timedelta(days=1))
         self.assertEqual(alertes.traiter()["emails"], 0)
         self.assertEqual((len(mail.outbox), Notification.objects.count()), (1, 1))
@@ -258,7 +260,7 @@ class Alertes(TestCase):
             self.assertEqual(alertes.traiter()["echecs"], 1)
         n = Notification.objects.get()
         self.assertEqual((n.statut, n.tentatives, n.erreur), (Notification.ECHEC, 1, "SMTP injoignable"))
-        self.assertEqual(alertes.envoyer()["emails"], 1)
+        self.assertEqual(alertes.envoyer_du_jour()["emails"], 1)
         n.refresh_from_db()
         self.assertEqual((n.statut, n.erreur), (Notification.ENVOYEE, ""))
 
@@ -266,7 +268,7 @@ class Alertes(TestCase):
         Notification.objects.create(user=self.user, offre=self.offre("o1"), score=90,
                                     statut=Notification.ECHEC, tentatives=Notification.TENTATIVES_MAX)
         Parametres.objects.update(alertes_depuis=timezone.now())
-        self.assertEqual(alertes.envoyer()["emails"], 0)
+        self.assertEqual(alertes.envoyer_du_jour()["emails"], 0)
 
     @override_settings(API_PUBLIQUE_SOURCES_EXCLUES=["unjobnet"])
     def test_les_sources_non_rediffusables_ne_partent_pas(self):
@@ -274,18 +276,19 @@ class Alertes(TestCase):
         alertes.traiter()
         self.assertFalse(Notification.objects.exists())
 
-    def test_le_traitement_complet_envoie_les_alertes_a_la_fin(self):
+    def test_le_traitement_complet_prepare_les_alertes_sans_les_envoyer(self):
         t = Tache.objects.create(nom="tout", phase=3)
         with mock.patch("apps.offres.management.commands.tout.verifier_offres", return_value=Counter()), \
-             mock.patch("apps.offres.services.alertes.traiter",
-                        return_value={"creees": 1, "emails": 1, "offres": 1, "echecs": 0}) as traiter:
+             mock.patch("apps.offres.services.alertes.preparer", return_value=1) as preparer, \
+             mock.patch("apps.offres.services.alertes.envoyer_du_jour") as envoyer:
             call_command("tout", "--tache", str(t.pk), stdout=mock.MagicMock())
-        traiter.assert_called_once()
+        preparer.assert_called_once()
+        envoyer.assert_not_called()  # l'envoi : une fois par jour, a l'heure reglee
 
     def test_des_alertes_en_panne_ne_font_pas_echouer_le_passage(self):
         t = Tache.objects.create(nom="tout", phase=3)
         with mock.patch("apps.offres.management.commands.tout.verifier_offres", return_value=Counter()), \
-             mock.patch("apps.offres.services.alertes.traiter", side_effect=RuntimeError("panne")):
+             mock.patch("apps.offres.services.alertes.preparer", side_effect=RuntimeError("panne")):
             call_command("tout", "--tache", str(t.pk), stdout=mock.MagicMock(), stderr=mock.MagicMock())
         t.refresh_from_db()
         self.assertEqual(t.statut, Tache.TERMINEE)

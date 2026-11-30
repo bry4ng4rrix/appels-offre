@@ -352,7 +352,9 @@
     "inclus": "Inclus",
     "demander": "Demander ce plan",
     "demandeEnvoyee": "Demande envoyée.",
-    "choisirCe": "Choisir ce plan"
+    "choisirCe": "Choisir ce plan",
+    "emails": "Email d'alertes {n} jour(s) par semaine",
+    "emailsTous": "Email d'alertes chaque jour"
   },
   "carteMonde": {
     "titre": "{n} offres ouvertes dans {lieux} lieux",
@@ -438,7 +440,7 @@
     "seuil": "Seuil de pertinence",
     "seuilAide": "Seules les offres dont le score atteint ce seuil vous sont proposées.",
     "alertes": "Alertes par email",
-    "alertesAide": "Les nouvelles offres qui vous correspondent, après chaque collecte.",
+    "alertesAide": "Un email par jour d'envoi choisi, seulement s'il y a du nouveau pour vous.",
     "deposeLe": "Déposé le {date}",
     "telecharger": "Télécharger",
     "supprimer": "Supprimer",
@@ -460,7 +462,16 @@
     "cvDepose": "CV déposé.",
     "cvSupprime": "CV supprimé.",
     "cvChoisir": "Choisissez un fichier PDF ou DOCX.",
-    "sectionInconnue": "Section inconnue."
+    "sectionInconnue": "Section inconnue.",
+    "contenuEmail": "Contenu de l'email",
+    "joursEmail": "Jours d'envoi",
+    "joursQuota": "Votre formule permet {n} jour(s) d'envoi par semaine. Envoi vers {heure} (heure de Madagascar).",
+    "joursTous": "Envoi vers {heure} (heure de Madagascar), les jours cochés.",
+    "contenus": {
+      "offres": "Offres pour vous",
+      "echeances": "Échéances proches des annonces ouvertes",
+      "abonnement": "Fin de mon abonnement"
+    }
   },
   "entree": {
     "masquer": "Masquer le mot de passe",
@@ -564,7 +575,9 @@
     "lotN": "{n} crédits en lot",
     "jours": ", {j} jours",
     "sansLimite": ", sans limite",
-    "leCredit": "{prix} le crédit."
+    "leCredit": "{prix} le crédit.",
+    "emails": "Jours d'emails par semaine",
+    "emailsAide": "De 0 à 7 : jours où l'abonné peut recevoir son email du jour."
   },
   "taches": {
     "toutLancer": "Tout lancer",
@@ -687,7 +700,11 @@
     "proposes": "{n} proposés",
     "sur": "sur {n}.",
     "masqueAide": "Un élément masqué reste sur ses offres, mais n'est plus proposé dans les choix.",
-    "rien": "Rien ne correspond."
+    "rien": "Rien ne correspond.",
+    "heureAlertes": "Heure de l'email du jour",
+    "heureAlertesAide": "Heure de Madagascar. Un email au plus par jour et par utilisateur, ses jours d'envoi seulement.",
+    "sansAbonnement": "Jours d'emails sans abonnement",
+    "sansAbonnementAide": "De 0 à 7. Essai gratuit et admins : tous les jours. Abonnés : réglé sur chaque plan."
   },
   "messages": {
     "statutEnregistre": "Statut enregistré.",

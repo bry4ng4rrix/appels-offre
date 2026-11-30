@@ -116,7 +116,7 @@
     "etats": { "actif": "Etkin", "termine": "Sona erdi", "attente": "Beklemede", "refuse": "Reddedildi" }
   },
   "paiement": { "attente": "Ödeme onaylanıyor…", "attenteTexte": "Ödeme onaylanır onaylanmaz kredileriniz eklenir. Bu sayfa kendiliğinden güncellenir.", "paye": "Ödeme alındı: {plan} planı etkinleştirildi", "payeTexte": "{montant}, {date} tarihinde {moyen} ile ödendi. Kredileriniz kullanılabilir.", "expire": "Ödeme bağlantısının süresi doldu", "expireTexte": "Bu bağlantı artık geçerli değil. Ödemek için planınızı yeniden seçin.", "echec": "Ödeme onaylanmadı", "echecTexte": "Ödeme onaylanmadı. Hesabınızdan para çekildiyse, {ref} referansını belirterek contact@labeltechnology.mg adresine yazın.", "reprendre": "Ödemeye devam et", "retour": "Aboneliklere dön", "voirCredits": "Kredilerimi gör", "reessayer": "Plan seç", "reference": "Referans {ref}", "carte": "banka kartı" },
-  "plan": {
+  "plan": { "emails": "Haftada {n} gün uyarı e-postası", "emailsTous": "Her gün uyarı e-postası",
     "payer": "{montant} öde", "moyens": "MVola, Orange Money, Airtel Money veya Visa kart", "autreMoyen": "Havale veya nakit ile öde",
     "parJour": "Her gün {n} kredi", "enReserve": "Yedekte {n} kredi",
     "pendant": "{j} gün boyunca", "sansLimite": "Bitiş tarihi yok",
@@ -149,7 +149,7 @@
     "villesAide": "Virgülle ayrılmış.", "villes": "Şehirler", "villesExemple": "Antananarivo, Toamasina", "quoi": "Ne", "typesOffres": "İlan türleri",
     "suggestions": "Öneriler ve bildirimler", "teletravail": "Uzaktan çalışmaya açık", "teletravailAide": "Uzaktan ilanlar size yakın sayılır.",
     "seuil": "Uygunluk eşiği", "seuilAide": "Yalnızca puanı bu eşiğe ulaşan ilanlar size önerilir.", "alertes": "E-posta bildirimleri",
-    "alertesAide": "Her toplamadan sonra size uygun yeni ilanlar.", "deposeLe": "{date} tarihinde yüklendi", "telecharger": "İndir",
+    "alertesAide": "Seçtiğiniz her gün bir e-posta, yalnızca sizin için yeni bir şey varsa.", "contenuEmail": "E-posta içeriği", "joursEmail": "Gönderim günleri", "joursQuota": "Planınız haftada {n} gönderim gününe izin veriyor. Gönderim saati yaklaşık {heure} (Madagaskar saati).", "joursTous": "İşaretlenen günlerde yaklaşık {heure} (Madagaskar saati) gönderilir.", "contenus": { "offres": "Size uygun ilanlar", "echeances": "Açtığınız ilanların yaklaşan son tarihleri", "abonnement": "Aboneliğimin sona ermesi" }, "deposeLe": "{date} tarihinde yüklendi", "telecharger": "İndir",
     "supprimer": "Sil", "remplacerCv": "Özgeçmişinizi değiştirin", "deposerCv": "Özgeçmişinizi yükleyin",
     "cvAide": "PDF veya DOCX, en fazla 5 MB. Gizli kalır: yalnızca yöneticiler okuyabilir.", "choisirFichier": "Dosya seç",
     "deposerLeCv": "Özgeçmişi yükle", "ongletPerso": "Kimlik", "ongletPro": "Kariyer", "ongletDomaines": "Alanlar", "ongletPreferences": "Tercihler",

@@ -116,7 +116,7 @@
     "etats": { "actif": "Unatumika", "termine": "Umeisha", "attente": "Unasubiri", "refuse": "Umekataliwa" }
   },
   "paiement": { "attente": "Tunathibitisha malipo…", "attenteTexte": "Salio lako litaongezwa mara tu malipo yatakapothibitishwa. Ukurasa huu unajisasisha wenyewe.", "paye": "Malipo yamepokelewa: mpango wa {plan} umewashwa", "payeTexte": "{montant} zimelipwa kwa {moyen} tarehe {date}. Salio lako linapatikana.", "expire": "Kiungo cha malipo kimeisha muda", "expireTexte": "Kiungo hiki si halali tena. Chagua mpango wako tena ili kulipa.", "echec": "Malipo hayajathibitishwa", "echecTexte": "Malipo hayajathibitishwa. Ikiwa pesa zimekatwa kwenye akaunti yako, andika kwa contact@labeltechnology.mg ukitaja kumbukumbu {ref}.", "reprendre": "Endelea na malipo", "retour": "Rudi kwenye usajili", "voirCredits": "Angalia salio langu", "reessayer": "Chagua mpango", "reference": "Kumbukumbu {ref}", "carte": "kadi ya benki" },
-  "plan": {
+  "plan": { "emails": "Barua pepe ya arifa siku {n} kwa wiki", "emailsTous": "Barua pepe ya arifa kila siku",
     "payer": "Lipa {montant}", "moyens": "MVola, Orange Money, Airtel Money au kadi ya Visa", "autreMoyen": "Lipa kwa uhamisho wa benki au taslimu",
     "parJour": "Salio {n} kila siku", "enReserve": "Salio {n} la akiba",
     "pendant": "Kwa siku {j}", "sansLimite": "Bila tarehe ya mwisho",
@@ -149,7 +149,7 @@
     "villesAide": "Tenganisha kwa koma.", "villes": "Miji", "villesExemple": "Antananarivo, Toamasina", "quoi": "Nini", "typesOffres": "Aina za fursa",
     "suggestions": "Mapendekezo na arifa", "teletravail": "Niko tayari kufanya kazi kwa mbali", "teletravailAide": "Fursa za kazi kwa mbali huhesabiwa kuwa karibu nawe.",
     "seuil": "Kiwango cha ulinganifu", "seuilAide": "Unapendekezewa tu fursa zenye alama zinazofikia kiwango hiki.", "alertes": "Arifa kwa barua pepe",
-    "alertesAide": "Fursa mpya zinazokufaa, baada ya kila ukusanyaji.", "deposeLe": "Ilipakiwa tarehe {date}", "telecharger": "Pakua",
+    "alertesAide": "Barua pepe moja kila siku unayochagua, ikiwa tu kuna jipya kwako.", "contenuEmail": "Maudhui ya barua pepe", "joursEmail": "Siku za kutuma", "joursQuota": "Mpango wako unaruhusu siku {n} za kutuma kwa wiki. Hutumwa karibu saa {heure} (saa za Madagaska).", "joursTous": "Hutumwa karibu saa {heure} (saa za Madagaska) siku ulizochagua.", "contenus": { "offres": "Fursa kwa ajili yako", "echeances": "Tarehe za mwisho zinazokaribia za matangazo uliyofungua", "abonnement": "Mwisho wa usajili wangu" }, "deposeLe": "Ilipakiwa tarehe {date}", "telecharger": "Pakua",
     "supprimer": "Futa", "remplacerCv": "Badilisha CV yako", "deposerCv": "Pakia CV yako",
     "cvAide": "PDF au DOCX, MB 5 zaidi. Inabaki ya faragha: wasimamizi pekee wanaweza kuisoma.", "choisirFichier": "Chagua faili",
     "deposerLeCv": "Pakia CV", "ongletPerso": "Utambulisho", "ongletPro": "Uzoefu", "ongletDomaines": "Nyanja", "ongletPreferences": "Mapendeleo",

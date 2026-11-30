@@ -58,10 +58,10 @@ class Command(BaseCommand):
 
         if not o["sans_notification"]:
             # Apres les liens : une offre retiree entre-temps ne part pas par email.
+            # L'envoi a lieu une fois par jour (envoyer_alertes, lance par le planificateur).
             try:
-                bilan = alertes.traiter()
-                self.stdout.write(f"Alertes : {bilan['creees']} nouvelle(s), "
-                                  f"{bilan['emails']} email(s) envoye(s), {bilan['echecs']} echec(s).")
+                self.stdout.write(f"Alertes : {alertes.preparer()} offre(s) a envoyer "
+                                  "dans les prochains emails du jour.")
             except Exception as exc:
                 # Les offres sont deja en base : des alertes en panne ne font pas echouer le passage.
                 self.stderr.write(f"Alertes en echec : {exc}")

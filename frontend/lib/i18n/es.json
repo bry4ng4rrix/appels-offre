@@ -116,7 +116,7 @@
     "etats": { "actif": "Activa", "termine": "Terminada", "attente": "Pendiente", "refuse": "Rechazada" }
   },
   "paiement": { "attente": "Confirmando el pago…", "attenteTexte": "Sus créditos se añaden en cuanto se confirma el pago. Esta página se actualiza sola.", "paye": "Pago recibido: plan {plan} activado", "payeTexte": "{montant} pagados con {moyen} el {date}. Sus créditos están disponibles.", "expire": "Enlace de pago caducado", "expireTexte": "Este enlace ya no es válido. Elija de nuevo su plan para pagar.", "echec": "Pago no confirmado", "echecTexte": "El pago no se ha confirmado. Si se le ha cobrado, escriba a contact@labeltechnology.mg indicando la referencia {ref}.", "reprendre": "Reanudar el pago", "retour": "Volver a las suscripciones", "voirCredits": "Ver mis créditos", "reessayer": "Elegir un plan", "reference": "Referencia {ref}", "carte": "tarjeta bancaria" },
-  "plan": {
+  "plan": { "emails": "Correo de alertas {n} día(s) por semana", "emailsTous": "Correo de alertas cada día",
     "payer": "Pagar {montant}", "moyens": "MVola, Orange Money, Airtel Money o tarjeta Visa", "autreMoyen": "Pagar por transferencia o en efectivo",
     "parJour": "{n} créditos cada día", "enReserve": "{n} créditos en reserva",
     "pendant": "Durante {j} días", "sansLimite": "Sin fecha límite",
@@ -149,7 +149,7 @@
     "villesAide": "Separadas por comas.", "villes": "Ciudades", "villesExemple": "Antananarivo, Toamasina", "quoi": "Qué", "typesOffres": "Tipos de ofertas",
     "suggestions": "Sugerencias y alertas", "teletravail": "Abierto al teletrabajo", "teletravailAide": "Las ofertas a distancia cuentan como cercanas.",
     "seuil": "Umbral de pertinencia", "seuilAide": "Solo se le proponen las ofertas cuya puntuación alcanza este umbral.", "alertes": "Alertas por correo",
-    "alertesAide": "Las nuevas ofertas que le correspondan, tras cada recopilación.", "deposeLe": "Subido el {date}", "telecharger": "Descargar",
+    "alertesAide": "Un correo cada día elegido, solo si hay novedades para usted.", "contenuEmail": "Contenido del correo", "joursEmail": "Días de envío", "joursQuota": "Su plan permite {n} día(s) de envío por semana. Envío hacia las {heure} (hora de Madagascar).", "joursTous": "Envío hacia las {heure} (hora de Madagascar), los días marcados.", "contenus": { "offres": "Ofertas para usted", "echeances": "Plazos próximos de los anuncios abiertos", "abonnement": "Fin de mi suscripción" }, "deposeLe": "Subido el {date}", "telecharger": "Descargar",
     "supprimer": "Eliminar", "remplacerCv": "Sustituir su CV", "deposerCv": "Subir su CV",
     "cvAide": "PDF o DOCX, 5 MB como máximo. Es privado: solo los administradores pueden leerlo.", "choisirFichier": "Elegir un archivo",
     "deposerLeCv": "Subir el CV", "ongletPerso": "Identidad", "ongletPro": "Trayectoria", "ongletDomaines": "Ámbitos", "ongletPreferences": "Preferencias",

@@ -42,7 +42,7 @@ from .comptes import est_admin
 from .models import (Abonnement, Categorie, CleApi, Consultation, Inscription, Notification, Offre,
                      Paiement, Parametres, Pays, Plan, Preferences, Profil, Secteur, Suivi, Tache)
 from .scrapers import REGISTRE_SCRAPERS
-from .services import geo, papi
+from .services import alertes, geo, papi
 from .services.correspondance import suggestions
 from .views_api import donnees_sources, donnees_statistiques
 from .views_profil import _resume, deposer_cv, demander_plan, supprimer_cv
@@ -125,7 +125,8 @@ def reference(request):
             "categories": Categorie.objects.filter(actif=True).values("id", "nom"),
             "pays": Pays.objects.filter(actif=True).values("id", "nom"),
             "regions": s.choix(c for c in geo.LIBELLES if c[0] != geo.INCONNUE),
-            "types_offres": s.choix(Preferences.TYPES), "niveaux_etudes": s.choix(Profil.NIVEAUX),
+            "types_offres": s.choix(Preferences.TYPES), "alertes": s.choix(Preferences.ALERTES),
+            "niveaux_etudes": s.choix(Profil.NIVEAUX),
             "types_contrat": s.choix(Profil.CONTRATS), "disponibilites": s.choix(Profil.DISPONIBILITES),
             "modes_travail": s.choix(Profil.MODES),
         },
@@ -243,7 +244,9 @@ def profil_dict(user) -> dict:
         "preferences": {"pays": [x.pk for x in prefs.pays.all()], "regions": prefs.regions,
                         "villes": prefs.villes, "types_offres": prefs.types_offres,
                         "teletravail": prefs.teletravail, "seuil": prefs.seuil,
-                        "notifications": prefs.notifications},
+                        "notifications": prefs.notifications, "alertes": prefs.alertes,
+                        "jours_alertes": prefs.jours_alertes, "alertes_quota": alertes.jours_autorises(user),
+                        "heure_alertes": f"{Parametres.charger().heure_alertes:%H:%M}"},
         "photo": _avatar(user, fiche),
         "cv": {"nom": fiche.cv_nom, "depose_le": fiche.cv_depose_le} if fiche.cv else None,
         "completion": fiche.completion(),
@@ -629,7 +632,9 @@ def admin_parametres(request):
                   "smtp_utilisateur": reglages.smtp_utilisateur,
                   "mot_de_passe_enregistre": bool(reglages.smtp_mot_de_passe),
                   "destinataires": reglages.liste_destinataires(),
-                  "securites": s.choix(Parametres.SECURITES_SMTP)},
+                  "securites": s.choix(Parametres.SECURITES_SMTP),
+                  "heure_alertes": f"{reglages.heure_alertes:%H:%M}",
+                  "alertes_sans_abonnement": reglages.alertes_sans_abonnement},
         "pertinence": [{"code": c, "libelle": l, "poids": p}
                        for c, l, p in _contexte_pertinence(reglages)["criteres_score"]],
         "sources": [{"source": l["scraper"].source_key, "nom": l["scraper"].nom, "site": l["scraper"].site,

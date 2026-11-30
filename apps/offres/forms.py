@@ -129,19 +129,24 @@ class PreferencesForm(Habille, forms.ModelForm):
     types_offres = forms.MultipleChoiceField(
         label="Types d'offres", required=False, widget=forms.CheckboxSelectMultiple,
         choices=Preferences.TYPES, help_text="Aucun coché : marchés et postes.")
+    alertes = forms.MultipleChoiceField(
+        label="Contenu de l'email du jour", required=False, widget=forms.CheckboxSelectMultiple,
+        choices=Preferences.ALERTES)
+    jours_alertes = forms.TypedMultipleChoiceField(
+        label="Jours d'envoi", required=False, coerce=int, widget=forms.CheckboxSelectMultiple,
+        choices=Preferences.JOURS, help_text="Un email au plus par jour coché.")
 
     class Meta:
         model = Preferences
         fields = ["pays", "regions", "villes", "types_offres", "teletravail", "seuil",
-                  "notifications"]
+                  "notifications", "alertes", "jours_alertes"]
         widgets = {"pays": forms.CheckboxSelectMultiple,
                    "seuil": forms.NumberInput(attrs={"min": 0, "max": 100, "step": 5})}
         labels = {"villes": "Villes recherchées"}
         help_texts = {
             "villes": "Séparées par des virgules.",
             "seuil": "Score minimal (sur 100) d'une offre pour vous être suggérée ou envoyée.",
-            "notifications": "Un email après chaque passage de la collecte (toutes les 6 h) "
-                             "s'il y a de nouvelles offres pour vous."}
+            "notifications": "Un email par jour d'envoi choisi, s'il y a du nouveau pour vous."}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -149,6 +154,17 @@ class PreferencesForm(Habille, forms.ModelForm):
 
     def clean_villes(self):
         return ", ".join(liste(self.cleaned_data["villes"]))
+
+    def clean(self):
+        donnees = super().clean()
+        from .services.alertes import jours_autorises
+
+        jours = donnees.get("jours_alertes") or []
+        quota = jours_autorises(self.instance.user)
+        if donnees.get("notifications") and len(jours) > quota:
+            self.add_error("jours_alertes", f"Votre formule permet {quota} jour(s) d'envoi par semaine : "
+                                            f"décochez-en {len(jours) - quota}.")
+        return donnees
 
 
 class CVForm(forms.Form):
@@ -163,9 +179,18 @@ class PlanForm(Habille, forms.ModelForm):
 
     class Meta:
         model = Plan
-        fields = ["nom", "prix", "credits", "par_jour", "duree_jours", "actif"]
+        fields = ["nom", "prix", "credits", "par_jour", "duree_jours", "actif", "alertes_par_semaine"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Absent du formulaire : la valeur du plan (7 pour un nouveau plan) est gardee.
+        self.fields["alertes_par_semaine"].required = False
 
     def clean_credits(self):
         if not self.cleaned_data["credits"]:
             raise forms.ValidationError("Au moins 1 crédit.")
         return self.cleaned_data["credits"]
+
+    def clean_alertes_par_semaine(self):
+        valeur = self.cleaned_data.get("alertes_par_semaine")
+        return self.instance.alertes_par_semaine if valeur is None else valeur

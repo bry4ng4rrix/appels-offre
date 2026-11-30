@@ -116,7 +116,7 @@
     "etats": { "actif": "نشط", "termine": "منتهٍ", "attente": "قيد الانتظار", "refuse": "مرفوض" }
   },
   "paiement": { "attente": "جارٍ تأكيد الدفع…", "attenteTexte": "تُضاف أرصدتك فور تأكيد الدفع. تتحدّث هذه الصفحة تلقائيًا.", "paye": "تم استلام الدفع: تم تفعيل خطة {plan}", "payeTexte": "تم دفع {montant} عبر {moyen} في {date}. أرصدتك متاحة الآن.", "expire": "انتهت صلاحية رابط الدفع", "expireTexte": "هذا الرابط لم يعد صالحًا. اختر خطتك مرة أخرى للدفع.", "echec": "لم يتم تأكيد الدفع", "echecTexte": "لم يتم تأكيد الدفع. إذا خُصم المبلغ من حسابك، راسلنا على contact@labeltechnology.mg مع ذكر المرجع {ref}.", "reprendre": "متابعة الدفع", "retour": "العودة إلى الاشتراكات", "voirCredits": "عرض أرصدتي", "reessayer": "اختيار خطة", "reference": "المرجع {ref}", "carte": "بطاقة مصرفية" },
-  "plan": {
+  "plan": { "emails": "رسالة تنبيهات {n} يوم/أيام في الأسبوع", "emailsTous": "رسالة تنبيهات كل يوم",
     "payer": "ادفع {montant}", "moyens": "MVola أو Orange Money أو Airtel Money أو بطاقة Visa", "autreMoyen": "الدفع بالتحويل أو نقدًا",
     "parJour": "{n} أرصدة كل يوم", "enReserve": "{n} أرصدة احتياطية",
     "pendant": "لمدة {j} يومًا", "sansLimite": "بلا تاريخ انتهاء",
@@ -149,7 +149,7 @@
     "villesAide": "مفصولة بفواصل.", "villes": "المدن", "villesExemple": "أنتاناناريفو، تواماسينا", "quoi": "ماذا", "typesOffres": "أنواع العروض",
     "suggestions": "الاقتراحات والتنبيهات", "teletravail": "منفتح على العمل عن بُعد", "teletravailAide": "تُعدّ العروض عن بُعد قريبة منك.",
     "seuil": "حد الملاءمة", "seuilAide": "لا تُقترح عليك إلا العروض التي تبلغ درجتها هذا الحد.", "alertes": "تنبيهات البريد الإلكتروني",
-    "alertesAide": "العروض الجديدة المناسبة لك، بعد كل عملية جمع.", "deposeLe": "رُفع في {date}", "telecharger": "تنزيل",
+    "alertesAide": "رسالة واحدة في كل يوم تختاره، فقط عند وجود جديد لك.", "contenuEmail": "محتوى الرسالة", "joursEmail": "أيام الإرسال", "joursQuota": "تسمح خطتك بـ {n} يوم/أيام إرسال في الأسبوع. يتم الإرسال نحو الساعة {heure} (بتوقيت مدغشقر).", "joursTous": "يتم الإرسال نحو الساعة {heure} (بتوقيت مدغشقر) في الأيام المحددة.", "contenus": { "offres": "عروض لك", "echeances": "مواعيد نهائية قريبة للإعلانات التي فتحتها", "abonnement": "انتهاء اشتراكي" }, "deposeLe": "رُفع في {date}", "telecharger": "تنزيل",
     "supprimer": "حذف", "remplacerCv": "استبدال سيرتك الذاتية", "deposerCv": "رفع سيرتك الذاتية",
     "cvAide": "PDF أو DOCX، بحد أقصى 5 ميغابايت. تبقى خاصة: لا يقرؤها إلا المسؤولون.", "choisirFichier": "اختيار ملف",
     "deposerLeCv": "رفع السيرة الذاتية", "ongletPerso": "الهوية", "ongletPro": "المسار المهني", "ongletDomaines": "المجالات", "ongletPreferences": "التفضيلات",

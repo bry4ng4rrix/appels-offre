@@ -416,6 +416,10 @@ class Parametres(models.Model):
     poids = models.JSONField("pondération du score", default=dict, blank=True)
     #: Offres ajoutees apres cette date : pas encore passees au crible des alertes.
     alertes_depuis = models.DateTimeField(null=True, blank=True, editable=False)
+    #: Email du jour des utilisateurs (offres pour vous, echeances, fin d'abonnement).
+    heure_alertes = models.TimeField("heure de l'email du jour", default=time(7, 0))
+    alertes_sans_abonnement = models.PositiveSmallIntegerField(
+        "jours d'emails par semaine sans abonnement", default=1, validators=[MaxValueValidator(7)])
 
     #: Au-dela, le planificateur est tenu pour arrete.
     SILENCE_MAX = timedelta(minutes=3)
@@ -597,11 +601,26 @@ class Profil(models.Model):
         return round(100 * sum(map(bool, points)) / len(points))
 
 
+def jours_ouvres():
+    return [0, 1, 2, 3, 4]
+
+
+def toutes_alertes():
+    return [code for code, _ in Preferences.ALERTES]
+
+
 class Preferences(models.Model):
     """Section E : ce que l'utilisateur veut recevoir. Les domaines, compétences
     et mots-clés viennent du profil (section C), sans double saisie."""
 
     TYPES = [("marche", "Marchés"), ("emploi", "Postes")]
+    #: Jours d'envoi de l'email du jour (lundi = 0, comme date.weekday()).
+    JOURS = [(0, "Lundi"), (1, "Mardi"), (2, "Mercredi"), (3, "Jeudi"), (4, "Vendredi"),
+             (5, "Samedi"), (6, "Dimanche")]
+    #: Ce que contient l'email du jour (services/alertes.py).
+    ALERTES = [("offres", "Offres pour vous"),
+               ("echeances", "Échéances proches des annonces ouvertes"),
+               ("abonnement", "Fin de mon abonnement")]
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                                 related_name="preferences")
@@ -614,6 +633,10 @@ class Preferences(models.Model):
     types_offres = models.JSONField(default=list, blank=True)
     teletravail = models.BooleanField("télétravail accepté", default=False)
     notifications = models.BooleanField("notifications activées", default=True)
+    jours_alertes = models.JSONField("jours d'envoi des emails", default=jours_ouvres, blank=True)
+    alertes = models.JSONField("contenu des emails", default=toutes_alertes, blank=True)
+    #: Un email par jour au plus : jour du dernier envoi.
+    alertes_envoyees_le = models.DateField(null=True, blank=True, editable=False)
     #: Score minimal (0-100) d'une offre pour etre suggeree ou notifiee.
     seuil = models.PositiveSmallIntegerField("seuil de pertinence", default=40,
                                              validators=[MaxValueValidator(100)])
@@ -675,6 +698,9 @@ class Plan(models.Model):
         "durée (jours)", null=True, blank=True,
         help_text="Vide : sans fin (lot utilisable jusqu'à épuisement).")
     actif = models.BooleanField("proposé", default=True)
+    alertes_par_semaine = models.PositiveSmallIntegerField(
+        "jours d'emails par semaine", default=7, validators=[MaxValueValidator(7)],
+        help_text="Jours où l'abonné peut recevoir son email du jour (0 à 7).")
 
     class Meta:
         db_table = "plans"
@@ -713,6 +739,8 @@ class Abonnement(models.Model):
     credits_restants = models.PositiveIntegerField("crédits du lot restants", default=0)
     valide_par = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
                                    null=True, blank=True, related_name="+")
+    #: Email « votre abonnement se termine » deja envoye.
+    rappel_le = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         db_table = "abonnements"
@@ -813,6 +841,8 @@ class Consultation(models.Model):
                              related_name="consultations")
     offre = models.ForeignKey(Offre, on_delete=models.CASCADE, related_name="+")
     jour = models.DateField(default=timezone.localdate)
+    #: Email « cette annonce ferme bientot » deja envoye.
+    rappel_le = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         db_table = "consultations"

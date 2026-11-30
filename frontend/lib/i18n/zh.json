@@ -116,7 +116,7 @@
     "etats": { "actif": "有效", "termine": "已结束", "attente": "待处理", "refuse": "已拒绝" }
   },
   "paiement": { "attente": "正在确认付款…", "attenteTexte": "付款确认后，额度将立即到账。本页面会自动更新。", "paye": "已收到付款：{plan} 套餐已激活", "payeTexte": "已于 {date} 通过 {moyen} 支付 {montant}。您的额度已可使用。", "expire": "支付链接已过期", "expireTexte": "此链接已失效。请重新选择套餐进行支付。", "echec": "付款未确认", "echecTexte": "付款未得到确认。如果您的账户已被扣款，请发送邮件至 contact@labeltechnology.mg 并注明参考号 {ref}。", "reprendre": "继续付款", "retour": "返回订阅", "voirCredits": "查看我的额度", "reessayer": "选择套餐", "reference": "参考号 {ref}", "carte": "银行卡" },
-  "plan": {
+  "plan": { "emails": "每周 {n} 天的提醒邮件", "emailsTous": "每天的提醒邮件",
     "payer": "支付 {montant}", "moyens": "MVola、Orange Money、Airtel Money 或 Visa 卡", "autreMoyen": "通过转账或现金支付",
     "parJour": "每天 {n} 点额度", "enReserve": "{n} 点储备额度",
     "pendant": "为期 {j} 天", "sansLimite": "无到期日",
@@ -149,7 +149,7 @@
     "villesAide": "用逗号分隔。", "villes": "城市", "villesExemple": "塔那那利佛、图阿马西纳", "quoi": "内容", "typesOffres": "机会类型",
     "suggestions": "推荐与提醒", "teletravail": "接受远程工作", "teletravailAide": "远程机会视为离您很近。",
     "seuil": "相关度阈值", "seuilAide": "只向您推荐匹配度达到此阈值的机会。", "alertes": "电子邮件提醒",
-    "alertesAide": "每次收集后，推送符合您条件的新机会。", "deposeLe": "上传于 {date}", "telecharger": "下载",
+    "alertesAide": "在您选择的每一天发送一封邮件，仅在有新内容时发送。", "contenuEmail": "邮件内容", "joursEmail": "发送日", "joursQuota": "您的套餐每周允许发送 {n} 天。约 {heure}（马达加斯加时间）发送。", "joursTous": "在勾选的日期约 {heure}（马达加斯加时间）发送。", "contenus": { "offres": "为您推荐的机会", "echeances": "已打开公告的临近截止日期", "abonnement": "我的订阅即将结束" }, "deposeLe": "上传于 {date}", "telecharger": "下载",
     "supprimer": "删除", "remplacerCv": "替换您的简历", "deposerCv": "上传您的简历",
     "cvAide": "PDF 或 DOCX，最大 5 MB。简历保持私密：只有管理员可以查看。", "choisirFichier": "选择文件",
     "deposerLeCv": "上传简历", "ongletPerso": "身份信息", "ongletPro": "职业经历", "ongletDomaines": "领域", "ongletPreferences": "偏好",

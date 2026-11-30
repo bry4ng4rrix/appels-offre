@@ -116,7 +116,7 @@
     "etats": { "actif": "Aktiv", "termine": "Beendet", "attente": "Ausstehend", "refuse": "Abgelehnt" }
   },
   "paiement": { "attente": "Zahlung wird bestätigt …", "attenteTexte": "Ihr Guthaben wird gutgeschrieben, sobald die Zahlung bestätigt ist. Diese Seite aktualisiert sich selbst.", "paye": "Zahlung erhalten: Plan {plan} aktiviert", "payeTexte": "{montant} bezahlt mit {moyen} am {date}. Ihr Guthaben ist verfügbar.", "expire": "Zahlungslink abgelaufen", "expireTexte": "Dieser Link ist nicht mehr gültig. Wählen Sie Ihren Plan erneut, um zu bezahlen.", "echec": "Zahlung nicht bestätigt", "echecTexte": "Die Zahlung wurde nicht bestätigt. Falls Ihr Konto belastet wurde, schreiben Sie an contact@labeltechnology.mg mit der Referenz {ref}.", "reprendre": "Zahlung fortsetzen", "retour": "Zurück zu den Abonnements", "voirCredits": "Mein Guthaben ansehen", "reessayer": "Plan wählen", "reference": "Referenz {ref}", "carte": "Bankkarte" },
-  "plan": {
+  "plan": { "emails": "Benachrichtigungs-E-Mail an {n} Tag(en) pro Woche", "emailsTous": "Benachrichtigungs-E-Mail jeden Tag",
     "payer": "{montant} bezahlen", "moyens": "MVola, Orange Money, Airtel Money oder Visa-Karte", "autreMoyen": "Per Überweisung oder bar bezahlen",
     "parJour": "{n} Guthaben pro Tag", "enReserve": "{n} Guthaben in Reserve",
     "pendant": "Für {j} Tage", "sansLimite": "Ohne Enddatum",
@@ -149,7 +149,7 @@
     "villesAide": "Durch Kommas getrennt.", "villes": "Städte", "villesExemple": "Antananarivo, Toamasina", "quoi": "Was", "typesOffres": "Angebotsarten",
     "suggestions": "Vorschläge und Benachrichtigungen", "teletravail": "Offen für Fernarbeit", "teletravailAide": "Remote-Angebote zählen als in Ihrer Nähe.",
     "seuil": "Relevanzschwelle", "seuilAide": "Nur Angebote, deren Bewertung diese Schwelle erreicht, werden Ihnen vorgeschlagen.", "alertes": "E-Mail-Benachrichtigungen",
-    "alertesAide": "Neue passende Angebote, nach jeder Erfassung.", "deposeLe": "Hochgeladen am {date}", "telecharger": "Herunterladen",
+    "alertesAide": "Eine E-Mail an jedem gewählten Tag, nur wenn es etwas Neues für Sie gibt.", "contenuEmail": "Inhalt der E-Mail", "joursEmail": "Versandtage", "joursQuota": "Ihr Plan erlaubt {n} Versandtag(e) pro Woche. Versand gegen {heure} Uhr (Ortszeit Madagaskar).", "joursTous": "Versand gegen {heure} Uhr (Ortszeit Madagaskar) an den markierten Tagen.", "contenus": { "offres": "Angebote für Sie", "echeances": "Nahe Fristen geöffneter Anzeigen", "abonnement": "Ende meines Abonnements" }, "deposeLe": "Hochgeladen am {date}", "telecharger": "Herunterladen",
     "supprimer": "Löschen", "remplacerCv": "Lebenslauf ersetzen", "deposerCv": "Lebenslauf hochladen",
     "cvAide": "PDF oder DOCX, höchstens 5 MB. Er bleibt privat: Nur Administratoren können ihn lesen.", "choisirFichier": "Datei auswählen",
     "deposerLeCv": "Lebenslauf hochladen", "ongletPerso": "Identität", "ongletPro": "Werdegang", "ongletDomaines": "Fachgebiete", "ongletPreferences": "Einstellungen",

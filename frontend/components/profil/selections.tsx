@@ -88,18 +88,34 @@ export function ChoixUnique({ id, nom, options, valeur, placeholder }: { id: str
 }
 
 /** Quelques choix courts (regions, types d'offres) : des puces a cocher. */
-export function Puces({ nom, options, valeurs, etiquette }: { nom: string; options: Option[]; valeurs: string[]; etiquette: string }) {
+/** Cases a cocher en puces. `max` : au-dela, les puces non cochees se desactivent. */
+export function Puces({
+  nom,
+  options,
+  valeurs,
+  etiquette,
+  max,
+}: {
+  nom: string
+  options: Option[]
+  valeurs: string[]
+  etiquette: string
+  max?: number
+}) {
   const [choisis, setChoisis] = useState<string[]>(valeurs)
+  const plein = max !== undefined && choisis.length >= max
   return (
     <div role="group" aria-label={etiquette} className="flex flex-wrap gap-2">
       {options.map((o) => {
         const actif = choisis.includes(o.valeur)
+        const bloque = plein && !actif
         return (
           <label
             key={o.valeur}
             className={cn(
               "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors select-none has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
               actif ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary/40",
+              bloque && "cursor-not-allowed opacity-45 hover:border-border",
             )}
           >
             <input
@@ -107,6 +123,7 @@ export function Puces({ nom, options, valeurs, etiquette }: { nom: string; optio
               name={nom}
               value={o.valeur}
               checked={actif}
+              disabled={bloque}
               onChange={() => setChoisis((c) => (actif ? c.filter((v) => v !== o.valeur) : [...c, o.valeur]))}
               className="sr-only"
             />

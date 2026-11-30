@@ -24,7 +24,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { deposerCv, enregistrerSection, supprimerCv, type Section } from "@/lib/actions/profil"
 import type { Choix, Profil, Reference } from "@/lib/api/types"
 import { formateurs } from "@/lib/format"
-import { f } from "@/lib/i18n"
+import { f, libelle } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 
 const ids = (l: { id: number; nom: string }[]): Option[] => l.map((x) => ({ valeur: String(x.id), libelle: x.nom }))
 const codes = (l: Choix[]): Option[] => l.map((x) => ({ valeur: x.code, libelle: x.libelle }))
@@ -230,6 +231,10 @@ function Preferences({ profil, choix }: { profil: Profil; choix: Reference }) {
   const [seuil, setSeuil] = useState(p.seuil ?? 40)
   const [teletravail, setTeletravail] = useState(!!p.teletravail)
   const [alertes, setAlertes] = useState(!!p.notifications)
+  // Lundi = 0, comme le backend ; les noms des jours dans la langue de la page.
+  const nomJour = new Intl.DateTimeFormat(tx.locale, { weekday: "long", timeZone: "UTC" })
+  const jours = Array.from({ length: 7 }, (_, i) => ({ valeur: String(i), libelle: nomJour.format(Date.UTC(2024, 0, 1 + i)) }))
+  const contenus = choix.profil.alertes.map((x) => ({ valeur: x.code, libelle: libelle(tx.profil.contenus, x.code, x.libelle) }))
   return (
     <form onSubmit={surEnvoi} className="grid gap-5">
       <Bloc titre={tx.profil.ou} description={tx.profil.ouAide}>
@@ -274,6 +279,26 @@ function Preferences({ profil, choix }: { profil: Profil; choix: Reference }) {
           </div>
           <Switch id="notifications" checked={alertes} onCheckedChange={setAlertes} />
           <input type="hidden" name="notifications" value={alertes ? "on" : ""} />
+        </div>
+        {/* Toujours rendus (envoyes avec le formulaire) : couper les emails ne perd pas les choix. */}
+        <div className={cn("grid gap-5 sm:col-span-2", !alertes && "opacity-50")}>
+          <Champ nom="alertes" libelle={tx.profil.contenuEmail} erreurs={erreurs}>
+            <Puces nom="alertes" etiquette={tx.profil.contenuEmail} options={contenus} valeurs={p.alertes ?? []} />
+          </Champ>
+          <Champ
+            nom="jours_alertes"
+            libelle={tx.profil.joursEmail}
+            aide={f(p.alertes_quota === 7 ? tx.profil.joursTous : tx.profil.joursQuota, { n: p.alertes_quota, heure: p.heure_alertes })}
+            erreurs={erreurs}
+          >
+            <Puces
+              nom="jours_alertes"
+              etiquette={tx.profil.joursEmail}
+              options={jours}
+              valeurs={(p.jours_alertes ?? []).map(String)}
+              max={p.alertes_quota}
+            />
+          </Champ>
         </div>
       </Bloc>
       <Enregistrer enCours={enCours} />

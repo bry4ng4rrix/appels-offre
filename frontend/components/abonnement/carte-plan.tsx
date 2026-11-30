@@ -15,6 +15,7 @@ export async function CartePlan({ plan, vedette, action }: { plan: Plan; vedette
     f(plan.par_jour ? p.parJour : p.enReserve, { n: plan.credits }),
     plan.duree_jours ? f(p.pendant, { j: plan.duree_jours }) : p.sansLimite,
     f(p.prixCredit, { prix: euro(plan.prix_credit) }),
+    ...(plan.alertes_par_semaine ? [plan.alertes_par_semaine === 7 ? p.emailsTous : f(p.emails, { n: plan.alertes_par_semaine })] : []),
   ]
   return (
     <div

@@ -316,6 +316,7 @@ class BouclePlanificateur(TestCase):
         self.cmd = Command(stdout=io.StringIO())
         self.cmd.heure_imposee, self.cmd.cible, self.cmd.processus = None, None, []
         self.cmd.passage = mock.Mock()
+        self.cmd.emails_du_jour = mock.Mock()  # pas de vrai envoi depuis les tests
 
     def a(self, h, m, s=0, jour=14):
         from datetime import datetime

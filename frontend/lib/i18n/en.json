@@ -352,7 +352,9 @@
     "inclus": "Included",
     "demander": "Request this plan",
     "demandeEnvoyee": "Request sent.",
-    "choisirCe": "Choose this plan"
+    "choisirCe": "Choose this plan",
+    "emails": "Alert email {n} day(s) a week",
+    "emailsTous": "Alert email every day"
   },
   "carteMonde": {
     "titre": "{n} open opportunities in {lieux} places",
@@ -438,7 +440,7 @@
     "seuil": "Relevance threshold",
     "seuilAide": "Only opportunities whose score reaches this threshold are suggested.",
     "alertes": "Email alerts",
-    "alertesAide": "New opportunities matching your profile, after each collection run.",
+    "alertesAide": "One email on each day you choose, only when there is something new for you.",
     "deposeLe": "Uploaded on {date}",
     "telecharger": "Download",
     "supprimer": "Delete",
@@ -460,7 +462,16 @@
     "cvDepose": "CV uploaded.",
     "cvSupprime": "CV deleted.",
     "cvChoisir": "Choose a PDF or DOCX file.",
-    "sectionInconnue": "Unknown section."
+    "sectionInconnue": "Unknown section.",
+    "contenuEmail": "Email content",
+    "joursEmail": "Sending days",
+    "joursQuota": "Your plan allows {n} sending day(s) per week. Sent around {heure} (Madagascar time).",
+    "joursTous": "Sent around {heure} (Madagascar time) on the days you tick.",
+    "contenus": {
+      "offres": "Opportunities for you",
+      "echeances": "Upcoming deadlines of opportunities you opened",
+      "abonnement": "End of my subscription"
+    }
   },
   "entree": {
     "masquer": "Hide password",
@@ -564,7 +575,9 @@
     "lotN": "{n} credits as a pack",
     "jours": ", {j} days",
     "sansLimite": ", no end date",
-    "leCredit": "{prix} per credit."
+    "leCredit": "{prix} per credit.",
+    "emails": "Email days per week",
+    "emailsAide": "0 to 7: days on which subscribers can receive their daily email."
   },
   "taches": {
     "toutLancer": "Run everything",
@@ -687,7 +700,11 @@
     "proposes": "{n} offered",
     "sur": "out of {n}.",
     "masqueAide": "A hidden item stays on its opportunities, but is no longer offered in choices.",
-    "rien": "Nothing matches."
+    "rien": "Nothing matches.",
+    "heureAlertes": "Daily email time",
+    "heureAlertesAide": "Madagascar time. At most one email per user per day, on their chosen days only.",
+    "sansAbonnement": "Email days without a subscription",
+    "sansAbonnementAide": "0 to 7. Free trial and admins: every day. Subscribers: set on each plan."
   },
   "messages": {
     "statutEnregistre": "Status saved.",

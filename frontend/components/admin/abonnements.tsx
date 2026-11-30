@@ -93,6 +93,9 @@ export function DialoguePlan({ plan }: { plan?: Plan }) {
           <Champ nom="duree_jours" libelle={tx.adminAbo.duree} aide={tx.adminAbo.dureeAide} erreurs={erreurs}>
             <Input id="duree_jours" name="duree_jours" type="number" min={1} defaultValue={plan?.duree_jours ?? ""} />
           </Champ>
+          <Champ nom="alertes_par_semaine" libelle={tx.adminAbo.emails} aide={tx.adminAbo.emailsAide} erreurs={erreurs}>
+            <Input id="alertes_par_semaine" name="alertes_par_semaine" type="number" min={0} max={7} defaultValue={plan?.alertes_par_semaine ?? 7} required />
+          </Champ>
           <div className="flex items-center justify-between rounded-2xl bg-muted p-3.5">
             <Label htmlFor="actif">{tx.adminAbo.propose}</Label>
             <Switch id="actif" checked={actif} onCheckedChange={setActif} />

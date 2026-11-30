@@ -847,6 +847,13 @@ export interface components {
             /** @description Moyen du paiement en ligne (MVOLA...) ; null : validé à la main. */
             readonly paye_via: string | null;
         };
+        /**
+         * @description * `offres` - Offres pour vous
+         *     * `echeances` - Échéances proches des annonces ouvertes
+         *     * `abonnement` - Fin de mon abonnement
+         * @enum {string}
+         */
+        AlertesEnum: "offres" | "echeances" | "abonnement";
         /** @enum {unknown} */
         BlankEnum: "";
         Carte: {
@@ -996,6 +1003,10 @@ export interface components {
             /** @description Vide : inchangé. */
             smtp_mot_de_passe?: string;
             destinataires?: string[];
+            /** @description HH:MM, email du jour des utilisateurs. */
+            heure_alertes?: string;
+            /** @description Jours d'emails par semaine sans abonnement. */
+            alertes_sans_abonnement?: number;
         };
         EmailTest: {
             message: string;
@@ -1256,6 +1267,10 @@ export interface components {
             mot_de_passe_enregistre: boolean;
             destinataires: string[];
             securites: components["schemas"]["Choix"][];
+            /** @description HH:MM, email du jour des utilisateurs. */
+            heure_alertes: string;
+            /** @description Jours d'emails par semaine sans abonnement. */
+            alertes_sans_abonnement: number;
         };
         PatchedNomRequest: {
             nom?: string;
@@ -1281,6 +1296,11 @@ export interface components {
             duree_jours?: number | null;
             /** Proposé */
             actif?: boolean;
+            /**
+             * Jours d'emails par semaine
+             * @description Jours où l'abonné peut recevoir son email du jour (0 à 7).
+             */
+            alertes_par_semaine?: number;
         };
         /**
          * @description Une section du profil. Les champs typent la saisie (schema) ; la regle
@@ -1360,6 +1380,11 @@ export interface components {
             readonly prix_credit: number;
             /** @description Montant payé en ligne (Papi : ariary seulement). */
             readonly prix_ariary: number;
+            /**
+             * Jours d'emails par semaine
+             * @description Jours où l'abonné peut recevoir son email du jour (0 à 7).
+             */
+            alertes_par_semaine?: number;
         };
         PlanCourt: {
             id: number;
@@ -1391,6 +1416,11 @@ export interface components {
             duree_jours?: number | null;
             /** Proposé */
             actif?: boolean;
+            /**
+             * Jours d'emails par semaine
+             * @description Jours où l'abonné peut recevoir son email du jour (0 à 7).
+             */
+            alertes_par_semaine?: number;
         };
         PoidsRequest: {
             /** @description Compétences */
@@ -1429,7 +1459,16 @@ export interface components {
             teletravail?: boolean;
             /** @description Score minimal des suggestions. */
             seuil?: number;
+            /** @description Email du jour active. */
             notifications?: boolean;
+            /** @description Contenu de l'email du jour. */
+            alertes?: components["schemas"]["AlertesEnum"][];
+            /** @description Jours d'envoi, lundi = 0. Pas plus que alertes_quota. */
+            jours_alertes?: number[];
+            /** @description Jours d'envoi par semaine permis par l'abonnement. */
+            readonly alertes_quota: number;
+            /** @description Heure d'envoi (HH:MM, Madagascar). */
+            readonly heure_alertes: string;
         };
         /**
          * @description Une section du profil. Les champs typent la saisie (schema) ; la regle
@@ -1443,7 +1482,12 @@ export interface components {
             teletravail?: boolean;
             /** @description Score minimal des suggestions. */
             seuil?: number;
+            /** @description Email du jour active. */
             notifications?: boolean;
+            /** @description Contenu de l'email du jour. */
+            alertes?: components["schemas"]["AlertesEnum"][];
+            /** @description Jours d'envoi, lundi = 0. Pas plus que alertes_quota. */
+            jours_alertes?: number[];
         };
         /**
          * @description Une section du profil. Les champs typent la saisie (schema) ; la regle
@@ -1509,6 +1553,8 @@ export interface components {
             pays: components["schemas"]["IdNom"][];
             regions: components["schemas"]["Choix"][];
             types_offres: components["schemas"]["Choix"][];
+            /** @description Contenus possibles de l'email du jour. */
+            alertes: components["schemas"]["Choix"][];
             niveaux_etudes: components["schemas"]["Choix"][];
             types_contrat: components["schemas"]["Choix"][];
             disponibilites: components["schemas"]["Choix"][];

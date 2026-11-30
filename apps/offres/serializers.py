@@ -59,6 +59,7 @@ class ReferenceProfilSerializer(S.Serializer):
     pays = IdNomSerializer(many=True)
     regions = ChoixSerializer(many=True)
     types_offres = ChoixSerializer(many=True)
+    alertes = ChoixSerializer(many=True, help_text="Contenus possibles de l'email du jour.")
     niveaux_etudes = ChoixSerializer(many=True)
     types_contrat = ChoixSerializer(many=True)
     disponibilites = ChoixSerializer(many=True)
@@ -290,7 +291,13 @@ class PreferencesSerializer(SectionSerializer):
     types_offres = S.ListField(child=S.ChoiceField(choices=Preferences.TYPES), required=False)
     teletravail = S.BooleanField(required=False)
     seuil = S.IntegerField(min_value=0, max_value=100, required=False, help_text="Score minimal des suggestions.")
-    notifications = S.BooleanField(required=False)
+    notifications = S.BooleanField(required=False, help_text="Email du jour active.")
+    alertes = S.ListField(child=S.ChoiceField(choices=Preferences.ALERTES), required=False,
+                          help_text="Contenu de l'email du jour.")
+    jours_alertes = S.ListField(child=S.IntegerField(min_value=0, max_value=6), required=False,
+                                help_text="Jours d'envoi, lundi = 0. Pas plus que alertes_quota.")
+    alertes_quota = S.IntegerField(read_only=True, help_text="Jours d'envoi par semaine permis par l'abonnement.")
+    heure_alertes = S.CharField(read_only=True, help_text="Heure d'envoi (HH:MM, Madagascar).")
 
 
 class CvSerializer(S.Serializer):
@@ -331,7 +338,8 @@ class PlanSerializer(S.ModelSerializer):
 
     class Meta:
         model = Plan
-        fields = ["id", "nom", "prix", "credits", "par_jour", "duree_jours", "actif", "prix_credit", "prix_ariary"]
+        fields = ["id", "nom", "prix", "credits", "par_jour", "duree_jours", "actif", "prix_credit", "prix_ariary",
+                  "alertes_par_semaine"]
         extra_kwargs = {"credits": {"min_value": 1}, "prix": {"coerce_to_string": False}}
 
 
@@ -527,6 +535,9 @@ class EmailSerializer(S.Serializer):
     smtp_mot_de_passe = S.CharField(write_only=True, allow_blank=True, required=False,
                                     help_text="Vide : inchangé.")
     destinataires = S.ListField(child=S.CharField(), required=False)
+    heure_alertes = S.RegexField(r"^\d{2}:\d{2}$", required=False, help_text="HH:MM, email du jour des utilisateurs.")
+    alertes_sans_abonnement = S.IntegerField(min_value=0, max_value=7, required=False,
+                                             help_text="Jours d'emails par semaine sans abonnement.")
 
 
 class EmailEnregistreSerializer(MessageSerializer):
@@ -575,6 +586,8 @@ class ParametresEmailSerializer(S.Serializer):
     mot_de_passe_enregistre = S.BooleanField()
     destinataires = S.ListField(child=S.CharField())
     securites = ChoixSerializer(many=True)
+    heure_alertes = S.CharField(help_text="HH:MM, email du jour des utilisateurs.")
+    alertes_sans_abonnement = S.IntegerField(help_text="Jours d'emails par semaine sans abonnement.")
 
 
 class ParametresSerializer(S.Serializer):

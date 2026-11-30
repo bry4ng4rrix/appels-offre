@@ -1,7 +1,7 @@
 {% comment %}Une ligne de la liste des plans (page Abonnements) : `f` (PlanForm), `action`, `bouton`.
 `nouveau_plan` : la ligne vide du bas, pour ajouter un plan.{% endcomment %}
 <form method="post" action="{{ action }}"
-      class="grid items-end gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))_auto_auto_auto] {% if nouveau_plan %}bg-zinc-50/60 dark:bg-zinc-950/40{% endif %}">
+      class="grid items-end gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))_auto_auto_auto] {% if nouveau_plan %}bg-zinc-50/60 dark:bg-zinc-950/40{% endif %}">
   {% csrf_token %}
   <div>
     <label class="etiquette" for="{{ f.nom.id_for_label }}">{% if nouveau_plan %}Nouveau plan{% else %}Nom{% endif %}</label>
@@ -18,6 +18,10 @@
   <div>
     <label class="etiquette" for="{{ f.duree_jours.id_for_label }}">Durée (jours)</label>
     {{ f.duree_jours }}
+  </div>
+  <div>
+    <label class="etiquette" for="{{ f.alertes_par_semaine.id_for_label }}" title="Jours où l'abonné peut recevoir son email du jour (0 à 7).">Emails / sem.</label>
+    {{ f.alertes_par_semaine }}
   </div>
   <label class="flex items-center gap-2 pb-2 text-sm text-zinc-700 dark:text-zinc-300" title="Coché : les crédits sont disponibles chaque jour. Décoché : un lot unique.">
     {{ f.par_jour }} Chaque jour

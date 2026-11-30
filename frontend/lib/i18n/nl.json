@@ -116,7 +116,7 @@
     "etats": { "actif": "Actief", "termine": "Beëindigd", "attente": "In behandeling", "refuse": "Geweigerd" }
   },
   "paiement": { "attente": "Betaling wordt bevestigd…", "attenteTexte": "Uw tegoeden worden toegevoegd zodra de betaling is bevestigd. Deze pagina werkt zichzelf bij.", "paye": "Betaling ontvangen: abonnement {plan} geactiveerd", "payeTexte": "{montant} betaald met {moyen} op {date}. Uw tegoeden zijn beschikbaar.", "expire": "Betaallink verlopen", "expireTexte": "Deze link is niet meer geldig. Kies uw abonnement opnieuw om te betalen.", "echec": "Betaling niet bevestigd", "echecTexte": "De betaling is niet bevestigd. Als uw rekening is belast, schrijf dan naar contact@labeltechnology.mg met referentie {ref}.", "reprendre": "Betaling hervatten", "retour": "Terug naar abonnementen", "voirCredits": "Mijn tegoeden bekijken", "reessayer": "Een abonnement kiezen", "reference": "Referentie {ref}", "carte": "bankkaart" },
-  "plan": {
+  "plan": { "emails": "Meldingsmail {n} dag(en) per week", "emailsTous": "Meldingsmail elke dag",
     "payer": "{montant} betalen", "moyens": "MVola, Orange Money, Airtel Money of Visa-kaart", "autreMoyen": "Betalen via overschrijving of contant",
     "parJour": "{n} tegoeden per dag", "enReserve": "{n} tegoeden in reserve",
     "pendant": "Gedurende {j} dagen", "sansLimite": "Zonder einddatum",
@@ -149,7 +149,7 @@
     "villesAide": "Gescheiden door komma's.", "villes": "Steden", "villesExemple": "Antananarivo, Toamasina", "quoi": "Wat", "typesOffres": "Soorten aanbiedingen",
     "suggestions": "Suggesties en meldingen", "teletravail": "Open voor thuiswerk", "teletravailAide": "Aanbiedingen op afstand tellen als dichtbij.",
     "seuil": "Relevantiedrempel", "seuilAide": "U krijgt alleen aanbiedingen voorgesteld waarvan de score deze drempel haalt.", "alertes": "E-mailmeldingen",
-    "alertesAide": "Nieuwe passende aanbiedingen, na elke verzamelronde.", "deposeLe": "Geüpload op {date}", "telecharger": "Downloaden",
+    "alertesAide": "Eén e-mail op elke gekozen dag, alleen als er iets nieuws voor u is.", "contenuEmail": "Inhoud van de e-mail", "joursEmail": "Verzenddagen", "joursQuota": "Uw abonnement staat {n} verzenddag(en) per week toe. Verzending rond {heure} (tijd op Madagaskar).", "joursTous": "Verzending rond {heure} (tijd op Madagaskar) op de aangevinkte dagen.", "contenus": { "offres": "Aanbiedingen voor u", "echeances": "Naderende deadlines van geopende aanbiedingen", "abonnement": "Einde van mijn abonnement" }, "deposeLe": "Geüpload op {date}", "telecharger": "Downloaden",
     "supprimer": "Verwijderen", "remplacerCv": "Uw cv vervangen", "deposerCv": "Uw cv uploaden",
     "cvAide": "PDF of DOCX, maximaal 5 MB. Het blijft privé: alleen beheerders kunnen het lezen.", "choisirFichier": "Een bestand kiezen",
     "deposerLeCv": "Cv uploaden", "ongletPerso": "Identiteit", "ongletPro": "Loopbaan", "ongletDomaines": "Vakgebieden", "ongletPreferences": "Voorkeuren",

@@ -12,6 +12,8 @@ Le planificateur redemarre avec Docker (ou le VPS) : a chaque tour, il reprend
 aussi la tache qu'un redemarrage a coupee, la ou elle s'etait arretee.
 """
 
+import subprocess
+import sys
 import time
 from datetime import datetime, timedelta
 
@@ -91,6 +93,14 @@ class Command(BaseCommand):
             nuit = prochaine
         self.cible_nuit = nuit
 
+        # Email du jour des utilisateurs, a l'heure reglee : sous-processus, l'envoi SMTP
+        # ne bloque pas la boucle. Pas de pause du week-end : chacun choisit ses jours.
+        envoi = getattr(self, "cible_alertes", None)
+        if envoi and maintenant >= envoi and not parametres.automatismes_suspendus:
+            self.emails_du_jour()
+        if envoi is None or maintenant >= envoi or envoi.time() != parametres.heure_alertes:
+            self.cible_alertes = prochaine_execution(maintenant, parametres.heure_alertes)
+
         # Paiements Papi : la notification n'est envoyee qu'une fois. Meme le week-end ou
         # automatismes suspendus : ce sont des clients qui ont paye, pas la collecte.
         if maintenant >= getattr(self, "paiements_le", maintenant):
@@ -108,6 +118,12 @@ class Command(BaseCommand):
         if self.cible_nuit > maintenant:
             delais.append((self.cible_nuit - maintenant).total_seconds())
         return max(1.0, min(60.0, *delais))
+
+    def emails_du_jour(self):
+        """Lance `envoyer_alertes` sans l'attendre (recolte avec les autres processus)."""
+        self.processus.append(subprocess.Popen(
+            [sys.executable, str(settings.BASE_DIR / "manage.py"), "envoyer_alertes"]))
+        self.stdout.write("Emails du jour lances.")
 
     def nuit(self) -> bool:
         """Lance l'organisation de nuit sans l'attendre. False si une tache occupe la place."""

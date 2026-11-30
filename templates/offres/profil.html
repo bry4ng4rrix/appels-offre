@@ -159,6 +159,8 @@
     {% include "offres/_champ.html" with champ=f.teletravail %}
     <div class="sm:max-w-48">{% include "offres/_champ.html" with champ=f.seuil %}</div>
     {% include "offres/_champ.html" with champ=f.notifications %}
+    {% include "offres/_champ.html" with champ=f.alertes %}
+    {% include "offres/_champ.html" with champ=f.jours_alertes %}
     <div class="flex flex-wrap gap-2">
       <button type="submit" class="btn btn-primaire" name="suivant" value="suggestions">Enregistrer et voir mes suggestions</button>
       <button type="submit" class="btn">Enregistrer</button>

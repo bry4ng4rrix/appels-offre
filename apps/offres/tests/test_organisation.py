@@ -36,8 +36,7 @@ class MarqueDeTri(TestCase):
         Offre.objects.create(id="neuve", source="test", titre=TITRE_INFO, **FAUX)
         t = Tache.objects.create(nom="tout", phase=2)
         with mock.patch("apps.offres.management.commands.tout.verifier_offres", return_value=Counter()), \
-             mock.patch("apps.offres.services.alertes.traiter",
-                        return_value={"creees": 0, "emails": 0, "offres": 0, "echecs": 0}):
+             mock.patch("apps.offres.services.alertes.preparer", return_value=0):
             call_command("tout", "--tache", str(t.pk), stdout=mock.MagicMock())
         deja, neuve = Offre.objects.get(pk="deja"), Offre.objects.get(pk="neuve")
         self.assertEqual((deja.secteur, deja.trie_le), ("autre", hier))  # pas retriee
@@ -107,6 +106,7 @@ class PlanificationDeNuit(TestCase):
         self.cmd = Command(stdout=io.StringIO())
         self.cmd.heure_imposee, self.cmd.cible, self.cmd.processus = None, None, []
         self.cmd.passage = mock.Mock()
+        self.cmd.emails_du_jour = mock.Mock()  # pas de vrai envoi depuis les tests
         self.cmd.nuit = mock.Mock(return_value=True)
 
     def a(self, h, m):

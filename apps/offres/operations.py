@@ -157,6 +157,23 @@ def regler_email(reglages, donnees) -> tuple[str, bool]:
             invalides.append(adresse)
     if invalides:
         erreurs.append("adresse invalide : " + ", ".join(invalides))
+    # Email du jour des utilisateurs : heure d'envoi et quota sans abonnement (absents : inchanges).
+    champs_jour = []
+    if donnees.get("heure_alertes"):
+        try:
+            reglages.heure_alertes = datetime.strptime(str(donnees["heure_alertes"]), "%H:%M").time()
+            champs_jour.append("heure_alertes")
+        except ValueError:
+            erreurs.append("heure de l'email du jour illisible (HH:MM)")
+    if donnees.get("alertes_sans_abonnement") not in (None, ""):
+        try:
+            sans = int(donnees["alertes_sans_abonnement"])
+            if not 0 <= sans <= 7:
+                raise ValueError
+            reglages.alertes_sans_abonnement = sans
+            champs_jour.append("alertes_sans_abonnement")
+        except (TypeError, ValueError):
+            erreurs.append("jours d'emails sans abonnement : de 0 à 7")
     if erreurs:
         raise ValueError("Email non enregistré : " + " ; ".join(erreurs) + ".")
 
@@ -174,7 +191,7 @@ def regler_email(reglages, donnees) -> tuple[str, bool]:
     reglages.smtp_utilisateur = utilisateur
     reglages.destinataires = ", ".join(destinataires)
     reglages.save(update_fields=["smtp_hote", "smtp_port", "smtp_securite", "smtp_utilisateur",
-                                 "smtp_mot_de_passe", "destinataires"])
+                                 "smtp_mot_de_passe", "destinataires", *champs_jour])
 
     message = "Configuration email enregistrée."
     if efface:

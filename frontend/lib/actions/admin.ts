@@ -25,6 +25,7 @@ export async function enregistrerPlan(id: number | null, _: Resultat | null, f: 
     par_jour: f.get("par_jour") === "on",
     duree_jours: duree ? Number(duree) : null,
     actif: f.get("actif") === "on",
+    alertes_par_semaine: Number(texte(f, "alertes_par_semaine") || 0),
   }
   const d = await dicoAction()
   const r = await executer(
@@ -67,6 +68,8 @@ export async function reglerEmail(_: Resultat | null, f: FormData): Promise<Resu
     smtp_utilisateur: texte(f, "smtp_utilisateur"),
     smtp_mot_de_passe: String(f.get("smtp_mot_de_passe") ?? ""),
     destinataires: texte(f, "destinataires").split(/[\s,;]+/).filter(Boolean),
+    heure_alertes: texte(f, "heure_alertes"),
+    alertes_sans_abonnement: Number(texte(f, "alertes_sans_abonnement") || 0),
   }
   return executer(() => api<Message>(`${A}/parametres/email/`, { methode: "POST", corps }), (d) => d?.message)
 }
