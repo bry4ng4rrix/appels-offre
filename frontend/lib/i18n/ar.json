@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "{n} عروض مفتوحة في {lieux} مكانًا", "texte": "كل نقطة تجمع عروض بلد أو مدينة.",
     "sansPosition": "{n} عروض بلا مكان محدد لا تظهر هنا.", "aria": "خريطة العالم للعروض حسب المكان",
-    "point": "{lieu}: {n} عروض، منها {u} عاجلة", "zoomer": "تكبير", "dezoomer": "تصغير", "ensemble": "عرض شامل",
+    "point": "{lieu}: {n} عروض، منها {u} عاجلة", "zoomer": "تكبير", "dezoomer": "تصغير", "ensemble": "عرض شامل", "vues": "نمط الخريطة", "vueSimple": "مبسطة", "vuePlan": "خريطة", "vueSatellite": "قمر صناعي",
     "legendeTaille": "الحجم: عدد العروض", "legendeHalo": "الهالة: عروض تُغلق خلال 7 أيام", "offres": "عروض", "marches": "مناقصات",
     "postes": "وظائف", "urgentes": "{n} تُغلق خلال 7 أيام", "voirOffres": "عرض العروض الـ {n}", "creerPourVoir": "أنشئ حسابًا لرؤيتها",
     "actifs": "الأماكن الأكثر نشاطًا", "cliquez": "انقر على نقطة أو مكان لرؤية عروضه.", "heroLien": "فتح خريطة العروض",

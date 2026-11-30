@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "{n} ofertas abiertas en {lieux} lugares", "texte": "Cada punto agrupa las ofertas de un país o de una ciudad.",
     "sansPosition": "{n} ofertas sin lugar preciso no aparecen.", "aria": "Mapa mundial de las ofertas por lugar",
-    "point": "{lieu}: {n} ofertas, {u} urgentes", "zoomer": "Acercar", "dezoomer": "Alejar", "ensemble": "Vista general",
+    "point": "{lieu}: {n} ofertas, {u} urgentes", "zoomer": "Acercar", "dezoomer": "Alejar", "ensemble": "Vista general", "vues": "Fondo del mapa", "vueSimple": "Simple", "vuePlan": "Mapa", "vueSatellite": "Satélite",
     "legendeTaille": "Tamaño: número de ofertas", "legendeHalo": "Halo: ofertas que cierran en menos de 7 días", "offres": "ofertas", "marches": "licitaciones",
     "postes": "empleos", "urgentes": "{n} cierran en menos de 7 días", "voirOffres": "Ver las {n} ofertas", "creerPourVoir": "Cree una cuenta para verlas",
     "actifs": "Lugares más activos", "cliquez": "Haga clic en un punto o un lugar para ver sus ofertas.", "heroLien": "Abrir el mapa de ofertas",

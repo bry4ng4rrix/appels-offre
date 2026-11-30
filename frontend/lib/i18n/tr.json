@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "{lieux} yerde {n} açık ilan", "texte": "Her nokta bir ülkenin veya şehrin ilanlarını toplar.",
     "sansPosition": "Kesin yeri olmayan {n} ilan gösterilmiyor.", "aria": "Yerlere göre ilanların dünya haritası",
-    "point": "{lieu}: {n} ilan, {u} acil", "zoomer": "Yakınlaştır", "dezoomer": "Uzaklaştır", "ensemble": "Genel görünüm",
+    "point": "{lieu}: {n} ilan, {u} acil", "zoomer": "Yakınlaştır", "dezoomer": "Uzaklaştır", "ensemble": "Genel görünüm", "vues": "Harita görünümü", "vueSimple": "Sade", "vuePlan": "Harita", "vueSatellite": "Uydu",
     "legendeTaille": "Boyut: ilan sayısı", "legendeHalo": "Hale: 7 gün içinde kapanan ilanlar", "offres": "ilan", "marches": "ihale",
     "postes": "iş", "urgentes": "{n} ilan 7 gün içinde kapanıyor", "voirOffres": "{n} ilanı gör", "creerPourVoir": "Görmek için hesap oluşturun",
     "actifs": "En hareketli yerler", "cliquez": "İlanlarını görmek için bir noktaya veya yere tıklayın.", "heroLien": "İlan haritasını aç",

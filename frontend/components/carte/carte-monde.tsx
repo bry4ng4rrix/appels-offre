@@ -1,9 +1,12 @@
 "use client"
 
+import "leaflet/dist/leaflet.css"
+
+import type * as Leaflet from "leaflet"
 import { AnimatePresence, motion } from "motion/react"
 import { ArrowRightIcon, MinusIcon, PlusIcon, RotateCcwIcon, XIcon } from "lucide-react"
 import Link from "next/link"
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import { useDico } from "@/components/app/traductions"
 import { Button } from "@/components/ui/button"
@@ -22,39 +25,135 @@ export type Point = {
   exemples?: { id: string; titre: string }[]
 }
 
-// Meme projection que le fond de carte (equirectangulaire, 84 N a 56 S, 2000 x 800).
-const L = 2000
-const H = 800
-const projeter = (lat: number, lon: number) => ({ x: ((lon + 180) / 360) * L, y: ((84 - lat) / 140) * H })
-const VUE_INITIALE = { x: 0, y: 0, w: L, h: H }
+// Fond "epure" : le trace du site reprojete en Mercator (84 N a 56 S), comme les tuiles.
+const CADRE: Leaflet.LatLngBoundsExpression = [[-56, -180], [84, 180]]
+const MONDE: Leaflet.LatLngBoundsExpression = [[-85, -180], [85, 180]]
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services"
+const VUES = ["simple", "plan", "satellite"] as const
+type Vue = (typeof VUES)[number]
 
 type Props = { points: Point[]; connecte: boolean; parametres: string }
+
+const PASTILLE = "absolute inset-0 rounded-full border-2 border-card transition-colors duration-200"
+const teinte = (p: Point, actif: boolean) =>
+  actif ? "bg-primary" : p.urgentes > 0 ? "bg-ambre/80 hover:bg-ambre" : "bg-ambre/45 hover:bg-ambre/70"
 
 export function CarteMonde({ points, connecte, parametres }: Props) {
   const d = useDico()
   const c = d.carteMonde
   const fr = new Intl.NumberFormat(d.locale)
-  const [vue, setVue] = useState(VUE_INITIALE)
   const [choisi, setChoisi] = useState<Point | null>(null)
-  const svg = useRef<SVGSVGElement>(null)
-  const glisse = useRef<{ x: number; y: number; vx: number; vy: number; bouge: boolean } | null>(null)
+  const [vue, setVue] = useState<Vue>("simple")
+  const conteneur = useRef<HTMLDivElement>(null)
+  const pastilles = useRef(new Map<string, Element>())
+  const [carte, setCarte] = useState<{ L: typeof Leaflet; map: Leaflet.Map; fonds: Record<Vue, Leaflet.Layer>; points: Leaflet.LayerGroup } | null>(null)
 
   const max = Math.max(1, ...points.map((p) => p.total))
   // Les plus gros dessous, pour que les petits restent cliquables.
   const tries = useMemo(() => [...points].sort((a, b) => b.total - a.total), [points])
   const pressants = useMemo(() => new Set(tries.filter((p) => p.urgentes > 0).slice(0, 14).map((p) => p.lieu)), [tries])
-  const echelle = vue.w / L
 
-  function zoomer(facteur: number, cx = vue.x + vue.w / 2, cy = vue.y + vue.h / 2) {
-    const w = Math.min(L, Math.max(L / 12, vue.w * facteur))
-    const h = (w / L) * H
-    setVue({ x: cx - (cx - vue.x) * (w / vue.w), y: cy - (cy - vue.y) * (h / vue.h), w, h })
-  }
+  const ensemble = (map: Leaflet.Map, L: typeof Leaflet) =>
+    points.length ? map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lon])), { padding: [32, 32], maxZoom: 5 }) : map.fitBounds(CADRE)
 
-  function versSvg(e: { clientX: number; clientY: number }) {
-    const r = svg.current!.getBoundingClientRect()
-    return { x: vue.x + ((e.clientX - r.left) / r.width) * vue.w, y: vue.y + ((e.clientY - r.top) / r.height) * vue.h }
-  }
+  // Leaflet touche a `window` des l'import : charge cote navigateur seulement.
+  useEffect(() => {
+    let annule = false
+    let map: Leaflet.Map | undefined
+    import("leaflet").then((L) => {
+      if (annule || !conteneur.current) return
+      map = L.map(conteneur.current, { zoomControl: false, attributionControl: false, maxBounds: MONDE, maxBoundsViscosity: 1, zoomSnap: 0.5 })
+      L.control.attribution({ prefix: false }).addTo(map)
+      // Pas de vide sur les cotes : la carte couvre toujours la largeur du cadre.
+      const plancher = () => map!.setMinZoom(Math.max(1, map!.getBoundsZoom(MONDE, true)))
+      map.on("resize", plancher)
+      plancher()
+      const fonds: Record<Vue, Leaflet.Layer> = {
+        simple: L.layerGroup([
+          L.imageOverlay("/monde-mercator-clair.svg", CADRE, { className: "dark:hidden" }),
+          L.imageOverlay("/monde-mercator-sombre.svg", CADRE, { className: "hidden dark:block" }),
+        ]),
+        plan: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          className: "tuiles-plan",
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }),
+        satellite: L.layerGroup([
+          L.tileLayer(`${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`, {
+            maxZoom: 18,
+            attribution: "&copy; Esri, Maxar, Earthstar Geographics",
+          }),
+          L.tileLayer(`${ESRI}/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 18 }),
+        ]),
+      }
+      setCarte({ L, map, fonds, points: L.layerGroup().addTo(map) })
+    })
+    return () => {
+      annule = true
+      map?.remove()
+      setCarte(null)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!carte) return
+    const { map, fonds } = carte
+    for (const v of VUES) if (v !== vue) fonds[v].remove()
+    fonds[vue].addTo(map)
+    map.setMaxZoom(vue === "simple" ? 6 : 18)
+  }, [carte, vue])
+
+  // Premier cadrage sur les lieux ; les filtres changent les points, pas la vue.
+  useEffect(() => {
+    if (carte) ensemble(carte.map, carte.L)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [carte])
+
+  useEffect(() => {
+    if (!carte) return
+    const { L, points: calque } = carte
+    calque.clearLayers()
+    pastilles.current.clear()
+    tries.forEach((p, rang) => {
+      const taille = Math.round(12 + 28 * Math.sqrt(p.total / max))
+      const nom = f(c.point, { lieu: p.lieu, n: p.total, u: p.urgentes })
+      const marqueur = L.marker([p.lat, p.lon], {
+        keyboard: true,
+        title: nom,
+        zIndexOffset: rang * 1000,
+        icon: L.divIcon({
+          className: "rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring",
+          iconSize: [taille, taille],
+          html:
+            (pressants.has(p.lieu) ? '<span class="onde absolute inset-0 rounded-full bg-urgent/40"></span>' : "") +
+            '<span data-pastille></span>',
+        }),
+      })
+      // Leaflet 1.9 ne transforme pas Entree en clic : le clavier est gere ici.
+      marqueur
+        .on("click", () => setChoisi(p))
+        .on("keydown", (e) => {
+          const ev = (e as Leaflet.LeafletKeyboardEvent).originalEvent
+          if (ev.key !== "Enter" && ev.key !== " ") return
+          ev.preventDefault()
+          setChoisi(p)
+        })
+        .addTo(calque)
+      const el = marqueur.getElement()
+      el?.setAttribute("role", "button")
+      el?.setAttribute("aria-label", nom)
+      const pastille = el?.querySelector("[data-pastille]")
+      if (pastille) pastilles.current.set(p.lieu, pastille)
+    })
+  }, [carte, tries, pressants, max, c.point])
+
+  // Le choix change la couleur sans recreer les points : le focus clavier reste en place.
+  useEffect(() => {
+    for (const p of tries) {
+      const pastille = pastilles.current.get(p.lieu)
+      if (pastille) pastille.className = `${PASTILLE} ${teinte(p, choisi?.lieu === p.lieu)}`
+    }
+  }, [carte, tries, pressants, max, c.point, choisi])
 
   const lienOffres = (lieu: string) => {
     const p = new URLSearchParams(parametres)
@@ -65,70 +164,36 @@ export function CarteMonde({ points, connecte, parametres }: Props) {
   return (
     <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="relative overflow-hidden rounded-[26px] verre-carte ">
-        <svg
-          ref={svg}
-          viewBox={`${vue.x} ${vue.y} ${vue.w} ${vue.h}`}
-          className="block aspect-[5/2] w-full cursor-grab touch-none select-none active:cursor-grabbing"
-          role="img"
+        <div
+          ref={conteneur}
+          role="region"
           aria-label={c.aria}
-          onWheel={(e) => {
-            const c = versSvg(e)
-            zoomer(e.deltaY > 0 ? 1.2 : 1 / 1.2, c.x, c.y)
-          }}
-          onPointerDown={(e) => {
-            glisse.current = { x: e.clientX, y: e.clientY, vx: vue.x, vy: vue.y, bouge: false }
-            e.currentTarget.setPointerCapture(e.pointerId)
-          }}
-          onPointerMove={(e) => {
-            const g = glisse.current
-            if (!g) return
-            const r = svg.current!.getBoundingClientRect()
-            const dx = e.clientX - g.x
-            const dy = e.clientY - g.y
-            if (Math.abs(dx) + Math.abs(dy) > 3) g.bouge = true
-            setVue((v) => ({ ...v, x: g.vx - (dx / r.width) * v.w, y: g.vy - (dy / r.height) * v.h }))
-          }}
-          onPointerUp={() => setTimeout(() => (glisse.current = null))}
-        >
-          <image href="/monde-clair.svg" width={L} height={H} className="dark:hidden" />
-          <image href="/monde-sombre.svg" width={L} height={H} className="hidden dark:inline" />
-          {tries.map((p) => {
-            const { x, y } = projeter(p.lat, p.lon)
-            const r = (8 + 26 * Math.sqrt(p.total / max)) * Math.max(0.35, echelle)
-            const actif = choisi?.lieu === p.lieu
-            return (
-              <g
-                key={p.lieu}
-                role="button"
-                tabIndex={0}
-                aria-label={f(c.point, { lieu: p.lieu, n: p.total, u: p.urgentes })}
-                className="cursor-pointer outline-none [&:focus-visible>circle:last-child]:stroke-ring"
-                onClick={() => !glisse.current?.bouge && setChoisi(p)}
-                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setChoisi(p)}
-              >
-                {pressants.has(p.lieu) && <circle cx={x} cy={y} r={r} className="onde fill-urgent/40" />}
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={r}
-                  strokeWidth={2 * Math.max(0.35, echelle)}
-                  className={cn(
-                    "stroke-card transition-[fill] duration-200",
-                    actif ? "fill-primary" : p.urgentes > 0 ? "fill-ambre/80 hover:fill-ambre" : "fill-ambre/45 hover:fill-ambre/70",
-                  )}
-                />
-              </g>
-            )
-          })}
-        </svg>
-        <div className="absolute top-2 end-2 flex gap-1.5 sm:top-3 sm:end-3 sm:flex-col">
-          <Button size="icon" variant="secondary" aria-label={c.zoomer} onClick={() => zoomer(0.6)}>
+          className="isolate aspect-[4/3] w-full bg-transparent! font-sans! sm:aspect-[2/1]"
+        />
+        <div role="group" aria-label={c.vues} className="absolute top-2 start-2 flex rounded-full verre-carte p-1 backdrop-blur sm:top-3 sm:start-3">
+          {VUES.map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={vue === v}
+              onClick={() => setVue(v)}
+              className={cn(
+                "h-8 rounded-full px-3 text-xs font-medium transition-colors",
+                vue === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {{ simple: c.vueSimple, plan: c.vuePlan, satellite: c.vueSatellite }[v]}
+            </button>
+          ))}
+        </div>
+        <div className="absolute top-2 end-2 flex flex-col gap-1.5 sm:top-3 sm:end-3">
+          <Button size="icon" variant="secondary" className="bg-card/85 backdrop-blur hover:bg-card" aria-label={c.zoomer} onClick={() => carte?.map.zoomIn()}>
             <PlusIcon />
           </Button>
-          <Button size="icon" variant="secondary" aria-label={c.dezoomer} onClick={() => zoomer(1 / 0.6)}>
+          <Button size="icon" variant="secondary" className="bg-card/85 backdrop-blur hover:bg-card" aria-label={c.dezoomer} onClick={() => carte?.map.zoomOut()}>
             <MinusIcon />
           </Button>
-          <Button size="icon" variant="secondary" aria-label={c.ensemble} onClick={() => setVue(VUE_INITIALE)}>
+          <Button size="icon" variant="secondary" className="bg-card/85 backdrop-blur hover:bg-card" aria-label={c.ensemble} onClick={() => carte && ensemble(carte.map, carte.L)}>
             <RotateCcwIcon />
           </Button>
         </div>

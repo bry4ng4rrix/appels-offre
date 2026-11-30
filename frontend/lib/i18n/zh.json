@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "{lieux} 个地点共有 {n} 个开放中的机会", "texte": "每个点汇总一个国家或城市的机会。",
     "sansPosition": "{n} 个没有确切地点的机会未显示。", "aria": "按地点显示机会的世界地图",
-    "point": "{lieu}：{n} 个机会，其中 {u} 个紧急", "zoomer": "放大", "dezoomer": "缩小", "ensemble": "总览",
+    "point": "{lieu}：{n} 个机会，其中 {u} 个紧急", "zoomer": "放大", "dezoomer": "缩小", "ensemble": "总览", "vues": "底图", "vueSimple": "简洁", "vuePlan": "地图", "vueSatellite": "卫星",
     "legendeTaille": "大小：机会数量", "legendeHalo": "光晕：7 天内截止的机会", "offres": "机会", "marches": "招标",
     "postes": "职位", "urgentes": "{n} 个在 7 天内截止", "voirOffres": "查看这 {n} 个机会", "creerPourVoir": "创建账户即可查看",
     "actifs": "最活跃的地点", "cliquez": "点击某个点或地点，查看其机会。", "heroLien": "打开机会地图",

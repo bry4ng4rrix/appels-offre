@@ -194,6 +194,18 @@ body::before {
   animation: battement 1.6s ease-in-out infinite;
 }
 
+/* Carte des offres (Leaflet) : fond "plan" lisible en theme sombre, mentions aux couleurs du site. */
+.dark .tuiles-plan {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+}
+.leaflet-container .leaflet-control-attribution.leaflet-control {
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  color: var(--muted-foreground);
+}
+.leaflet-container .leaflet-control-attribution a {
+  color: inherit;
+}
+
 /* Halo des points de la carte du monde. */
 @keyframes onde {
   from { opacity: 0.55; transform: scale(1); }

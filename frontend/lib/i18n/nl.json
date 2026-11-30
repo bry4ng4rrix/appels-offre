@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "{n} open aanbiedingen op {lieux} plaatsen", "texte": "Elk punt bundelt de aanbiedingen van een land of een stad.",
     "sansPosition": "{n} aanbiedingen zonder precieze plaats worden niet getoond.", "aria": "Wereldkaart van de aanbiedingen per plaats",
-    "point": "{lieu}: {n} aanbiedingen, waarvan {u} dringend", "zoomer": "Inzoomen", "dezoomer": "Uitzoomen", "ensemble": "Overzicht",
+    "point": "{lieu}: {n} aanbiedingen, waarvan {u} dringend", "zoomer": "Inzoomen", "dezoomer": "Uitzoomen", "ensemble": "Overzicht", "vues": "Kaartstijl", "vueSimple": "Eenvoudig", "vuePlan": "Kaart", "vueSatellite": "Satelliet",
     "legendeTaille": "Grootte: aantal aanbiedingen", "legendeHalo": "Halo: aanbiedingen die binnen 7 dagen sluiten", "offres": "aanbiedingen", "marches": "aanbestedingen",
     "postes": "vacatures", "urgentes": "{n} sluiten binnen 7 dagen", "voirOffres": "De {n} aanbiedingen bekijken", "creerPourVoir": "Maak een account aan om ze te zien",
     "actifs": "Meest actieve plaatsen", "cliquez": "Klik op een punt of plaats om de aanbiedingen te zien.", "heroLien": "De kaart van de aanbiedingen openen",

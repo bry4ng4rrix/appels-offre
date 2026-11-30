@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "Fursa {n} zilizo wazi katika maeneo {lieux}", "texte": "Kila nukta inakusanya fursa za nchi au mji mmoja.",
     "sansPosition": "Fursa {n} zisizo na mahali mahususi hazionyeshwi.", "aria": "Ramani ya dunia ya fursa kwa mahali",
-    "point": "{lieu}: fursa {n}, kati yake {u} za haraka", "zoomer": "Kuza", "dezoomer": "Punguza", "ensemble": "Mwonekano wote",
+    "point": "{lieu}: fursa {n}, kati yake {u} za haraka", "zoomer": "Kuza", "dezoomer": "Punguza", "ensemble": "Mwonekano wote", "vues": "Mtindo wa ramani", "vueSimple": "Rahisi", "vuePlan": "Ramani", "vueSatellite": "Setilaiti",
     "legendeTaille": "Ukubwa: idadi ya fursa", "legendeHalo": "Mwanga: fursa zinazofungwa ndani ya siku 7", "offres": "fursa", "marches": "zabuni",
     "postes": "nafasi za kazi", "urgentes": "{n} zinafungwa ndani ya siku 7", "voirOffres": "Angalia fursa {n}", "creerPourVoir": "Fungua akaunti ili uzione",
     "actifs": "Maeneo yenye shughuli nyingi", "cliquez": "Bofya nukta au mahali ili kuona fursa zake.", "heroLien": "Fungua ramani ya fursa",

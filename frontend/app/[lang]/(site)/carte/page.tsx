@@ -23,7 +23,7 @@ export default function PageCarte({ searchParams }: PageProps<"/[lang]/carte">) 
       fallback={
         <Panneau>
           <Skeleton className="h-7 w-64" />
-          <Skeleton className="mt-6 aspect-[5/2] w-full rounded-[26px]" />
+          <Skeleton className="mt-6 aspect-[4/3] w-full rounded-[26px] sm:aspect-[2/1]" />
         </Panneau>
       }
     >

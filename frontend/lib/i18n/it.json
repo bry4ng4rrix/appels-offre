@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "{n} offerte aperte in {lieux} luoghi", "texte": "Ogni punto raggruppa le offerte di un paese o di una città.",
     "sansPosition": "{n} offerte senza luogo preciso non sono mostrate.", "aria": "Mappa del mondo delle offerte per luogo",
-    "point": "{lieu}: {n} offerte, di cui {u} urgenti", "zoomer": "Ingrandisci", "dezoomer": "Riduci", "ensemble": "Vista d'insieme",
+    "point": "{lieu}: {n} offerte, di cui {u} urgenti", "zoomer": "Ingrandisci", "dezoomer": "Riduci", "ensemble": "Vista d'insieme", "vues": "Sfondo della mappa", "vueSimple": "Essenziale", "vuePlan": "Mappa", "vueSatellite": "Satellite",
     "legendeTaille": "Dimensione: numero di offerte", "legendeHalo": "Alone: offerte in scadenza entro 7 giorni", "offres": "offerte", "marches": "gare",
     "postes": "lavori", "urgentes": "{n} in scadenza entro 7 giorni", "voirOffres": "Vedi le {n} offerte", "creerPourVoir": "Crea un account per vederle",
     "actifs": "Luoghi più attivi", "cliquez": "Fai clic su un punto o su un luogo per vederne le offerte.", "heroLien": "Apri la mappa delle offerte",

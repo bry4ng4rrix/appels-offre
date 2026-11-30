@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "{lieux} か所で受付中の案件 {n} 件", "texte": "各ポイントは国または都市ごとの案件をまとめています。",
     "sansPosition": "場所が特定できない {n} 件は表示されていません。", "aria": "場所別の案件を示す世界地図",
-    "point": "{lieu}：{n} 件、うち緊急 {u} 件", "zoomer": "拡大", "dezoomer": "縮小", "ensemble": "全体表示",
+    "point": "{lieu}：{n} 件、うち緊急 {u} 件", "zoomer": "拡大", "dezoomer": "縮小", "ensemble": "全体表示", "vues": "地図の表示", "vueSimple": "シンプル", "vuePlan": "地図", "vueSatellite": "航空写真",
     "legendeTaille": "大きさ：案件数", "legendeHalo": "光の輪：7 日以内に締め切りの案件", "offres": "件", "marches": "入札",
     "postes": "求人", "urgentes": "{n} 件が 7 日以内に締め切り", "voirOffres": "{n} 件の案件を見る", "creerPourVoir": "見るにはアカウントを作成",
     "actifs": "案件の多い場所", "cliquez": "ポイントまたは場所をクリックすると案件が表示されます。", "heroLien": "案件マップを開く",

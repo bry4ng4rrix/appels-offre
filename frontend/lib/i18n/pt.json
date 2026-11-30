@@ -125,7 +125,7 @@
   "carteMonde": {
     "titre": "{n} oportunidades abertas em {lieux} locais", "texte": "Cada ponto agrupa as oportunidades de um país ou de uma cidade.",
     "sansPosition": "{n} oportunidades sem local preciso não aparecem.", "aria": "Mapa-mundo das oportunidades por local",
-    "point": "{lieu}: {n} oportunidades, {u} urgentes", "zoomer": "Aproximar", "dezoomer": "Afastar", "ensemble": "Vista geral",
+    "point": "{lieu}: {n} oportunidades, {u} urgentes", "zoomer": "Aproximar", "dezoomer": "Afastar", "ensemble": "Vista geral", "vues": "Fundo do mapa", "vueSimple": "Simples", "vuePlan": "Mapa", "vueSatellite": "Satélite",
     "legendeTaille": "Tamanho: número de oportunidades", "legendeHalo": "Halo: oportunidades que fecham em menos de 7 dias", "offres": "oportunidades",
     "marches": "concursos", "postes": "empregos", "urgentes": "{n} fecham em menos de 7 dias", "voirOffres": "Ver as {n} oportunidades",
     "creerPourVoir": "Crie uma conta para as ver", "actifs": "Locais mais ativos", "cliquez": "Clique num ponto ou num local para ver as oportunidades.",
