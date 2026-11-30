@@ -5,7 +5,7 @@ import re
 from django import forms
 
 from .fichiers import verifier_cv, verifier_photo
-from .models import Categorie, Competence, Pays, Plan, Preferences, Profil, Secteur
+from .models import Categorie, Competence, Pays, Preferences, Profil, Secteur
 from .services import geo
 
 
@@ -174,23 +174,3 @@ class CVForm(forms.Form):
         help_text="PDF ou DOCX, 5 Mo au maximum.")
 
 
-class PlanForm(Habille, forms.ModelForm):
-    """Plan d'abonnement, créé ou modifié par un admin (page Abonnements)."""
-
-    class Meta:
-        model = Plan
-        fields = ["nom", "prix", "credits", "par_jour", "duree_jours", "actif", "alertes_par_semaine"]
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # Absent du formulaire : la valeur du plan (7 pour un nouveau plan) est gardee.
-        self.fields["alertes_par_semaine"].required = False
-
-    def clean_credits(self):
-        if not self.cleaned_data["credits"]:
-            raise forms.ValidationError("Au moins 1 crédit.")
-        return self.cleaned_data["credits"]
-
-    def clean_alertes_par_semaine(self):
-        valeur = self.cleaned_data.get("alertes_par_semaine")
-        return self.instance.alertes_par_semaine if valeur is None else valeur

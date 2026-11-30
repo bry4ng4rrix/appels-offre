@@ -500,7 +500,12 @@
     "verifierChamps": "Check the highlighted fields.",
     "emailConfirmation": "A confirmation email has just been sent: open the link inside, then sign in.",
     "envoiImpossible": "Sending is not possible right now.",
-    "resetEnvoye": "If an account exists for this address, a reset email has just been sent."
+    "resetEnvoye": "If an account exists for this address, a reset email has just been sent.",
+    "nouveauTitre": "New password",
+    "nouveauTexte": "Choose your new password, then sign in with it.",
+    "nouveauBouton": "Save password",
+    "nouveauFait": "Password changed. Sign in with your new one.",
+    "lienIncomplet": "This link is incomplete or has expired: request a new one."
   },
   "vitrine": {
     "voirOffres": "View opportunities",

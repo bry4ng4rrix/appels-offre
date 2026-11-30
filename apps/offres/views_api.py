@@ -42,7 +42,7 @@ from .services import geo
 from .auth import token_requis
 from .models import Offre, Suivi
 from .models import actionnables as _actionnables, ouvertes as _ouvertes
-from .views_web import secteurs_disponibles, agreger_par_lieu
+from .requetes import secteurs_disponibles, agreger_par_lieu
 
 #: Plafond dur. Sans lui, ?limite=100000 serialiserait toute la base en une
 #: reponse -- une denial-of-service involontaire au premier script maladroit.

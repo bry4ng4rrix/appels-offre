@@ -11,7 +11,8 @@ import type { Langue } from "@/lib/i18n/langues"
 export function Fournisseurs({ langue, children }: { langue: Langue; children: React.ReactNode }) {
   return (
     <Traductions langue={langue}>
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    {/* Sombre par defaut, quel que soit le systeme ; le choix clair/sombre de chacun est garde (localStorage). */}
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
       {/* Les animations suivent le reglage « reduire les animations » du systeme. */}
       <MotionConfig reducedMotion="user">
         <TooltipProvider delay={300}>

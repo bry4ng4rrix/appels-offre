@@ -500,7 +500,12 @@
     "verifierChamps": "Vérifiez les champs signalés.",
     "emailConfirmation": "Un email de confirmation vient de partir : ouvrez le lien qu'il contient, puis connectez-vous.",
     "envoiImpossible": "Envoi impossible pour le moment.",
-    "resetEnvoye": "Si un compte existe pour cette adresse, un email de réinitialisation vient de partir."
+    "resetEnvoye": "Si un compte existe pour cette adresse, un email de réinitialisation vient de partir.",
+    "nouveauTitre": "Nouveau mot de passe",
+    "nouveauTexte": "Choisissez votre nouveau mot de passe, puis connectez-vous avec.",
+    "nouveauBouton": "Enregistrer le mot de passe",
+    "nouveauFait": "Mot de passe changé. Connectez-vous avec le nouveau.",
+    "lienIncomplet": "Ce lien est incomplet ou a expiré : demandez-en un nouveau."
   },
   "vitrine": {
     "voirOffres": "Voir les offres",

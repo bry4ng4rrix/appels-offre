@@ -1,5 +1,5 @@
-"""Operations d'administration partagees par l'interface web (views_web, HTMX)
-et l'API applicative (views_app, JSON).
+"""Operations d'administration de l'API applicative (views_app, JSON) et des
+commandes de gestion.
 
 Chaque fonction valide la saisie, applique le changement et renvoie le message
 a afficher. Une saisie refusee leve ValueError, dont le texte est le message

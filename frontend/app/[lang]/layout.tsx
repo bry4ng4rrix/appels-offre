@@ -35,12 +35,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   }
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#589c80" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d2321" },
-  ],
-}
+// Barre du navigateur mobile : la couleur du theme par defaut (sombre).
+export const viewport: Viewport = { themeColor: "#0d2321" }
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params

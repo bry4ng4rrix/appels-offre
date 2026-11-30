@@ -158,7 +158,7 @@
     "enregistre": "Wasifu umehifadhiwa.", "cvDepose": "CV imepakiwa.", "cvSupprime": "CV imefutwa.", "cvChoisir": "Chagua faili la PDF au DOCX.",
     "sectionInconnue": "Sehemu isiyojulikana."
   },
-  "entree": {
+  "entree": { "nouveauTitre": "Nenosiri jipya", "nouveauTexte": "Chagua nenosiri lako jipya, kisha uingie nalo.", "nouveauBouton": "Hifadhi nenosiri", "nouveauFait": "Nenosiri limebadilishwa. Ingia kwa jipya.", "lienIncomplet": "Kiungo hiki hakijakamilika au kimeisha muda: omba kipya.",
     "masquer": "Ficha nenosiri", "afficher": "Onyesha nenosiri", "seConnecter": "Ingia", "pasDeCompte": "Huna akaunti bado?",
     "creerGratuit": "Fungua akaunti bure", "expiree": "Kipindi chako kimeisha: ingia tena.", "motDePasse": "Nenosiri", "oublie": "Umesahau?",
     "creerCompte": "Fungua akaunti", "gratuit": "Siku 14 bure, matangazo rasmi bila kikomo. Tayari umejisajili?", "confirmer": "Thibitisha nenosiri",

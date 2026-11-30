@@ -86,7 +86,7 @@ def appliquer(fonction, *args, statut=None):
 
 
 class Pages(pagination.PageNumberPagination):
-    page_size = 27  # comme l'ecran (views_web.PAR_PAGE) : la grille de 3 tombe juste
+    page_size = 27  # comme l'ecran (requetes.PAR_PAGE) : la grille de 3 tombe juste
     page_size_query_param = "par_page"
     max_page_size = 100
     #: Champs ajoutes par la vue a cote des resultats (filtres actifs, seuil...).

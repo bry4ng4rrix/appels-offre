@@ -79,9 +79,6 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
-    # Tout exige une session, sauf les vues marquees @login_not_required
-    # (connexion, API a jeton, API publique).
-    "django.contrib.auth.middleware.LoginRequiredMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -92,17 +89,15 @@ ROOT_URLCONF = "Offre.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+        # Plus de pages : seuls l'admin Django, la doc de l'API et les emails d'allauth
+        # utilisent des gabarits, ceux de leurs paquets.
+        "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "apps.offres.context_processors.guide",
-                "apps.offres.context_processors.css",
-                "apps.offres.context_processors.credits",
-                "apps.offres.context_processors.abonnements",
             ],
         },
     },
@@ -149,11 +144,6 @@ AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",  # /admin/ par identifiant
     "allauth.account.auth_backends.AuthenticationBackend",  # site par email
 ]
-LOGIN_URL = "account_login"
-LOGIN_REDIRECT_URL = "web-liste"
-# Juste apres l'inscription (email ou Google) : completer le profil.
-ACCOUNT_SIGNUP_REDIRECT_URL = "/profil/?bienvenue=1"
-ACCOUNT_LOGOUT_REDIRECT_URL = "public-vitrine"
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 ACCOUNT_UNIQUE_EMAIL = True
@@ -183,9 +173,10 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 # --- API des frontends (views_app.py) ---
-# Les pages web d'allauth restent : HEADLESS_ONLY a False. Les liens des emails
-# (mot de passe oublie) menent donc aux pages du site.
-HEADLESS_ONLY = False
+# Django ne sert plus de pages : allauth en API seule. Les liens des emails (mot de
+# passe oublie) menent au frontend (HEADLESS_FRONTEND_URLS, plus bas). Seul le retour
+# de Google passe encore par Django : /comptes/google/login/callback/.
+HEADLESS_ONLY = True
 # Specification OpenAPI de la connexion : /_allauth/openapi.html (et .json, .yaml).
 HEADLESS_SERVE_SPECIFICATION = True
 
@@ -249,7 +240,6 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # --- Fichiers deposes (CV, photos de profil) ---
@@ -272,6 +262,12 @@ PAPI_URL = os.environ.get("PAPI_URL", "https://app.papi.mg/engine/api").strip().
 PAPI_NOTIFICATION_URL = os.environ.get("PAPI_NOTIFICATION_URL", "").strip()
 # Frontend ou le client revient apres le paiement.
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000").strip().rstrip("/")
+# Pages du frontend vers lesquelles allauth renvoie (emails, erreurs Google).
+HEADLESS_FRONTEND_URLS = {
+    "account_reset_password_from_key": f"{FRONTEND_URL}/mot-de-passe-oublie/nouveau?cle={{key}}",
+    "account_signup": f"{FRONTEND_URL}/inscription",
+    "socialaccount_login_error": f"{FRONTEND_URL}/connexion?erreur=google",
+}
 # Papi n'encaisse qu'en ariary : prix du plan (EUR) x ce taux, arrondi a la centaine.
 ARIARY_PAR_EURO = int(os.environ.get("ARIARY_PAR_EURO", "5000"))
 

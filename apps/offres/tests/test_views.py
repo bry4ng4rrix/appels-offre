@@ -1058,7 +1058,7 @@ class FiltreSecteur(TestCase):
         En dupliquer une seconde ferait qu'un sixieme secteur apparaitrait
         dans le selecteur sans compteur, ou l'inverse.
         """
-        from apps.offres.views_web import secteurs_disponibles
+        from apps.offres.requetes import secteurs_disponibles
         reponse = self.client.get("/offres/")
         attendus = [c for c, _ in secteurs_disponibles()]
         self.assertEqual([c for c, _, _ in reponse.context["compteurs"]],

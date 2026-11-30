@@ -9,7 +9,7 @@ Contrat exact : /api/v1/schema/ (OpenAPI 3), lisible dans /api/v1/docs/. Les
 clients TypeScript et Dart s'en generent (voir docs/API.md). Socle commun
 (authentification, droits, debit, pagination, erreurs) : api_drf.py. Formes des
 donnees : serializers.py. Aucune regle metier ici : filtres et echeances
-(views_web), credits (models.Consultation), profil (forms), administration
+(requetes), credits (models.Consultation), profil (forms), administration
 (operations). Cette couche traduit en HTTP, rien de plus.
 """
 
@@ -46,7 +46,7 @@ from .services import alertes, geo, papi
 from .services.correspondance import suggestions
 from .views_api import donnees_sources, donnees_statistiques
 from .views_profil import _resume, deposer_cv, demander_plan, supprimer_cv
-from .views_web import (CREDITS_EPUISES, _contexte_parametres, _contexte_pays,
+from .requetes import (CREDITS_EPUISES, _contexte_parametres, _contexte_pays,
                         _contexte_pertinence, _contexte_secteurs, _contexte_sources,
                         agreger_par_lieu, annoter, filtrer, libelles_secteurs, pays_disponibles,
                         secteurs_disponibles)
@@ -465,7 +465,7 @@ def admin_suivi(request):
 @renderer_classes([JSONRenderer, Binaire])
 def admin_exporter(request):
     """GET /api/v1/admin/exporter/ — la sélection (mêmes filtres que la liste) en CSV ou JSON."""
-    from .views_web import exporter
+    from .requetes import exporter
     return exporter(request._request)
 
 

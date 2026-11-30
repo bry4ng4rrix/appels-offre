@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Spinner } from "@/components/ui/spinner"
-import { connexion, inscription, motDePasseOublie } from "@/lib/actions/compte"
+import { connexion, inscription, motDePasseOublie, nouveauMotDePasse } from "@/lib/actions/compte"
 import type { Resultat } from "@/lib/api/types"
 
 function MotDePasse({ id, nom, autoComplete }: { id: string; nom: string; autoComplete: string }) {
@@ -149,6 +149,47 @@ export function FormulaireOubli() {
       <Button type="submit" size="lg" disabled={enCours} className="h-12 text-base">
         {enCours && <Spinner />} {tx.entree.envoyerLien}
       </Button>
+      <Link href="/connexion" className="text-center text-sm text-muted-foreground hover:text-foreground">
+        {tx.entree.retourConnexion}
+      </Link>
+    </form>
+  )
+}
+
+/** Arrivee par le lien de l'email « mot de passe oublie » (?cle=...). */
+export function FormulaireNouveauMotDePasse({ cle }: { cle: string }) {
+  const tx = useDico()
+  const { etat, surEnvoi, enCours, erreurs } = useEnvoi(nouveauMotDePasse.bind(null, cle))
+  if (etat?.ok)
+    return (
+      <div className="grid gap-6">
+        <Titre titre={tx.entree.nouveauTitre} sous={etat.message} />
+        <Button nativeButton={false} size="lg" className="h-12 text-base" render={<Link href="/connexion" />}>
+          {tx.entree.seConnecter}
+        </Button>
+      </div>
+    )
+  return (
+    <form onSubmit={surEnvoi} className="grid gap-6">
+      <Titre titre={tx.entree.nouveauTitre} sous={cle ? tx.entree.nouveauTexte : tx.entree.lienIncomplet} />
+      <Annonce etat={etat && !etat.ok && !Object.keys(etat.champs ?? {}).length ? etat : null} />
+      {cle ? (
+        <>
+          <Champ nom="password" libelle={tx.entree.motDePasse} aide={tx.mdp.aide} erreurs={erreurs}>
+            <MotDePasse id="password" nom="password" autoComplete="new-password" />
+          </Champ>
+          <Champ nom="password2" libelle={tx.entree.confirmer} erreurs={erreurs}>
+            <MotDePasse id="password2" nom="password2" autoComplete="new-password" />
+          </Champ>
+          <Button type="submit" size="lg" disabled={enCours} className="h-12 text-base">
+            {enCours && <Spinner />} {tx.entree.nouveauBouton}
+          </Button>
+        </>
+      ) : (
+        <Button nativeButton={false} size="lg" className="h-12 text-base" render={<Link href="/mot-de-passe-oublie" />}>
+          {tx.entree.envoyerLien}
+        </Button>
+      )}
       <Link href="/connexion" className="text-center text-sm text-muted-foreground hover:text-foreground">
         {tx.entree.retourConnexion}
       </Link>

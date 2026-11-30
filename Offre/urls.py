@@ -1,11 +1,13 @@
 from django.conf import settings
 from django.contrib import admin
 from django.contrib.auth.decorators import login_not_required
+from django.http import JsonResponse
 from django.urls import include, path, re_path
 from django.views.static import serve
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    # HEADLESS_ONLY : il n'en reste que le retour des fournisseurs (Google).
     path("comptes/", include("allauth.urls")),
     # Connexion des frontends en JSON (allauth headless), voir apps/offres/views_app.py.
     path("_allauth/", include("allauth.headless.urls")),
@@ -13,8 +15,16 @@ urlpatterns = [
 ]
 
 if not settings.DEBUG:
-    # shortcut: Django sert lui-meme les statiques (une feuille CSS, l'admin) ;
-    # suffisant derriere le tunnel SSH, a confier a nginx si l'interface devient publique.
-    # Publics : la page de connexion en a besoin.
+    # shortcut: Django sert lui-meme les statiques de l'admin et de la doc de l'API ;
+    # suffisant pour ce trafic, a confier a un proxy (Caddy, nginx) s'il grossit.
     urlpatterns.insert(0, re_path(r"^static/(?P<path>.*)$", login_not_required(serve),
                                   {"document_root": settings.STATIC_ROOT}))
+
+
+def adresse_inconnue(requete, exception=None):
+    """404 en JSON : Django ne sert plus de pages, le site est le frontend Next.js."""
+    return JsonResponse({"erreur": "Adresse inconnue. Le site est le frontend ; l'API est sous /api/."},
+                        status=404)
+
+
+handler404 = adresse_inconnue

@@ -158,7 +158,7 @@
     "enregistre": "Profil gespeichert.", "cvDepose": "Lebenslauf hochgeladen.", "cvSupprime": "Lebenslauf gelöscht.", "cvChoisir": "Wählen Sie eine PDF- oder DOCX-Datei.",
     "sectionInconnue": "Unbekannter Abschnitt."
   },
-  "entree": {
+  "entree": { "nouveauTitre": "Neues Passwort", "nouveauTexte": "Wählen Sie Ihr neues Passwort und melden Sie sich damit an.", "nouveauBouton": "Passwort speichern", "nouveauFait": "Passwort geändert. Melden Sie sich mit dem neuen an.", "lienIncomplet": "Dieser Link ist unvollständig oder abgelaufen: Fordern Sie einen neuen an.",
     "masquer": "Passwort verbergen", "afficher": "Passwort anzeigen", "seConnecter": "Anmelden", "pasDeCompte": "Noch kein Konto?",
     "creerGratuit": "Kostenloses Konto erstellen", "expiree": "Ihre Sitzung ist abgelaufen: Melden Sie sich erneut an.", "motDePasse": "Passwort", "oublie": "Vergessen?",
     "creerCompte": "Konto erstellen", "gratuit": "14 Tage kostenlos, unbegrenzt offizielle Bekanntmachungen. Schon registriert?", "confirmer": "Passwort bestätigen",

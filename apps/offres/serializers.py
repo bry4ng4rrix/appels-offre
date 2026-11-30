@@ -112,7 +112,7 @@ class MoiSerializer(S.Serializer):
 # ------------------------------------------------------------------ offres
 
 class OffreSerializer(S.Serializer):
-    """Offre annotee par views_web.annoter. Le lien officiel n'est servi qu'aux
+    """Offre annotee par requetes.annoter. Le lien officiel n'est servi qu'aux
     admins : un utilisateur l'obtient par /offres/<id>/consulter/ (un credit)."""
 
     id = S.CharField()

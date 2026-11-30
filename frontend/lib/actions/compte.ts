@@ -107,6 +107,18 @@ export async function motDePasseOublie(_: Resultat | null, f: FormData): Promise
   return { ok: true, message: d.entree.resetEnvoye }
 }
 
+/** Lien de l'email « mot de passe oublie » (HEADLESS_FRONTEND_URLS) : la cle et le nouveau mot de passe. */
+export async function nouveauMotDePasse(cle: string, _: Resultat | null, f: FormData): Promise<Resultat> {
+  const d = await dicoAction()
+  const motDePasse = String(f.get("password") ?? "")
+  if (motDePasse !== String(f.get("password2") ?? ""))
+    return { ok: false, erreur: d.mdp.differents, champs: { password2: [d.mdp.differents] } }
+  const r = await allauth("/auth/password/reset", "POST", { key: cle, password: motDePasse })
+  // 200 : change et connecte ; 401 : change, la connexion reste a faire. Les deux reussissent.
+  if (r.status !== 200 && r.status !== 401) return enResultat(d, r, d.entree.lienIncomplet)
+  return { ok: true, message: d.entree.nouveauFait }
+}
+
 export async function changerMotDePasse(_: Resultat | null, f: FormData): Promise<Resultat> {
   const d = await dicoAction()
   const nouveau = String(f.get("new_password") ?? "")

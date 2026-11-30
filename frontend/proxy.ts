@@ -5,7 +5,7 @@ import { COOKIE_LANGUE, LANGUE_DEFAUT, LANGUES, estLangue, type Langue } from "@
 // Memes noms que dans lib/api/serveur.ts et lib/actions/compte.ts (ce fichier ne peut pas importer "server-only").
 const COOKIE_JETON = "lc_jeton"
 const COOKIE_APPAREIL = "lc_appareil"
-const PUBLIQUES = ["/", "/connexion", "/inscription", "/mot-de-passe-oublie", "/carte"]
+const PUBLIQUES = ["/", "/connexion", "/inscription", "/mot-de-passe-oublie", "/mot-de-passe-oublie/nouveau", "/carte"]
 const ENTREE = ["/connexion", "/inscription"]
 const PREFIXE = new RegExp(`^/(${LANGUES.join("|")})(?=/|$)`)
 const UN_AN = 60 * 60 * 24 * 365

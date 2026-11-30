@@ -141,7 +141,7 @@ class Referencement(TestCase):
 class Lisibilite(TestCase):
 
     def test_titre_en_majuscules_passe_en_casse_de_phrase(self):
-        from apps.offres.views_web import titre_lisible
+        from apps.offres.requetes import titre_lisible
         self.assertEqual(titre_lisible("LIVESTOCK FARMING PROMOTION – SUPPLY RFP-2026/014"),
                          "Livestock farming promotion – supply RFP-2026/014")
         self.assertEqual(titre_lisible("Director, Direct Equity Department"),
