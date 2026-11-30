@@ -13,9 +13,16 @@ donnees : serializers.py. Aucune regle metier ici : filtres et echeances
 (operations). Cette couche traduit en HTTP, rien de plus.
 """
 
+import hmac
+import json
+
+from django.contrib.auth.decorators import login_not_required
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework import serializers as champs
@@ -33,9 +40,9 @@ from . import serializers as s
 from .api_drf import Binaire, EstAdmin, Refus, appliquer, paginer
 from .comptes import est_admin
 from .models import (Abonnement, Categorie, CleApi, Consultation, Inscription, Notification, Offre,
-                     Parametres, Pays, Plan, Preferences, Profil, Secteur, Suivi, Tache)
+                     Paiement, Parametres, Pays, Plan, Preferences, Profil, Secteur, Suivi, Tache)
 from .scrapers import REGISTRE_SCRAPERS
-from .services import geo
+from .services import geo, papi
 from .services.correspondance import suggestions
 from .views_api import donnees_sources, donnees_statistiques
 from .views_profil import _resume, deposer_cv, demander_plan, supprimer_cv
@@ -123,6 +130,7 @@ def reference(request):
             "modes_travail": s.choix(Profil.MODES),
         },
         "essai_jours": Inscription.ESSAI_JOURS,
+        "paiement_en_ligne": papi.actif(),
     }).data)
 
 
@@ -332,6 +340,55 @@ def abonnements(request):
                          "abonnement": s.AbonnementSerializer(demande).data}, status=status.HTTP_201_CREATED)
     return Response(s.MesAbonnementsSerializer({
         "credits": s.credits(user), "abonnements": user.abonnements.select_related("plan")[:50]}).data)
+
+
+@extend_schema(tags=["abonnements"], request=s.DemandeSerializer,
+               responses={201: s.PaiementSerializer, 502: s.ErreurSerializer, **ERREURS})
+@api_view(["POST"])
+def paiements(request):
+    """POST /api/v1/paiements/ — lien de paiement Papi du plan ; le client y est redirigé.
+    Un lien encore valide pour le même plan est repris."""
+    plan = _saisie(s.DemandeSerializer, request)["plan"]
+    try:
+        paiement = papi.creer(request.user, plan)
+    except papi.ErreurPapi as exc:
+        raise Refus(str(exc), status.HTTP_502_BAD_GATEWAY)
+    return Response(s.PaiementSerializer(paiement).data, status=status.HTTP_201_CREATED)
+
+
+@extend_schema(tags=["abonnements"], responses={200: s.PaiementSerializer, **ERREURS})
+@api_view(["GET"])
+def paiement(request, reference):
+    """GET /api/v1/paiements/<reference>/ — statut d'un de mes paiements, relevé chez Papi
+    tant qu'il est en attente (page de retour après paiement)."""
+    p = get_object_or_404(Paiement.objects.select_related("plan"), reference=reference, user=request.user)
+    try:
+        p = papi.verifier(p)
+    except papi.ErreurPapi:
+        pass  # Papi injoignable : le statut connu, le planificateur reprendra
+    return Response(s.PaiementSerializer(p).data)
+
+
+@login_not_required
+@csrf_exempt
+@require_POST
+def papi_notification(request):
+    """POST /api/v1/paiements/papi/notification/ — appelée par Papi, signée (X-Papi-Signature).
+    Hors du schéma : ce n'est pas une route des frontends."""
+    corps = request.body  # brut : la signature porte sur les octets recus
+    if not papi.signature_valide(request.headers.get("X-Papi-Signature", ""), corps):
+        return JsonResponse({"erreur": "Signature invalide."}, status=401)
+    try:
+        donnees = json.loads(corps)
+    except ValueError:
+        return JsonResponse({"erreur": "JSON illisible."}, status=400)
+    p = Paiement.objects.filter(reference=str(donnees.get("merchantPaymentReference") or "")).first()
+    if p is None:
+        return JsonResponse({"erreur": "Référence inconnue."}, status=404)
+    if not hmac.compare_digest(p.jeton, str(donnees.get("notificationToken") or "")):
+        return JsonResponse({"erreur": "Jeton de notification invalide."}, status=403)
+    papi.confirmer(p.pk, donnees)
+    return JsonResponse({"ok": True})
 
 
 # ------------------------------------------------------------ admin offres

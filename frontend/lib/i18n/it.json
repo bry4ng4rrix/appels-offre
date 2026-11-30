@@ -109,13 +109,15 @@
   "abonnement": { "essai": "Prova gratuita in corso: bandi ufficiali illimitati fino al {date} incluso.",
     "vosCredits": "I tuoi crediti", "duJour": "crediti del giorno (abbonamento)", "reserve": "crediti di riserva (abbonamenti)",
     "restantes": "bandi che puoi ancora aprire oggi", "choisir": "Scegli il tuo piano", "ajoutent": "Dopo la prova gratuita, un piano ti dà i crediti per aprire i bandi ufficiali.",
-    "aucunPlan": "Nessun piano disponibile al momento.", "paiementAvant": "Nessun pagamento online: dopo la richiesta, paga l'importo a Label Technology:",
+    "aucunPlan": "Nessun piano disponibile al momento.", "paiementAvant": "Nessun pagamento online: dopo la richiesta, paga l'importo a Label Technology:", "paiementEnLigne": "Pagamento online protetto da Papi.mg. Con bonifico o in contanti: dopo la richiesta, paga l'importo a Label Technology:",
     "paiementApres": "I crediti vengono attivati non appena il pagamento è convalidato.", "mesDemandes": "Le mie richieste", "plan": "Piano", "etat": "Stato",
     "periode": "Periodo", "creditsRestants": "Crediti rimanenti", "demandeeLe": "Richiesta il", "du_au": "dal {debut} al {fin}", "epuisement": "esaurimento",
     "intro": "I primi 14 giorni dopo la registrazione sono gratuiti, con bandi ufficiali illimitati. Cercare, filtrare e leggere le schede non costa mai nulla.",
     "etats": { "actif": "Attivo", "termine": "Terminato", "attente": "In attesa", "refuse": "Rifiutato" }
   },
+  "paiement": { "attente": "Conferma del pagamento…", "attenteTexte": "I tuoi crediti vengono aggiunti appena il pagamento è confermato. Questa pagina si aggiorna da sola.", "paye": "Pagamento ricevuto: piano {plan} attivato", "payeTexte": "{montant} pagati con {moyen} il {date}. I tuoi crediti sono disponibili.", "expire": "Link di pagamento scaduto", "expireTexte": "Questo link non è più valido. Scegli di nuovo il tuo piano per pagare.", "echec": "Pagamento non confermato", "echecTexte": "Il pagamento non è stato confermato. Se il tuo conto è stato addebitato, scrivi a contact@labeltechnology.mg indicando il riferimento {ref}.", "reprendre": "Riprendi il pagamento", "retour": "Torna agli abbonamenti", "voirCredits": "Vedi i miei crediti", "reessayer": "Scegli un piano", "reference": "Riferimento {ref}", "carte": "carta bancaria" },
   "plan": {
+    "payer": "Paga {montant}", "moyens": "MVola, Orange Money, Airtel Money o carta Visa", "autreMoyen": "Paga con bonifico o in contanti",
     "parJour": "{n} crediti ogni giorno", "enReserve": "{n} crediti di riserva",
     "pendant": "Per {j} giorni", "sansLimite": "Senza scadenza",
     "prixCredit": "Cioè {prix} per credito", "recommande": "Consigliato", "descJour": "Più crediti ogni giorno.",

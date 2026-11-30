@@ -109,13 +109,15 @@
   "abonnement": { "essai": "Gratis proefperiode loopt: onbeperkt officiële aankondigingen tot en met {date}.",
     "vosCredits": "Uw tegoeden", "duJour": "dagtegoeden (abonnement)", "reserve": "tegoeden in reserve (abonnementen)",
     "restantes": "aankondigingen die u vandaag nog kunt openen", "choisir": "Kies uw abonnement", "ajoutent": "Na de gratis proefperiode geeft een abonnement u de tegoeden om officiële aankondigingen te openen.",
-    "aucunPlan": "Momenteel geen abonnement beschikbaar.", "paiementAvant": "Geen online betaling: betaal na uw aanvraag het bedrag aan Label Technology:",
+    "aucunPlan": "Momenteel geen abonnement beschikbaar.", "paiementAvant": "Geen online betaling: betaal na uw aanvraag het bedrag aan Label Technology:", "paiementEnLigne": "Veilige online betaling via Papi.mg. Via overschrijving of contant: betaal na uw aanvraag het bedrag aan Label Technology:",
     "paiementApres": "De tegoeden worden geactiveerd zodra de betaling is bevestigd.", "mesDemandes": "Mijn aanvragen", "plan": "Abonnement", "etat": "Status",
     "periode": "Periode", "creditsRestants": "Resterende tegoeden", "demandeeLe": "Aangevraagd op", "du_au": "{debut} tot {fin}", "epuisement": "op",
     "intro": "De eerste 14 dagen na registratie zijn gratis, met onbeperkt officiële aankondigingen. Zoeken, filteren en pagina's lezen kost nooit iets.",
     "etats": { "actif": "Actief", "termine": "Beëindigd", "attente": "In behandeling", "refuse": "Geweigerd" }
   },
+  "paiement": { "attente": "Betaling wordt bevestigd…", "attenteTexte": "Uw tegoeden worden toegevoegd zodra de betaling is bevestigd. Deze pagina werkt zichzelf bij.", "paye": "Betaling ontvangen: abonnement {plan} geactiveerd", "payeTexte": "{montant} betaald met {moyen} op {date}. Uw tegoeden zijn beschikbaar.", "expire": "Betaallink verlopen", "expireTexte": "Deze link is niet meer geldig. Kies uw abonnement opnieuw om te betalen.", "echec": "Betaling niet bevestigd", "echecTexte": "De betaling is niet bevestigd. Als uw rekening is belast, schrijf dan naar contact@labeltechnology.mg met referentie {ref}.", "reprendre": "Betaling hervatten", "retour": "Terug naar abonnementen", "voirCredits": "Mijn tegoeden bekijken", "reessayer": "Een abonnement kiezen", "reference": "Referentie {ref}", "carte": "bankkaart" },
   "plan": {
+    "payer": "{montant} betalen", "moyens": "MVola, Orange Money, Airtel Money of Visa-kaart", "autreMoyen": "Betalen via overschrijving of contant",
     "parJour": "{n} tegoeden per dag", "enReserve": "{n} tegoeden in reserve",
     "pendant": "Gedurende {j} dagen", "sansLimite": "Zonder einddatum",
     "prixCredit": "Dus {prix} per tegoed", "recommande": "Aanbevolen", "descJour": "Elke dag meer tegoeden.",

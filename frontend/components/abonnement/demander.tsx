@@ -8,14 +8,15 @@ import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { demanderPlan } from "@/lib/actions/compte"
 
-export function DemanderPlan({ plan, vedette }: { plan: number; vedette?: boolean }) {
+/** Demande validee a la main par un admin (paiement hors ligne). `discret` : sous le bouton « Payer ». */
+export function DemanderPlan({ plan, vedette, discret }: { plan: number; vedette?: boolean; discret?: boolean }) {
   const d = useDico()
   const [enCours, demarrer] = useTransition()
   return (
     <Button
-      size="lg"
-      variant={vedette ? "default" : "outline"}
-      className="h-11 w-full"
+      size={discret ? "sm" : "lg"}
+      variant={discret ? "ghost" : vedette ? "default" : "outline"}
+      className={discret ? "w-full text-muted-foreground" : "h-11 w-full"}
       disabled={enCours}
       onClick={() =>
         demarrer(async () => {
@@ -25,7 +26,7 @@ export function DemanderPlan({ plan, vedette }: { plan: number; vedette?: boolea
         })
       }
     >
-      {enCours && <Spinner />} {d.plan.demander}
+      {enCours && <Spinner />} {discret ? d.plan.autreMoyen : d.plan.demander}
     </Button>
   )
 }

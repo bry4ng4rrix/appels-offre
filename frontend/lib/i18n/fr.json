@@ -299,6 +299,7 @@
     "ajoutent": "Après l'essai gratuit, un plan donne les crédits pour ouvrir les annonces officielles.",
     "aucunPlan": "Aucun plan proposé pour le moment.",
     "paiementAvant": "Pas de paiement en ligne : après votre demande, réglez le montant à Label Technology :",
+    "paiementEnLigne": "Paiement en ligne sécurisé par Papi.mg. Par virement ou en espèces : après votre demande, réglez le montant à Label Technology :",
     "paiementApres": "Les crédits sont activés dès que le paiement est validé.",
     "mesDemandes": "Mes demandes",
     "plan": "Plan",
@@ -317,7 +318,26 @@
     },
     "essai": "Essai gratuit en cours : annonces officielles illimitées jusqu'au {date} inclus."
   },
+  "paiement": {
+    "attente": "Confirmation du paiement…",
+    "attenteTexte": "Vos crédits sont ajoutés dès que le paiement est confirmé. Cette page se met à jour toute seule.",
+    "paye": "Paiement reçu : plan {plan} activé",
+    "payeTexte": "{montant} payés par {moyen} le {date}. Vos crédits sont disponibles.",
+    "expire": "Lien de paiement expiré",
+    "expireTexte": "Ce lien n'est plus valable. Choisissez à nouveau votre plan pour payer.",
+    "echec": "Paiement non confirmé",
+    "echecTexte": "Le paiement n'a pas été confirmé. Si votre compte a été débité, écrivez à contact@labeltechnology.mg en citant la référence {ref}.",
+    "reprendre": "Reprendre le paiement",
+    "retour": "Retour aux abonnements",
+    "voirCredits": "Voir mes crédits",
+    "reessayer": "Choisir un plan",
+    "reference": "Référence {ref}",
+    "carte": "carte bancaire"
+  },
   "plan": {
+    "payer": "Payer {montant}",
+    "moyens": "MVola, Orange Money, Airtel Money ou carte Visa",
+    "autreMoyen": "Payer par virement ou en espèces",
     "parJour": "{n} crédits chaque jour",
     "enReserve": "{n} crédits en réserve",
     "pendant": "Pendant {j} jours",
@@ -506,6 +526,7 @@
     "appel": "Connectez-vous pour voir les {n} offres disponibles, avec leurs annonces officielles."
   },
   "adminAbo": {
+    "payeVia": "payé en ligne ({moyen})",
     "valide": "Abonnement validé.",
     "refusee": "Demande refusée.",
     "modifierPlan": "Modifier « {nom} »",

@@ -109,13 +109,15 @@
   "abonnement": { "essai": "Teste gratuito em curso: anúncios oficiais ilimitados até {date}, inclusive.",
     "vosCredits": "Os seus créditos", "duJour": "créditos do dia (subscrição)", "reserve": "créditos em reserva (assinaturas)",
     "restantes": "anúncios que ainda pode abrir hoje", "choisir": "Escolha o seu plano", "ajoutent": "Após o teste gratuito, um plano dá-lhe os créditos para abrir os anúncios oficiais.",
-    "aucunPlan": "Nenhum plano disponível de momento.", "paiementAvant": "Sem pagamento online: após o pedido, pague o montante à Label Technology:",
+    "aucunPlan": "Nenhum plano disponível de momento.", "paiementAvant": "Sem pagamento online: após o pedido, pague o montante à Label Technology:", "paiementEnLigne": "Pagamento online protegido pela Papi.mg. Por transferência ou em dinheiro: após o pedido, pague o montante à Label Technology:",
     "paiementApres": "Os créditos são ativados assim que o pagamento for validado.", "mesDemandes": "Os meus pedidos", "plan": "Plano", "etat": "Estado",
     "periode": "Período", "creditsRestants": "Créditos restantes", "demandeeLe": "Pedido em", "du_au": "{debut} a {fin}", "epuisement": "esgotar",
     "intro": "Os primeiros 14 dias após o registo são gratuitos, com anúncios oficiais ilimitados. Pesquisar, filtrar e ler as fichas nunca custa nada.",
     "etats": { "actif": "Ativa", "termine": "Terminada", "attente": "Pendente", "refuse": "Recusada" }
   },
+  "paiement": { "attente": "A confirmar o pagamento…", "attenteTexte": "Os seus créditos são adicionados assim que o pagamento for confirmado. Esta página atualiza-se sozinha.", "paye": "Pagamento recebido: plano {plan} ativado", "payeTexte": "{montant} pagos com {moyen} em {date}. Os seus créditos estão disponíveis.", "expire": "Link de pagamento expirado", "expireTexte": "Este link já não é válido. Escolha novamente o seu plano para pagar.", "echec": "Pagamento não confirmado", "echecTexte": "O pagamento não foi confirmado. Se a sua conta foi debitada, escreva para contact@labeltechnology.mg indicando a referência {ref}.", "reprendre": "Retomar o pagamento", "retour": "Voltar às subscrições", "voirCredits": "Ver os meus créditos", "reessayer": "Escolher um plano", "reference": "Referência {ref}", "carte": "cartão bancário" },
   "plan": {
+    "payer": "Pagar {montant}", "moyens": "MVola, Orange Money, Airtel Money ou cartão Visa", "autreMoyen": "Pagar por transferência ou em dinheiro",
     "parJour": "{n} créditos por dia", "enReserve": "{n} créditos em reserva",
     "pendant": "Durante {j} dias", "sansLimite": "Sem data limite",
     "prixCredit": "Ou seja, {prix} por crédito", "recommande": "Recomendado", "descJour": "Mais créditos todos os dias.",

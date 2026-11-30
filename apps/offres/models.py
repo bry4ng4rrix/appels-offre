@@ -1,7 +1,7 @@
 import os
 import re
 from datetime import time, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from uuid import uuid4
 
 from django.conf import settings
@@ -684,6 +684,11 @@ class Plan(models.Model):
         return f"{self.nom} ({self.prix} €)"
 
     @property
+    def prix_ariary(self) -> int:
+        """Montant encaisse par Papi (ariary seulement) : prix en EUR x taux, arrondi a la centaine."""
+        return int((Decimal(self.prix) * settings.ARIARY_PAR_EURO / 100).quantize(Decimal(1), ROUND_HALF_UP)) * 100
+
+    @property
     def prix_credit(self) -> Decimal:
         """Coût d'un crédit, pour comparer les plans (€, 4 décimales : souvent moins d'un centime)."""
         total = self.credits * ((self.duree_jours or 1) if self.par_jour else 1)
@@ -735,6 +740,40 @@ class Abonnement(models.Model):
         jour = jour or timezone.localdate()
         return cls.objects.filter(Q(fin__isnull=True) | Q(fin__gte=jour),
                                   user=user, statut=cls.VALIDE, debut__lte=jour)
+
+
+class Paiement(models.Model):
+    """Paiement en ligne d'un plan par Papi.mg. Paye : l'abonnement est cree et valide
+    sans intervention de l'admin (voir services/papi.py)."""
+
+    ATTENTE, PAYE, ECHEC, EXPIRE = "attente", "paye", "echec", "expire"
+    STATUTS = [(ATTENTE, "En attente"), (PAYE, "Payé"), (ECHEC, "Échoué"), (EXPIRE, "Expiré")]
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="paiements")
+    plan = models.ForeignKey(Plan, on_delete=models.PROTECT, related_name="paiements")
+    abonnement = models.OneToOneField(Abonnement, on_delete=models.SET_NULL, null=True, blank=True,
+                                      related_name="paiement")
+    #: Notre reference chez Papi (merchantPaymentReference) : lettres, chiffres et tirets.
+    reference = models.CharField(max_length=40, unique=True)
+    montant = models.PositiveIntegerField("montant (Ar)")
+    statut = models.CharField(max_length=10, choices=STATUTS, default=ATTENTE, db_index=True)
+    lien = models.URLField("lien de paiement", max_length=2000)
+    #: notificationToken rendu a la creation : une notification doit le reprendre.
+    jeton = models.CharField(max_length=100)
+    expire_le = models.DateTimeField()
+    papi_reference = models.CharField("référence Papi", max_length=100, blank=True)
+    methode = models.CharField("moyen de paiement", max_length=20, blank=True)
+    frais = models.PositiveIntegerField("frais Papi (Ar)", null=True, blank=True)
+    detail = models.CharField(max_length=255, blank=True)
+    cree_le = models.DateTimeField(auto_now_add=True)
+    paye_le = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "paiements"
+        ordering = ["-cree_le"]
+
+    def __str__(self):
+        return f"{self.reference} · {self.montant} Ar · {self.get_statut_display()}"
 
 
 class Inscription(models.Model):

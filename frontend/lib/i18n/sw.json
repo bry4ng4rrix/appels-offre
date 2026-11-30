@@ -109,13 +109,15 @@
   "abonnement": { "essai": "Majaribio ya bure yanaendelea: matangazo rasmi bila kikomo hadi {date}.",
     "vosCredits": "Salio lako", "duJour": "salio la leo (usajili)", "reserve": "salio la akiba (usajili)",
     "restantes": "matangazo unayoweza kufungua bado leo", "choisir": "Chagua mpango wako", "ajoutent": "Baada ya majaribio ya bure, mpango unakupa salio la kufungua matangazo rasmi.",
-    "aucunPlan": "Hakuna mpango unaopatikana kwa sasa.", "paiementAvant": "Hakuna malipo mtandaoni: baada ya ombi lako, lipa kiasi hicho kwa Label Technology:",
+    "aucunPlan": "Hakuna mpango unaopatikana kwa sasa.", "paiementAvant": "Hakuna malipo mtandaoni: baada ya ombi lako, lipa kiasi hicho kwa Label Technology:", "paiementEnLigne": "Malipo ya mtandaoni yanalindwa na Papi.mg. Kwa uhamisho au taslimu: baada ya ombi lako, lipa kiasi hicho kwa Label Technology:",
     "paiementApres": "Salio huwashwa mara malipo yanapothibitishwa.", "mesDemandes": "Maombi yangu", "plan": "Mpango", "etat": "Hali",
     "periode": "Kipindi", "creditsRestants": "Salio lililobaki", "demandeeLe": "Liliombwa tarehe", "du_au": "{debut} hadi {fin}", "epuisement": "kwisha",
     "intro": "Siku 14 za kwanza baada ya kujisajili ni bure, na matangazo rasmi bila kikomo. Kutafuta, kuchuja na kusoma maelezo ni bure kila wakati.",
     "etats": { "actif": "Unatumika", "termine": "Umeisha", "attente": "Unasubiri", "refuse": "Umekataliwa" }
   },
+  "paiement": { "attente": "Tunathibitisha malipo…", "attenteTexte": "Salio lako litaongezwa mara tu malipo yatakapothibitishwa. Ukurasa huu unajisasisha wenyewe.", "paye": "Malipo yamepokelewa: mpango wa {plan} umewashwa", "payeTexte": "{montant} zimelipwa kwa {moyen} tarehe {date}. Salio lako linapatikana.", "expire": "Kiungo cha malipo kimeisha muda", "expireTexte": "Kiungo hiki si halali tena. Chagua mpango wako tena ili kulipa.", "echec": "Malipo hayajathibitishwa", "echecTexte": "Malipo hayajathibitishwa. Ikiwa pesa zimekatwa kwenye akaunti yako, andika kwa contact@labeltechnology.mg ukitaja kumbukumbu {ref}.", "reprendre": "Endelea na malipo", "retour": "Rudi kwenye usajili", "voirCredits": "Angalia salio langu", "reessayer": "Chagua mpango", "reference": "Kumbukumbu {ref}", "carte": "kadi ya benki" },
   "plan": {
+    "payer": "Lipa {montant}", "moyens": "MVola, Orange Money, Airtel Money au kadi ya Visa", "autreMoyen": "Lipa kwa uhamisho wa benki au taslimu",
     "parJour": "Salio {n} kila siku", "enReserve": "Salio {n} la akiba",
     "pendant": "Kwa siku {j}", "sansLimite": "Bila tarehe ya mwisho",
     "prixCredit": "Yaani {prix} kwa salio moja", "recommande": "Unapendekezwa", "descJour": "Salio zaidi kila siku.",

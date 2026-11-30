@@ -109,13 +109,15 @@
   "abonnement": { "essai": "Ücretsiz deneme sürüyor: {date} tarihine kadar (dahil) sınırsız resmî ilan.",
     "vosCredits": "Kredileriniz", "duJour": "günlük krediler (abonelik)", "reserve": "yedek krediler (abonelikler)",
     "restantes": "bugün hâlâ açabileceğiniz ilanlar", "choisir": "Planınızı seçin", "ajoutent": "Ücretsiz denemeden sonra bir plan, resmî ilanları açmanız için kredi verir.",
-    "aucunPlan": "Şu anda sunulan plan yok.", "paiementAvant": "Çevrimiçi ödeme yok: talebinizden sonra tutarı Label Technology'ye ödeyin:",
+    "aucunPlan": "Şu anda sunulan plan yok.", "paiementAvant": "Çevrimiçi ödeme yok: talebinizden sonra tutarı Label Technology'ye ödeyin:", "paiementEnLigne": "Papi.mg ile güvenli çevrimiçi ödeme. Havale veya nakit ile: talebinizden sonra tutarı Label Technology'ye ödeyin:",
     "paiementApres": "Krediler, ödeme onaylanır onaylanmaz etkinleştirilir.", "mesDemandes": "Taleplerim", "plan": "Plan", "etat": "Durum",
     "periode": "Dönem", "creditsRestants": "Kalan krediler", "demandeeLe": "Talep tarihi", "du_au": "{debut} – {fin}", "epuisement": "tükenene kadar",
     "intro": "Kayıttan sonraki ilk 14 gün ücretsizdir, resmî ilanlar sınırsızdır. Arama, filtreleme ve sayfaları okuma her zaman ücretsizdir.",
     "etats": { "actif": "Etkin", "termine": "Sona erdi", "attente": "Beklemede", "refuse": "Reddedildi" }
   },
+  "paiement": { "attente": "Ödeme onaylanıyor…", "attenteTexte": "Ödeme onaylanır onaylanmaz kredileriniz eklenir. Bu sayfa kendiliğinden güncellenir.", "paye": "Ödeme alındı: {plan} planı etkinleştirildi", "payeTexte": "{montant}, {date} tarihinde {moyen} ile ödendi. Kredileriniz kullanılabilir.", "expire": "Ödeme bağlantısının süresi doldu", "expireTexte": "Bu bağlantı artık geçerli değil. Ödemek için planınızı yeniden seçin.", "echec": "Ödeme onaylanmadı", "echecTexte": "Ödeme onaylanmadı. Hesabınızdan para çekildiyse, {ref} referansını belirterek contact@labeltechnology.mg adresine yazın.", "reprendre": "Ödemeye devam et", "retour": "Aboneliklere dön", "voirCredits": "Kredilerimi gör", "reessayer": "Plan seç", "reference": "Referans {ref}", "carte": "banka kartı" },
   "plan": {
+    "payer": "{montant} öde", "moyens": "MVola, Orange Money, Airtel Money veya Visa kart", "autreMoyen": "Havale veya nakit ile öde",
     "parJour": "Her gün {n} kredi", "enReserve": "Yedekte {n} kredi",
     "pendant": "{j} gün boyunca", "sansLimite": "Bitiş tarihi yok",
     "prixCredit": "Yani kredi başına {prix}", "recommande": "Önerilen", "descJour": "Her gün daha fazla kredi.",

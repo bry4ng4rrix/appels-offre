@@ -36,6 +36,12 @@ x-app: &app
     GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     # Adresse publique, pour les liens des emails d'alerte (ex. https://veille.exemple.org).
     SITE_URL: ${SITE_URL:-}
+    # Paiement en ligne Papi.mg (vide : desactive). Voir .env.example.
+    PAPI_TOKEN: ${PAPI_TOKEN:-}
+    PAPI_SECRET: ${PAPI_SECRET:-}
+    PAPI_NOTIFICATION_URL: ${PAPI_NOTIFICATION_URL:-}
+    ARIARY_PAR_EURO: ${ARIARY_PAR_EURO:-5000}
+    FRONTEND_URL: ${FRONTEND_SITE_URL:-http://localhost:3000}
     # Frontends web autorises (CORS), ex. https://app.exemple.org,http://localhost:3000
     CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
     # Limites d'appels de /api/v1/ (DRF), ex. 300/min.

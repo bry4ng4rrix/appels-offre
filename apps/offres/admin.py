@@ -11,7 +11,7 @@ from django.contrib import admin
 from django.utils import timezone
 from django.utils.html import format_html
 
-from .models import (Abonnement, Categorie, CleApi, Competence, Notification, Offre, Plan,
+from .models import (Abonnement, Categorie, CleApi, Competence, Notification, Offre, Paiement, Plan,
                      Preferences, Profil, Suivi)
 
 
@@ -319,3 +319,18 @@ class AbonnementAdmin(admin.ModelAdmin):
     def refuser(self, request, queryset):
         n = queryset.filter(statut=Abonnement.EN_ATTENTE).update(statut=Abonnement.REFUSE)
         self.message_user(request, f"{n} demande(s) refusée(s).")
+
+
+@admin.register(Paiement)
+class PaiementAdmin(admin.ModelAdmin):
+    """Paiements en ligne Papi.mg : lecture seule, l'etat vient de Papi (services/papi.py)."""
+    list_display = ("reference", "user", "plan", "montant", "statut", "methode", "frais", "cree_le", "paye_le")
+    list_filter = ("statut", "methode")
+    search_fields = ("reference", "papi_reference", "user__email")
+    date_hierarchy = "cree_le"
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False

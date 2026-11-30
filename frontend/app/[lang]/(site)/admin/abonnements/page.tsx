@@ -80,6 +80,7 @@ async function Abonnements({ searchParams }: Pick<PageProps<"/[lang]/admin/abonn
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <Statut ton={tonAbonnement(ab.etat)}>{libelle(d.abonnement.etats, ab.etat, ab.statut_libelle)}</Statut>
                     {ab.valide_par && <span>{f(a.par, { qui: ab.valide_par })}</span>}
+                    {ab.paye_via && <span>{f(a.payeVia, { moyen: ab.paye_via })}</span>}
                   </div>
                   {ab.statut === "attente" ? <DeciderDemande id={ab.id} /> : <span className="text-sm text-muted-foreground tabular-nums">{f(a.restants, { n: ab.credits_restants })}</span>}
                 </li>

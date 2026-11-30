@@ -19,12 +19,14 @@ export function formateurs(locale: string) {
     maximumFractionDigits: 4,
     trailingZeroDisplay: "stripIfInteger",
   })
+  const ariaryFmt = new Intl.NumberFormat(locale, { style: "currency", currency: "MGA", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 })
   return {
     date: (iso?: string | null) => (iso ? jourMoisAn.format(new Date(iso)) : "—"),
     dateCourte: (iso?: string | null) => (iso ? jourMois.format(new Date(iso)) : "—"),
     dateEtHeure: (iso?: string | null) => (iso ? dateHeure.format(new Date(iso)) : "—"),
     entier: (n?: number | null) => nombre.format(n ?? 0),
     euro: (n: number) => euros.format(n),
+    ariary: (n: number) => ariaryFmt.format(n),
   }
 }
 

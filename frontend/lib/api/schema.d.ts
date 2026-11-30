@@ -589,6 +589,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/paiements/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /api/v1/paiements/ — lien de paiement Papi du plan ; le client y est redirigé.
+         *     Un lien encore valide pour le même plan est repris.
+         */
+        post: operations["paiements_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/paiements/{reference}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /api/v1/paiements/<reference>/ — statut d'un de mes paiements, relevé chez Papi
+         *     tant qu'il est en attente (page de retour après paiement).
+         */
+        get: operations["paiements_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/plans/": {
         parameters: {
             query?: never;
@@ -804,6 +844,8 @@ export interface components {
             credits_restants: number;
             utilisateur: components["schemas"]["UtilisateurCourt"];
             readonly valide_par: string | null;
+            /** @description Moyen du paiement en ligne (MVOLA...) ; null : validé à la main. */
+            readonly paye_via: string | null;
         };
         /** @enum {unknown} */
         BlankEnum: "";
@@ -1164,6 +1206,31 @@ export interface components {
             par_page: number;
             resultats: components["schemas"]["SuiviLigne"][];
         };
+        Paiement: {
+            reference: string;
+            plan: components["schemas"]["PlanCourt"];
+            /** @description En ariary. */
+            montant: number;
+            statut: components["schemas"]["PaiementStatutEnum"];
+            /** @description Page de paiement Papi (MVola, Orange Money, Airtel Money, carte). */
+            lien: string;
+            /** Format: date-time */
+            expire_le: string;
+            /** @description MVOLA, ORANGE_MONEY, AIRTEL_MONEY, BRED (carte) ; vide si pas encore payé. */
+            methode: string;
+            /** @description Dernier message de Papi (refus, solde insuffisant...). */
+            detail: string;
+            /** Format: date-time */
+            paye_le: string | null;
+        };
+        /**
+         * @description * `attente` - En attente
+         *     * `paye` - Payé
+         *     * `echec` - Échoué
+         *     * `expire` - Expiré
+         * @enum {string}
+         */
+        PaiementStatutEnum: "attente" | "paye" | "echec" | "expire";
         Parametres: {
             collecte: components["schemas"]["ParametresCollecte"];
             email: components["schemas"]["ParametresEmail"];
@@ -1291,6 +1358,8 @@ export interface components {
              * @description Prix d'un credit en euros, pour comparer les plans.
              */
             readonly prix_credit: number;
+            /** @description Montant payé en ligne (Papi : ariary seulement). */
+            readonly prix_ariary: number;
         };
         PlanCourt: {
             id: number;
@@ -1431,6 +1500,8 @@ export interface components {
             profil: components["schemas"]["ReferenceProfil"];
             /** @description Durée de l'essai gratuit des nouveaux comptes. */
             essai_jours: number;
+            /** @description Papi.mg configuré : les plans se paient en ligne. */
+            paiement_en_ligne: boolean;
         };
         ReferenceProfil: {
             secteurs: components["schemas"]["IdNom"][];
@@ -3702,6 +3773,138 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CreditsEpuises"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+        };
+    };
+    paiements_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemandeRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Paiement"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+        };
+    };
+    paiements_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Paiement"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
                 };
             };
             403: {

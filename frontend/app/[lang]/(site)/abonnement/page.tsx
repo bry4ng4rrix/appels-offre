@@ -2,6 +2,7 @@ import { Suspense } from "react"
 
 import { CartePlan } from "@/components/abonnement/carte-plan"
 import { DemanderPlan } from "@/components/abonnement/demander"
+import { PayerPlan } from "@/components/abonnement/payer"
 import { Panneau } from "@/components/app/coque"
 import { NombreAnime } from "@/components/app/nombre-anime"
 import { EnTetePage } from "@/components/app/page"
@@ -12,7 +13,7 @@ import { api } from "@/lib/api/serveur"
 import type { MesAbonnements } from "@/lib/api/types"
 import { formateurs } from "@/lib/format"
 import { f, libelle } from "@/lib/i18n"
-import { plans } from "@/lib/session"
+import { plans, reference } from "@/lib/session"
 import { dico, titre } from "@/lib/i18n/serveur"
 
 export const generateMetadata = titre("abonnement")
@@ -37,7 +38,7 @@ function Compteur({ valeur, libelle }: { valeur: number; libelle: string }) {
 }
 
 async function Abonnement() {
-  const [mes, liste, d] = await Promise.all([api<MesAbonnements>("/api/v1/abonnements/"), plans(), dico()])
+  const [mes, liste, ref, d] = await Promise.all([api<MesAbonnements>("/api/v1/abonnements/"), plans(), reference(), dico()])
   const { date, dateEtHeure } = formateurs(d.locale)
   const c = mes.credits
 
@@ -68,14 +69,29 @@ async function Abonnement() {
         {liste.length ? (
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {liste.map((p, i) => (
-              <CartePlan key={p.id} plan={p} vedette={i === 1} action={<DemanderPlan plan={p.id} vedette={i === 1} />} />
+              <CartePlan
+                key={p.id}
+                plan={p}
+                vedette={i === 1}
+                action={
+                  ref.paiement_en_ligne ? (
+                    <div className="grid gap-1">
+                      <PayerPlan plan={p.id} montant={p.prix_ariary} vedette={i === 1} />
+                      <p className="mt-1 text-center text-xs text-muted-foreground">{d.plan.moyens}</p>
+                      <DemanderPlan plan={p.id} discret />
+                    </div>
+                  ) : (
+                    <DemanderPlan plan={p.id} vedette={i === 1} />
+                  )
+                }
+              />
             ))}
           </div>
         ) : (
           <p className="mt-6 text-muted-foreground">{d.abonnement.aucunPlan}</p>
         )}
         <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-          {d.abonnement.paiementAvant}{" "}
+          {ref.paiement_en_ligne ? d.abonnement.paiementEnLigne : d.abonnement.paiementAvant}{" "}
           <a className="font-medium text-primary underline-offset-4 hover:underline" href="mailto:contact@labeltechnology.mg">
             contact@labeltechnology.mg
           </a>

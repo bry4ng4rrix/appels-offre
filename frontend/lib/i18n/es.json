@@ -109,13 +109,15 @@
   "abonnement": { "essai": "Prueba gratuita en curso: anuncios oficiales ilimitados hasta el {date} incluido.",
     "vosCredits": "Sus créditos", "duJour": "créditos del día (suscripción)", "reserve": "créditos en reserva (suscripciones)",
     "restantes": "anuncios que aún puede abrir hoy", "choisir": "Elija su plan", "ajoutent": "Después de la prueba gratuita, un plan le da los créditos para abrir los anuncios oficiales.",
-    "aucunPlan": "Ningún plan disponible por ahora.", "paiementAvant": "Sin pago en línea: tras su solicitud, pague el importe a Label Technology:",
+    "aucunPlan": "Ningún plan disponible por ahora.", "paiementAvant": "Sin pago en línea: tras su solicitud, pague el importe a Label Technology:", "paiementEnLigne": "Pago en línea protegido por Papi.mg. Por transferencia o en efectivo: tras su solicitud, pague el importe a Label Technology:",
     "paiementApres": "Los créditos se activan en cuanto se valida el pago.", "mesDemandes": "Mis solicitudes", "plan": "Plan", "etat": "Estado",
     "periode": "Período", "creditsRestants": "Créditos restantes", "demandeeLe": "Solicitada el", "du_au": "{debut} al {fin}", "epuisement": "agotarse",
     "intro": "Los primeros 14 días tras el registro son gratuitos, con anuncios oficiales ilimitados. Buscar, filtrar y leer las fichas nunca cuesta nada.",
     "etats": { "actif": "Activa", "termine": "Terminada", "attente": "Pendiente", "refuse": "Rechazada" }
   },
+  "paiement": { "attente": "Confirmando el pago…", "attenteTexte": "Sus créditos se añaden en cuanto se confirma el pago. Esta página se actualiza sola.", "paye": "Pago recibido: plan {plan} activado", "payeTexte": "{montant} pagados con {moyen} el {date}. Sus créditos están disponibles.", "expire": "Enlace de pago caducado", "expireTexte": "Este enlace ya no es válido. Elija de nuevo su plan para pagar.", "echec": "Pago no confirmado", "echecTexte": "El pago no se ha confirmado. Si se le ha cobrado, escriba a contact@labeltechnology.mg indicando la referencia {ref}.", "reprendre": "Reanudar el pago", "retour": "Volver a las suscripciones", "voirCredits": "Ver mis créditos", "reessayer": "Elegir un plan", "reference": "Referencia {ref}", "carte": "tarjeta bancaria" },
   "plan": {
+    "payer": "Pagar {montant}", "moyens": "MVola, Orange Money, Airtel Money o tarjeta Visa", "autreMoyen": "Pagar por transferencia o en efectivo",
     "parJour": "{n} créditos cada día", "enReserve": "{n} créditos en reserva",
     "pendant": "Durante {j} días", "sansLimite": "Sin fecha límite",
     "prixCredit": "Es decir, {prix} por crédito", "recommande": "Recomendado", "descJour": "Más créditos cada día.",

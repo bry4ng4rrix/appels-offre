@@ -13,13 +13,14 @@ aussi la tache qu'un redemarrage a coupee, la ou elle s'etait arretee.
 """
 
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
 from apps.offres.models import Parametres, Tache
+from apps.offres.services import papi
 from apps.offres.services.taches import DejaEnCours, demarrer, prochaine_execution, reprendre
 
 
@@ -89,6 +90,12 @@ class Command(BaseCommand):
                 self.stdout.write(f"Prochaine organisation de nuit : {prochaine:%Y-%m-%d %H:%M}.")
             nuit = prochaine
         self.cible_nuit = nuit
+
+        # Paiements Papi : la notification n'est envoyee qu'une fois. Meme le week-end ou
+        # automatismes suspendus : ce sont des clients qui ont paye, pas la collecte.
+        if maintenant >= getattr(self, "paiements_le", maintenant):
+            self.paiements_le = maintenant + timedelta(minutes=10)
+            papi.verifier_en_attente()
 
         Parametres.objects.filter(pk=parametres.pk).update(planificateur_vu_le=timezone.now())
         cible = prochaine_execution(maintenant, self.heure_imposee or parametres.intervalle_collecte, weekend)

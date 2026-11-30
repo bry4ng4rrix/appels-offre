@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers"
 import { redirect } from "next/navigation"
 
 import { API_URL, COOKIE_JETON, ErreurApi, api, jetonCourant } from "@/lib/api/serveur"
-import type { Resultat } from "@/lib/api/types"
+import type { Paiement, Resultat } from "@/lib/api/types"
 import { executer, texte } from "@/lib/actions/outils"
 import type { Dico } from "@/lib/i18n"
 import { dicoAction } from "@/lib/i18n/serveur"
@@ -120,6 +120,11 @@ export async function changerMotDePasse(_: Resultat | null, f: FormData): Promis
   )
   if (r.status !== 200) return enResultat(d, r, d.mdp.refuse)
   return { ok: true, message: d.mdp.change }
+}
+
+/** Lien de paiement Papi du plan (MVola, Orange Money, Airtel Money, carte) : le client y est redirige. */
+export async function payerPlan(plan: number) {
+  return executer(() => api<Paiement>("/api/v1/paiements/", { methode: "POST", corps: { plan } }))
 }
 
 /** Plan demande depuis la page Abonnement. */

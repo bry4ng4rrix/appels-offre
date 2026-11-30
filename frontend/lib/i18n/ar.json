@@ -109,13 +109,15 @@
   "abonnement": { "essai": "التجربة المجانية جارية: إعلانات رسمية غير محدودة حتى {date} ضمنًا.",
     "vosCredits": "أرصدتك", "duJour": "أرصدة اليوم (الاشتراك)", "reserve": "أرصدة احتياطية (اشتراكات)",
     "restantes": "إعلانات يمكنك فتحها اليوم", "choisir": "اختر خطتك", "ajoutent": "بعد التجربة المجانية، تمنحك الخطة الأرصدة لفتح الإعلانات الرسمية.",
-    "aucunPlan": "لا توجد خطط متاحة حاليًا.", "paiementAvant": "لا دفع عبر الإنترنت: بعد طلبك، ادفع المبلغ إلى Label Technology:",
+    "aucunPlan": "لا توجد خطط متاحة حاليًا.", "paiementAvant": "لا دفع عبر الإنترنت: بعد طلبك، ادفع المبلغ إلى Label Technology:", "paiementEnLigne": "دفع آمن عبر الإنترنت من خلال Papi.mg. بالتحويل أو نقدًا: بعد طلبك، ادفع المبلغ إلى Label Technology:",
     "paiementApres": "تُفعَّل الأرصدة فور تأكيد الدفع.", "mesDemandes": "طلباتي", "plan": "الخطة", "etat": "الحالة",
     "periode": "الفترة", "creditsRestants": "الأرصدة المتبقية", "demandeeLe": "تاريخ الطلب", "du_au": "من {debut} إلى {fin}", "epuisement": "النفاد",
     "intro": "أول 14 يومًا بعد التسجيل مجانية، مع إعلانات رسمية غير محدودة. البحث والتصفية وقراءة البطاقات مجانية دائمًا.",
     "etats": { "actif": "نشط", "termine": "منتهٍ", "attente": "قيد الانتظار", "refuse": "مرفوض" }
   },
+  "paiement": { "attente": "جارٍ تأكيد الدفع…", "attenteTexte": "تُضاف أرصدتك فور تأكيد الدفع. تتحدّث هذه الصفحة تلقائيًا.", "paye": "تم استلام الدفع: تم تفعيل خطة {plan}", "payeTexte": "تم دفع {montant} عبر {moyen} في {date}. أرصدتك متاحة الآن.", "expire": "انتهت صلاحية رابط الدفع", "expireTexte": "هذا الرابط لم يعد صالحًا. اختر خطتك مرة أخرى للدفع.", "echec": "لم يتم تأكيد الدفع", "echecTexte": "لم يتم تأكيد الدفع. إذا خُصم المبلغ من حسابك، راسلنا على contact@labeltechnology.mg مع ذكر المرجع {ref}.", "reprendre": "متابعة الدفع", "retour": "العودة إلى الاشتراكات", "voirCredits": "عرض أرصدتي", "reessayer": "اختيار خطة", "reference": "المرجع {ref}", "carte": "بطاقة مصرفية" },
   "plan": {
+    "payer": "ادفع {montant}", "moyens": "MVola أو Orange Money أو Airtel Money أو بطاقة Visa", "autreMoyen": "الدفع بالتحويل أو نقدًا",
     "parJour": "{n} أرصدة كل يوم", "enReserve": "{n} أرصدة احتياطية",
     "pendant": "لمدة {j} يومًا", "sansLimite": "بلا تاريخ انتهاء",
     "prixCredit": "أي {prix} للرصيد الواحد", "recommande": "موصى به", "descJour": "أرصدة إضافية كل يوم.",

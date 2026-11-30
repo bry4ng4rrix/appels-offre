@@ -74,7 +74,9 @@ class Connexion(Api):
     def test_toute_route_non_publique_exige_une_connexion(self):
         """Une nouvelle route /api/v1/ ne peut pas s'ouvrir sans connexion sans que ce test le voie."""
         from apps.offres.urls import urlpatterns
-        publiques = {"api/v1/reference/", "api/v1/plans/"}
+        # La notification de Papi n'a pas de session : elle est signee (test_paiements).
+        signee = "api/v1/paiements/papi/notification/"
+        publiques = {"api/v1/reference/", "api/v1/plans/", signee}
         routes = [str(p.pattern) for p in urlpatterns
                   if str(p.pattern).startswith("api/v1/") and str(p.pattern) not in publiques]
         self.assertGreater(len(routes), 40)
@@ -83,6 +85,8 @@ class Connexion(Api):
             for methode in ("get", "post"):
                 with self.subTest(url=url, methode=methode):
                     self.assertEqual(getattr(self.client, methode)(url).status_code, 401)
+        self.assertEqual(self.client.get("/" + signee).status_code, 405)
+        self.assertEqual(self.client.post("/" + signee).status_code, 401)
 
     def test_une_session_d_appli_n_ouvre_pas_l_api_machine(self):
         self.connecter_appli("chef@exemple.org", admin=True)

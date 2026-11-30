@@ -132,6 +132,9 @@ urlpatterns = [
     path("api/v1/profil/photo/", views_app.profil_photo, name="api-v1-profil-photo"),
     path("api/v1/notifications/", views_app.notifications, name="api-v1-notifications"),
     path("api/v1/abonnements/", views_app.abonnements, name="api-v1-abonnements"),
+    path("api/v1/paiements/", views_app.paiements, name="api-v1-paiements"),
+    path("api/v1/paiements/papi/notification/", views_app.papi_notification, name="api-v1-papi-notification"),
+    path("api/v1/paiements/<str:reference>/", views_app.paiement, name="api-v1-paiement"),
     # Admin (403 sinon).
     path("api/v1/admin/offres/<path:offre_id>/decision/", views_app.admin_decision,
          name="api-v1-admin-decision"),

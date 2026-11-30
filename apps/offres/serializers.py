@@ -12,7 +12,7 @@ from rest_framework import serializers
 
 from .comptes import est_admin
 from .forms import CVForm, DomainesForm, InfosPersonnellesForm, InfosProForm, PreferencesForm
-from .models import (Abonnement, CleApi, Consultation, Inscription, Parametres, Plan, Preferences,
+from .models import (Abonnement, CleApi, Consultation, Inscription, Paiement, Parametres, Plan, Preferences,
                      Profil, Suivi)
 from .operations import CRITERES_SCORE, NOTE_MAX
 from .services import geo
@@ -74,6 +74,7 @@ class ReferenceSerializer(S.Serializer):
     statuts_suivi = ChoixSerializer(many=True)
     profil = ReferenceProfilSerializer(help_text="Choix du profil, designes par id.")
     essai_jours = S.IntegerField(help_text="Durée de l'essai gratuit des nouveaux comptes.")
+    paiement_en_ligne = S.BooleanField(help_text="Papi.mg configuré : les plans se paient en ligne.")
 
 
 # ------------------------------------------------------------------ compte
@@ -326,10 +327,11 @@ class ProfilSerializer(S.Serializer):
 class PlanSerializer(S.ModelSerializer):
     prix_credit = S.DecimalField(max_digits=12, decimal_places=4, coerce_to_string=False, read_only=True,
                                  help_text="Prix d'un credit en euros, pour comparer les plans.")
+    prix_ariary = S.IntegerField(read_only=True, help_text="Montant payé en ligne (Papi : ariary seulement).")
 
     class Meta:
         model = Plan
-        fields = ["id", "nom", "prix", "credits", "par_jour", "duree_jours", "actif", "prix_credit"]
+        fields = ["id", "nom", "prix", "credits", "par_jour", "duree_jours", "actif", "prix_credit", "prix_ariary"]
         extra_kwargs = {"credits": {"min_value": 1}, "prix": {"coerce_to_string": False}}
 
 
@@ -367,9 +369,14 @@ class UtilisateurCourtSerializer(S.Serializer):
 class AbonnementAdminSerializer(AbonnementSerializer):
     utilisateur = UtilisateurCourtSerializer(source="user")
     valide_par = S.SerializerMethodField()
+    paye_via = S.SerializerMethodField(help_text="Moyen du paiement en ligne (MVOLA...) ; null : validé à la main.")
 
     def get_valide_par(self, demande) -> str | None:
         return demande.valide_par.email if demande.valide_par_id else None
+
+    def get_paye_via(self, demande) -> str | None:
+        paiement = getattr(demande, "paiement", None)
+        return (paiement.methode or "Papi") if paiement else None
 
 
 class MesAbonnementsSerializer(S.Serializer):
@@ -379,6 +386,18 @@ class MesAbonnementsSerializer(S.Serializer):
 
 class DemandeSerializer(S.Serializer):
     plan = S.PrimaryKeyRelatedField(queryset=Plan.objects.filter(actif=True), help_text="id d'un plan proposé.")
+
+
+class PaiementSerializer(S.Serializer):
+    reference = S.CharField()
+    plan = PlanCourtSerializer()
+    montant = S.IntegerField(help_text="En ariary.")
+    statut = S.ChoiceField(choices=Paiement.STATUTS)
+    lien = S.CharField(help_text="Page de paiement Papi (MVola, Orange Money, Airtel Money, carte).")
+    expire_le = S.DateTimeField()
+    methode = S.CharField(help_text="MVOLA, ORANGE_MONEY, AIRTEL_MONEY, BRED (carte) ; vide si pas encore payé.")
+    detail = S.CharField(help_text="Dernier message de Papi (refus, solde insuffisant...).")
+    paye_le = S.DateTimeField(allow_null=True)
 
 
 class DemandeCreeeSerializer(S.Serializer):

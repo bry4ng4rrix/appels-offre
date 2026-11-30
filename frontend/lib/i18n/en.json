@@ -299,6 +299,7 @@
     "ajoutent": "After the free trial, a plan gives you the credits to open official notices.",
     "aucunPlan": "No plans available for now.",
     "paiementAvant": "No online payment: after your request, pay the amount to Label Technology:",
+    "paiementEnLigne": "Online payment secured by Papi.mg. By bank transfer or cash: after your request, pay the amount to Label Technology:",
     "paiementApres": "Credits are activated as soon as the payment is confirmed.",
     "mesDemandes": "My requests",
     "plan": "Plan",
@@ -317,7 +318,26 @@
     },
     "essai": "Free trial in progress: unlimited official notices until {date} inclusive."
   },
+  "paiement": {
+    "attente": "Confirming your payment…",
+    "attenteTexte": "Your credits are added as soon as the payment is confirmed. This page updates on its own.",
+    "paye": "Payment received: {plan} plan activated",
+    "payeTexte": "{montant} paid with {moyen} on {date}. Your credits are available.",
+    "expire": "Payment link expired",
+    "expireTexte": "This link is no longer valid. Choose your plan again to pay.",
+    "echec": "Payment not confirmed",
+    "echecTexte": "The payment was not confirmed. If your account was charged, write to contact@labeltechnology.mg quoting reference {ref}.",
+    "reprendre": "Resume payment",
+    "retour": "Back to subscriptions",
+    "voirCredits": "See my credits",
+    "reessayer": "Choose a plan",
+    "reference": "Reference {ref}",
+    "carte": "bank card"
+  },
   "plan": {
+    "payer": "Pay {montant}",
+    "moyens": "MVola, Orange Money, Airtel Money or Visa card",
+    "autreMoyen": "Pay by bank transfer or cash",
     "parJour": "{n} credits every day",
     "enReserve": "{n} credits in reserve",
     "pendant": "For {j} days",
@@ -506,6 +526,7 @@
     "appel": "Sign in to see the {n} available opportunities, with their official notices."
   },
   "adminAbo": {
+    "payeVia": "paid online ({moyen})",
     "valide": "Subscription approved.",
     "refusee": "Request refused.",
     "modifierPlan": "Edit \"{nom}\"",

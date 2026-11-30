@@ -261,6 +261,20 @@ MEDIA_ROOT = Path(os.environ.get("FICHIERS_PRIVES") or BASE_DIR / "prive")
 # HTTP dans le planificateur pour la deviner). Ex. https://veille.exemple.org
 SITE_URL = os.environ.get("SITE_URL", "").strip().rstrip("/")
 
+# --- Paiement en ligne (Papi.mg : MVola, Orange Money, Airtel Money, carte) ---
+# Cle vide : pas de paiement en ligne, seule la demande validee a la main reste.
+PAPI_TOKEN = os.environ.get("PAPI_TOKEN", "").strip()
+# Secret de signature des notifications (pwhsec_...), onglet Developpeur de la boutique.
+PAPI_SECRET = os.environ.get("PAPI_SECRET", "").strip()
+PAPI_URL = os.environ.get("PAPI_URL", "https://app.papi.mg/engine/api").strip().rstrip("/")
+# Adresse publique de /api/v1/paiements/papi/notification/. Vide (developpement) : pas de
+# notification, le statut est releve aupres de Papi (page de retour, planificateur).
+PAPI_NOTIFICATION_URL = os.environ.get("PAPI_NOTIFICATION_URL", "").strip()
+# Frontend ou le client revient apres le paiement.
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000").strip().rstrip("/")
+# Papi n'encaisse qu'en ariary : prix du plan (EUR) x ce taux, arrondi a la centaine.
+ARIARY_PAR_EURO = int(os.environ.get("ARIARY_PAR_EURO", "5000"))
+
 
 # --- Securite derriere un proxy TLS (production) ---
 DERRIERE_TLS = _vrai("DERRIERE_TLS")
