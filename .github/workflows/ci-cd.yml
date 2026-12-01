@@ -5,9 +5,10 @@
 #   - deploiement  a chaque poussee sur main (ou a la main : onglet Actions,
 #                  "Run workflow"), seulement si les tests passent.
 #
-# Le deploiement se connecte au VPS en SSH, ecrit ~/appels-offre/.env depuis
+# Le deploiement se connecte au VPS en SSH, met a jour ~/appels-offre/.env avec
 # les secrets/variables ci-dessous, puis reconstruit l'application et démarre
-# Ollama avec Gemma 3:1b.
+# Ollama avec Gemma 3:1b. Les cles du .env que GitHub ne fournit pas (PAPI_TOKEN,
+# PAPI_SECRET, PAPI_NOTIFICATION_URL...) sont gardees telles qu'elles sont sur le VPS.
 # Si la construction echoue, les conteneurs en place continuent de tourner.
 #
 # A configurer dans GitHub : Settings > Secrets and variables > Actions.
@@ -182,7 +183,8 @@ jobs:
             case "$valeur" in *"'"*) echo "::error::$nom contient une apostrophe."; exit 1;; esac
             printf "%s='%s'\n" "$nom" "$valeur" >> production.env
           done
-          scp -i ~/.ssh/deploiement -P "$VPS_PORT" production.env "$VPS_USER@$VPS_HOST:$VPS_APP_DIR/.env"
+          # Fusionne sur le VPS (etape suivante) : le .env n'est jamais ecrase en entier.
+          scp -i ~/.ssh/deploiement -P "$VPS_PORT" production.env "$VPS_USER@$VPS_HOST:$VPS_APP_DIR/.env.ci"
           rm production.env
 
       - name: Deploiement sur le VPS
@@ -191,6 +193,12 @@ jobs:
           ssh -i ~/.ssh/deploiement -p "$VPS_PORT" "$VPS_USER@$VPS_HOST" bash -s -- "$VPS_APP_DIR" "$FRONTEND_PORT" <<'SCRIPT'
           set -euo pipefail
           cd "$HOME/$1"
+          # .env : les valeurs de GitHub priment ; les autres cles restent celles du VPS.
+          touch .env
+          awk -F= 'NR == FNR { if ($1 != "" && $1 !~ /^#/) ci[$1] = 1; print; next } !($1 in ci)' \
+            .env.ci .env > .env.nouveau
+          mv .env.nouveau .env
+          rm -f .env.ci
           chmod 600 .env
           git pull --ff-only origin main
           git log --oneline -1

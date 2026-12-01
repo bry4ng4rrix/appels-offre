@@ -6,7 +6,7 @@ from django.urls import include, path, re_path
 from django.views.static import serve
 
 
-def adresse_inconnue(requete, exception=None):
+def adresse_inconnue(requete, exception=None, **_):  # ** : le <path:chemin_inconnu> du filet
     """404 en JSON : Django ne sert plus de pages, le site est le frontend Next.js."""
     return JsonResponse({"erreur": "Adresse inconnue. Le site est le frontend ; l'API est sous /api/."},
                         status=404)

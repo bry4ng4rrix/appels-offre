@@ -1,5 +1,6 @@
 """Credits : essai gratuit illimite de 14 jours, puis seuls les abonnements ouvrent les annonces."""
 
+import json
 from datetime import timedelta
 from decimal import Decimal
 
@@ -8,7 +9,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.offres.models import Consultation, Inscription, Offre
-from apps.offres.tests.outils import connecter
+from apps.offres.tests.outils import connecter, poster_json
 
 
 def offres(n):
@@ -19,19 +20,20 @@ def offres(n):
 class Limite(TestCase):
 
     def consulter(self, offre):
-        return self.client.post(reverse("web-consulter", args=[offre.pk]))
+        return self.client.post(reverse("api-v1-consulter", args=[offre.pk]))
 
     def test_essai_illimite_puis_refus_une_fois_fini(self):
         user = connecter(self.client, admin=False)
         essai = Inscription.objects.create(user=user, essai_jusqu_au=timezone.localdate())
         lot = offres(15)
         for o in lot[:-1]:
-            self.assertEqual(self.consulter(o)["Location"], o.lien)
+            self.assertEqual(self.consulter(o).json()["lien"], o.lien)
         essai.essai_jusqu_au = timezone.localdate() - timedelta(days=1)
         essai.save()
-        self.assertEqual(self.consulter(lot[0])["Location"], lot[0].lien)  # deja ouverte aujourd'hui : gratuite
+        self.assertEqual(self.consulter(lot[0]).json()["lien"], lot[0].lien)  # deja ouverte aujourd'hui : gratuite
         refus = self.consulter(lot[-1])
-        self.assertEqual(refus["Location"], reverse("web-detail", args=[lot[-1].pk]))
+        self.assertEqual(refus.status_code, 402)
+        self.assertEqual(refus.json()["code"], "credits_epuises")
         self.assertEqual(Consultation.objects.filter(user=user).count(), 14)
 
     def test_sans_essai_ni_plan_aucun_credit(self):
@@ -39,18 +41,15 @@ class Limite(TestCase):
         self.assertEqual(Consultation.restantes(user), 0)
         self.assertFalse(Consultation.debiter(user, offres(1)[0]))
 
-    def test_compteur_dans_l_en_tete(self):
+    def test_credits_illimites_pendant_l_essai(self):
         user = connecter(self.client, admin=False)
         Inscription.objects.create(user=user, essai_jusqu_au=timezone.localdate() + timedelta(days=13))
-        o = offres(1)[0]
-        self.consulter(o)
-        page = self.client.get(reverse("web-detail", args=[o.pk]))
-        self.assertContains(page, '<span id="credits">∞</span>')
+        self.assertTrue(self.consulter(offres(1)[0]).json()["credits"]["illimites"])
 
     def test_admin_sans_limite(self):
         connecter(self.client)
         for o in offres(11):
-            self.assertEqual(self.consulter(o)["Location"], o.lien)
+            self.assertEqual(self.consulter(o).json()["lien"], o.lien)
         self.assertFalse(Consultation.objects.exists())
 
 
@@ -63,9 +62,12 @@ class Abonnements(TestCase):
         self.standard = Plan.objects.get(nom="Standard")
         self.mensuel = Plan.objects.get(nom="Mensuel")
 
+    def demander(self, plan):
+        return poster_json(self.client, reverse("api-v1-abonnements"), {"plan": plan.pk})
+
     def demander_et_valider(self, plan):
         from apps.offres.models import Abonnement
-        self.client.post(reverse("web-abonnement"), {"plan": plan.pk})
+        self.assertEqual(self.demander(plan).status_code, 201)
         demande = Abonnement.objects.get(user=self.user, plan=plan)
         self.assertEqual(demande.statut, Abonnement.EN_ATTENTE)
         self.assertEqual(Consultation.restantes(self.user), 0)  # rien avant validation
@@ -88,24 +90,13 @@ class Abonnements(TestCase):
 
     def test_une_seule_demande_en_attente(self):
         from apps.offres.models import Abonnement
-        self.client.post(reverse("web-abonnement"), {"plan": self.standard.pk})
-        self.client.post(reverse("web-abonnement"), {"plan": self.mensuel.pk})
+        self.demander(self.standard)
+        self.assertEqual(self.demander(self.mensuel).status_code, 409)
         self.assertEqual(Abonnement.objects.filter(user=self.user).count(), 1)
-        self.assertContains(self.client.get(reverse("web-abonnement")), "13&nbsp;€")  # 65 000 Ar a 5 000 Ar l'euro
-
-
-class Explications(TestCase):
-
-    def test_credits_et_plans_sous_la_faq_et_sous_la_carte(self):
-        for url in (reverse("public-vitrine"), reverse("web-carte")):
-            page = self.client.get(url)
-            self.assertContains(page, "Crédits et abonnements")
-            self.assertContains(page, "50 crédits chaque jour")
-            self.assertContains(page, "Soit 0,0087&nbsp;€ le crédit")  # 13 € / (50 x 30 jours)
 
 
 class GestionAbonnements(TestCase):
-    """Page Abonnements (ADMIN) : valider ou refuser les demandes, gérer les plans."""
+    """Abonnements (ADMIN, par l'API) : valider ou refuser les demandes, gérer les plans."""
 
     def setUp(self):
         from django.contrib.auth import get_user_model
@@ -114,45 +105,47 @@ class GestionAbonnements(TestCase):
         self.mensuel = Plan.objects.get(nom="Mensuel")
         self.demande = Abonnement.objects.create(user=self.membre, plan=self.mensuel)
 
-    def test_reservee_aux_admins_et_absente_du_menu_des_membres(self):
+    def decider(self, demande, action):
+        return self.client.post(f"/api/v1/admin/abonnements/{demande.pk}/{action}/")
+
+    def test_reservee_aux_admins(self):
         connecter(self.client, admin=False)
-        self.assertEqual(self.client.get(reverse("web-abonnements")).status_code, 403)
-        url = reverse("web-abonnement-decider", args=[self.demande.pk, "valider"])
-        self.assertEqual(self.client.post(url).status_code, 403)
-        self.assertNotContains(self.client.get(reverse("web-liste")), reverse("web-abonnements"))
+        self.assertEqual(self.client.get("/api/v1/admin/abonnements/").status_code, 403)
+        self.assertEqual(self.decider(self.demande, "valider").status_code, 403)
 
     def test_valider_puis_refuser(self):
         from apps.offres.models import Abonnement
         admin = connecter(self.client)
-        page = self.client.get(reverse("web-abonnements"))
-        self.assertContains(page, "client@exemple.org")
-        self.assertContains(page, 'title="Demandes en attente">1<')  # pastille du menu
-        self.client.post(reverse("web-abonnement-decider", args=[self.demande.pk, "valider"]))
+        page = self.client.get("/api/v1/admin/abonnements/").json()
+        self.assertEqual(page["en_attente"], 1)
+        self.assertIn("client@exemple.org", str(page["resultats"]))
+        self.assertEqual(self.decider(self.demande, "valider").status_code, 200)
         self.demande.refresh_from_db()
         self.assertEqual((self.demande.statut, self.demande.valide_par), (Abonnement.VALIDE, admin))
         self.assertEqual(Consultation.restantes(self.membre), 50)
         # Deja traitee : ni revalidee ni refusee.
-        url = reverse("web-abonnement-decider", args=[self.demande.pk, "refuser"])
-        self.assertEqual(self.client.post(url).status_code, 404)
+        self.assertEqual(self.decider(self.demande, "refuser").status_code, 404)
         autre = Abonnement.objects.create(user=self.membre, plan=self.mensuel)
-        self.client.post(reverse("web-abonnement-decider", args=[autre.pk, "refuser"]))
+        self.decider(autre, "refuser")
         autre.refresh_from_db()
         self.assertEqual(autre.statut, Abonnement.REFUSE)
-        self.assertContains(self.client.get(reverse("web-abonnements") + "?statut=refuse"), "Refusé</span>")
+        refusees = self.client.get("/api/v1/admin/abonnements/?statut=refuse").json()["resultats"]
+        self.assertEqual([a["statut"] for a in refusees], ["refuse"])
 
     def test_creer_et_modifier_un_plan(self):
         from apps.offres.models import Plan
         connecter(self.client)
-        self.client.post(reverse("web-plan-creer"), {
-            "nouveau-nom": "Annuel", "nouveau-prix": "500000", "nouveau-credits": "100",
-            "nouveau-par_jour": "on", "nouveau-duree_jours": "365", "nouveau-actif": "on"})
+        cree = poster_json(self.client, "/api/v1/admin/plans/", {
+            "nom": "Annuel", "prix": 100, "credits": 100, "par_jour": True, "duree_jours": 365, "actif": True})
+        self.assertEqual(cree.status_code, 201, cree.content)
         self.assertTrue(Plan.objects.filter(nom="Annuel", duree_jours=365, actif=True).exists())
-        p = f"p{self.mensuel.pk}"
-        self.client.post(reverse("web-plan-modifier", args=[self.mensuel.pk]), {
-            f"{p}-nom": "Mensuel", f"{p}-prix": "70000", f"{p}-credits": "0", f"{p}-duree_jours": "30"})
+        url = f"/api/v1/admin/plans/{self.mensuel.pk}/"
+        corps = {"nom": "Mensuel", "prix": 14, "credits": 0, "par_jour": True, "duree_jours": 30, "actif": False}
+        refus = self.client.put(url, json.dumps(corps), content_type="application/json")
+        self.assertEqual(refus.status_code, 400)
         self.mensuel.refresh_from_db()
         self.assertEqual(self.mensuel.prix, Decimal("13.00"))  # 0 credit refuse : rien n'est enregistre
-        self.client.post(reverse("web-plan-modifier", args=[self.mensuel.pk]), {
-            f"{p}-nom": "Mensuel", f"{p}-prix": "70000", f"{p}-credits": "50", f"{p}-duree_jours": "30"})
+        ok = self.client.put(url, json.dumps(corps | {"credits": 50}), content_type="application/json")
+        self.assertEqual(ok.status_code, 200, ok.content)
         self.mensuel.refresh_from_db()
-        self.assertEqual((self.mensuel.prix, self.mensuel.actif), (Decimal(70000), False))  # case decochee = retire
+        self.assertEqual((self.mensuel.prix, self.mensuel.actif), (Decimal(14), False))

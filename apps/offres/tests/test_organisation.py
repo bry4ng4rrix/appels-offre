@@ -12,7 +12,7 @@ from django.utils import timezone
 
 from apps.offres.models import Offre, Parametres, Secteur, Tache
 from apps.offres.services.pipeline import PipelineService, construire_offre
-from apps.offres.tests.outils import AvecAdmin
+from apps.offres.tests.outils import AvecAdmin, poster_json
 
 FAUX = dict(pertinent=False, nature="marche", secteur="autre", categorie="x", raison="faux")
 TITRE_INFO = "Développement d'une application web et maintenance informatique"
@@ -137,7 +137,6 @@ class PlanificationDeNuit(TestCase):
 class ReglageHeureDeNuit(AvecAdmin):
 
     def test_l_heure_se_regle_dans_les_parametres(self):
-        self.client.post("/parametres/", {"intervalle_collecte": "6", "heure_nuit": "03:30"},
-                         HTTP_HX_REQUEST="true")
+        poster_json(self.client, "/api/v1/admin/parametres/collecte/", {"intervalle_collecte": 6, "heure_nuit": "03:30"})
         self.assertEqual(Parametres.charger().heure_nuit, time(3, 30))
-        self.assertContains(self.client.get("/taches/"), "Organisation de nuit")
+        self.assertIn("Organisation de nuit", str(self.client.get("/api/v1/admin/taches/").json()["types"]))

@@ -4,13 +4,11 @@ import hashlib
 import hmac
 import json
 import time
-from datetime import timedelta
 from decimal import Decimal
 from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.test import override_settings
-from django.utils import timezone
 
 from apps.offres.models import Abonnement, Paiement, Plan
 from apps.offres.services import papi

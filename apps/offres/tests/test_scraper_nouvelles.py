@@ -2,7 +2,6 @@
 
 from datetime import date, timedelta
 
-from django.urls import reverse
 
 from apps.offres.models import Offre
 from apps.offres.scrapers import isdb, jirama, seychelles, undp
@@ -92,9 +91,7 @@ class OngletSources(AvecAdmin):
     def test_les_sources_et_leur_bilan_sont_listees(self):
         Offre.objects.create(id="jirama-1", source="jirama", titre="AO", pays="Madagascar",
                              date_limite=date.today() + timedelta(days=9))
-        page = self.client.get(reverse("web-parametres")).content.decode()
-        self.assertIn('href="#sources"', page)
-        self.assertIn("JIRAMA Madagascar", page)
-        self.assertIn("www.jirama.mg", page)
-        self.assertIn("PNUD (UNDP)", page)
-        self.assertIn("Jamais", page, "source jamais collectee")
+        sources = {s["nom"]: s for s in self.client.get("/api/v1/admin/parametres/").json()["sources"]}
+        self.assertEqual((sources["JIRAMA Madagascar"]["domaine"], sources["JIRAMA Madagascar"]["total"]),
+                         ("www.jirama.mg", 1))
+        self.assertIsNone(sources["PNUD (UNDP)"]["derniere"], "source jamais collectee")

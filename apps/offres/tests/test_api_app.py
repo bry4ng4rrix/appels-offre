@@ -17,7 +17,7 @@ from django.test import Client, TestCase, override_settings
 from django.utils import timezone
 from rest_framework.throttling import UserRateThrottle
 
-from apps.offres.models import (Abonnement, CleApi, Consultation, Inscription, Offre, Parametres, Plan,
+from apps.offres.models import (Abonnement, CleApi, Inscription, Offre, Parametres, Plan,
                                 Profil, Secteur, Suivi, Tache)
 
 PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
@@ -140,11 +140,10 @@ class Contrat(Api):
         self.assertIn("Offre 0", corps)
         self.assertNotIn("exemple.org/0", corps)
 
-    def test_export_et_recapitulatif_reserves_aux_admins(self):
+    def test_export_reserve_aux_admins(self):
         get_user_model().objects.create_user("m", email="m@exemple.org", password=MDP)
         self.client.login(username="m", password=MDP)
-        self.assertEqual(self.client.get("/exporter/").status_code, 403)
-        self.assertEqual(self.client.get("/recapitulatif/").status_code, 403)
+        self.assertEqual(self.client.get("/api/v1/admin/exporter/").status_code, 403)
 
 
 class Offres(Api):

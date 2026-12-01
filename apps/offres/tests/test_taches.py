@@ -1,7 +1,7 @@
 """Taches de fond : lancement depuis l'interface, verrou, progression, fin."""
 
-import json
 import os
+import re
 import socket
 import tempfile
 from collections import Counter
@@ -13,11 +13,13 @@ from django.test import TestCase, override_settings
 
 from apps.offres.models import Offre, Tache
 from apps.offres.tests.test_scrapers import FauxScraper, item
-from apps.offres.tests.outils import AvecAdmin
+from apps.offres.tests.outils import AvecAdmin, poster_json
 
 
 def message(reponse):
-    return json.loads(reponse["HX-Trigger"])["toast"]["message"]
+    """Message de l'API : « message » si accepte, « erreur » si refuse."""
+    corps = reponse.json()
+    return corps.get("message") or corps.get("erreur")
 
 
 def faux_popen(pid=os.getpid()):
@@ -35,33 +37,33 @@ class Lancement(AvecAdmin):
 
     def test_lance_la_commande_et_rend_le_panneau(self):
         with faux_popen() as popen:
-            reponse = self.client.post("/actions/lancer/tout/", HTTP_HX_REQUEST="true")
+            reponse = self.client.post("/api/v1/admin/taches/lancer/tout/")
         tache = Tache.objects.get()
         self.assertEqual((tache.nom, tache.statut, tache.pid), ("tout", Tache.EN_COURS, os.getpid()))
         commande = popen.call_args.args[0]
         self.assertEqual(commande[-3:], ["tout", "--tache", str(tache.pk)])
-        self.assertContains(reponse, 'hx-trigger="every 2s"')
         self.assertEqual(message(reponse), "Traitement complet : démarrage.")
 
     def test_chaque_bouton_vise_sa_commande(self):
         for nom, commande in (("veille", "veille"), ("trier", "trier"), ("liens", "verifier_liens")):
             Tache.objects.all().delete()
             with self.subTest(nom=nom), faux_popen() as popen:
-                self.client.post(f"/actions/lancer/{nom}/")
+                self.client.post(f"/api/v1/admin/taches/lancer/{nom}/")
                 self.assertEqual(popen.call_args.args[0][-3], commande)
 
     def test_une_seule_tache_a_la_fois(self):
         with faux_popen() as popen:
-            self.client.post("/actions/lancer/veille/")
-            reponse = self.client.post("/actions/lancer/trier/")
+            self.client.post("/api/v1/admin/taches/lancer/veille/")
+            reponse = self.client.post("/api/v1/admin/taches/lancer/trier/")
+        self.assertEqual(reponse.status_code, 409)
         self.assertEqual(popen.call_count, 1)
         self.assertEqual(Tache.objects.count(), 1)
         self.assertEqual(message(reponse), "Déjà en cours : Collecte.")
 
     def test_action_inconnue_et_get_refuses(self):
-        self.assertEqual(self.client.get("/actions/lancer/tout/").status_code, 405)
+        self.assertEqual(self.client.get("/api/v1/admin/taches/lancer/tout/").status_code, 405)
         with faux_popen() as popen:
-            self.client.post("/actions/lancer/rm-rf/")
+            self.assertEqual(self.client.post("/api/v1/admin/taches/lancer/rm-rf/").status_code, 400)
         popen.assert_not_called()
 
     def test_une_tache_au_processus_mort_ne_bloque_pas(self):
@@ -73,24 +75,14 @@ class Lancement(AvecAdmin):
 class Etat(AvecAdmin):
 
     def test_rien_en_cours(self):
-        self.assertEqual(self.client.get("/actions/etat/").content, b"")
+        self.assertIsNone(self.client.get("/api/v1/admin/taches/").json()["active"])
 
     def test_en_cours(self):
         Tache.objects.create(nom="veille", hote=socket.gethostname(), pid=os.getpid(),
                              etape="Collecte : BAD", courant=5, total=22)
-        reponse = self.client.get("/actions/etat/")
-        self.assertContains(reponse, "Collecte : BAD")
-        self.assertContains(reponse, "5 / 22 · 22 %")
-        self.assertContains(reponse, "every 2s")
+        active = self.client.get("/api/v1/admin/taches/").json()["active"]
+        self.assertEqual((active["etape"], active["courant"], active["total"]), ("Collecte : BAD", 5, 22))
 
-    def test_la_fin_est_annoncee_une_fois_au_panneau_qui_suivait(self):
-        t = Tache.objects.create(nom="trier", statut=Tache.TERMINEE, detail="12 verdicts modifiés")
-        reponse = self.client.get(f"/actions/etat/?suivi={t.pk}")
-        self.assertContains(reponse, "12 verdicts modifiés")
-        self.assertNotContains(reponse, "every 2s")
-        self.assertEqual(message(reponse), "Tri : terminé.")
-        # Une page ouverte plus tard ne reaffiche pas un bilan deja vu.
-        self.assertEqual(self.client.get("/actions/etat/").content, b"")
 
     def test_pastilles_des_phases(self):
         t = Tache(nom="tout", phase=2)
@@ -141,15 +133,13 @@ class PageTaches(AvecAdmin):
         t = Tache.objects.create(nom="veille", statut=Tache.TERMINEE, detail="3 retenues")
         t.chemin_journal.parent.mkdir(exist_ok=True)
         t.chemin_journal.write_text("  → GET https://exemple.org\n  ← 200 en 0.10s\n")
-        reponse = self.client.get("/taches/")
-        self.assertContains(reponse, "3 retenues")
-        self.assertContains(reponse, "← 200 en 0.10s")
+        self.assertIn("3 retenues", str(self.client.get("/api/v1/admin/taches/").json()["historique"]))
+        self.assertIn("← 200 en 0.10s", str(self.client.get(f"/api/v1/admin/taches/{t.pk}/").json()))
         self.assertEqual(t.journal_recent.splitlines()[-1], "  ← 200 en 0.10s")
 
     def test_nombre_de_sources_suit_le_registre(self):
         from apps.offres.scrapers import REGISTRE_SCRAPERS
-        self.assertContains(self.client.get("/taches/"),
-                            f"Collecte des {len(REGISTRE_SCRAPERS)} sources")
+        self.assertEqual(self.client.get("/api/v1/admin/taches/").json()["nb_sources"], len(REGISTRE_SCRAPERS))
 
     def test_journal_absent(self):
         self.assertEqual(Tache(pk=10 ** 9, nom="trier").journal(), "")
@@ -157,17 +147,16 @@ class PageTaches(AvecAdmin):
     def test_cle_api_creee_affichee_une_fois_puis_revoquee(self):
         from apps.offres.auth import empreinte
         from apps.offres.models import CleApi
-        reponse = self.client.post("/taches/cles/creer/", {"nom": "n8n"})
+        reponse = poster_json(self.client, "/api/v1/admin/cles/", {"nom": "n8n"})
         cle = CleApi.objects.get(nom="n8n")
-        jeton = reponse.context["jeton"]
+        jeton = reponse.json()["jeton"]
         self.assertTrue(jeton.startswith("veille_"))
         self.assertEqual(cle.empreinte, empreinte(jeton))
-        self.assertNotContains(self.client.get("/taches/"), jeton)
-        self.assertIn("existe déjà", message(self.client.post("/taches/cles/creer/", {"nom": "n8n"})))
-        self.client.post(f"/taches/cles/{cle.pk}/revoquer/")
+        self.assertNotIn(jeton, self.client.get("/api/v1/admin/cles/").content.decode())
+        self.assertIn("existe déjà", message(poster_json(self.client, "/api/v1/admin/cles/", {"nom": "n8n"})))
+        self.client.delete(f"/api/v1/admin/cles/{cle.pk}/")
         cle.refresh_from_db()
         self.assertFalse(cle.active)
-
 
 
 class Planificateur(TestCase):
@@ -221,28 +210,20 @@ class OngletParametres(AvecAdmin):
     def test_intervalle_initial(self):
         from apps.offres.models import Parametres
         self.assertEqual(Parametres.charger().intervalle_collecte, 6)
-        self.assertContains(self.client.get("/parametres/"), 'value="6"')
+        self.assertEqual(self.client.get("/api/v1/admin/parametres/").json()["collecte"]["intervalle_collecte"], 6)
 
     def test_enregistrer_un_intervalle(self):
         from apps.offres.models import Parametres
-        reponse = self.client.post("/parametres/", {"intervalle_collecte": "2"}, HTTP_HX_REQUEST="true")
+        reponse = poster_json(self.client, "/api/v1/admin/parametres/collecte/", {"intervalle_collecte": 2})
         self.assertEqual(Parametres.charger().intervalle_collecte, 2)
         self.assertEqual(message(reponse), "Collecte automatique réglée toutes les 2 heure(s).")
-        self.assertContains(reponse, 'id="bloc-parametres"')
 
     def test_intervalle_invalide_refuse(self):
         from apps.offres.models import Parametres
         avant = Parametres.charger().intervalle_collecte
-        reponse = self.client.post("/parametres/", {"intervalle_collecte": "25"}, HTTP_HX_REQUEST="true")
-        self.assertIn("invalide", message(reponse))
+        reponse = poster_json(self.client, "/api/v1/admin/parametres/collecte/", {"intervalle_collecte": 25})
+        self.assertEqual(reponse.status_code, 400)
         self.assertEqual(Parametres.charger().intervalle_collecte, avant)
-
-    def test_planificateur_arrete_puis_actif(self):
-        from django.utils import timezone
-        from apps.offres.models import Parametres
-        self.assertContains(self.client.get("/parametres/"), "Arrêté")
-        Parametres.objects.filter(pk=Parametres.charger().pk).update(planificateur_vu_le=timezone.now())
-        self.assertContains(self.client.get("/parametres/"), "Actif")
 
 
 @override_settings(SMTP_HOST="", NOTIFY_TO=["env@exemple.org"])
@@ -253,7 +234,8 @@ class OngletEmail(AvecAdmin):
         donnees = {"smtp_hote": "smtp.exemple.org", "smtp_port": "465", "smtp_securite": "ssl",
                    "smtp_utilisateur": "veille@exemple.org", "smtp_mot_de_passe": "",
                    "destinataires": "a@exemple.org; b@exemple.org"} | champs
-        return self.client.post("/parametres/email/", donnees, HTTP_HX_REQUEST="true")
+        donnees["destinataires"] = [a for a in re.split(r"[,;\s]+", donnees["destinataires"]) if a]
+        return poster_json(self.client, "/api/v1/admin/parametres/email/", donnees)
 
     def test_enregistrer_puis_le_mot_de_passe_reste_secret(self):
         from apps.offres.models import Parametres
@@ -262,7 +244,7 @@ class OngletEmail(AvecAdmin):
         self.assertEqual((p.smtp_hote, p.smtp_port, p.smtp_securite), ("smtp.exemple.org", 465, "ssl"))
         self.assertEqual(p.smtp_mot_de_passe, "s3cret-unique")
         self.assertEqual(p.destinataires, "a@exemple.org, b@exemple.org")
-        self.assertNotContains(self.client.get("/parametres/"), "s3cret-unique")
+        self.assertNotIn("s3cret-unique", self.client.get("/api/v1/admin/parametres/").content.decode())
 
     def test_mot_de_passe_garde_si_vide_efface_si_le_serveur_change(self):
         from apps.offres.models import Parametres
@@ -276,7 +258,7 @@ class OngletEmail(AvecAdmin):
     def test_adresse_invalide_refusee_sans_rien_enregistrer(self):
         from apps.offres.models import Parametres
         reponse = self.enregistrer(destinataires="a@exemple.org, pas-une-adresse")
-        self.assertEqual(reponse.status_code, 204)
+        self.assertEqual(reponse.status_code, 400)
         self.assertIn("pas-une-adresse", message(reponse))
         self.assertEqual(Parametres.charger().smtp_hote, "")
 
@@ -295,7 +277,7 @@ class OngletEmail(AvecAdmin):
         from django.core import mail
         from apps.offres.models import Parametres
         Parametres.objects.update_or_create(pk=1, defaults={"destinataires": "test@exemple.org"})
-        self.client.post("/parametres/email/tester/", HTTP_HX_REQUEST="true")
+        self.client.post("/api/v1/admin/parametres/email/tester/")
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ["test@exemple.org"])
 
@@ -357,7 +339,6 @@ class BouclePlanificateur(TestCase):
         self.tour(self.a(0, 0, jour=16), self.a(0, 0, 1, jour=16))
         self.cmd.passage.assert_called_once()
         self.cmd.reprendre_interrompue.assert_called_once()
-
 
 
 class ScraperB(FauxScraper):
@@ -430,7 +411,7 @@ class Reprise(AvecAdmin):
     def test_un_nouveau_lancement_remplace_l_interrompue(self):
         ancienne = self.interrompue()
         with faux_popen():
-            self.client.post("/actions/lancer/tout/")
+            self.client.post("/api/v1/admin/taches/lancer/tout/")
         ancienne.refresh_from_db()
         self.assertEqual(ancienne.statut, Tache.ANNULEE)
 
@@ -448,11 +429,9 @@ class Reprise(AvecAdmin):
 
     def test_panneau_et_bouton_reprendre(self):
         t = self.interrompue(detail="Interrompue pendant « Collecte : BAD »")
-        reponse = self.client.get("/actions/etat/")
-        self.assertContains(reponse, f"/actions/tache/{t.pk}/reprendre/")
-        self.assertContains(reponse, "every 5s")
+        self.assertEqual([x["id"] for x in self.client.get("/api/v1/admin/taches/").json()["a_reprendre"]], [t.pk])
         with faux_popen():
-            reponse = self.client.post(f"/actions/tache/{t.pk}/reprendre/")
+            reponse = self.client.post(f"/api/v1/admin/taches/{t.pk}/reprendre/")
         self.assertEqual(message(reponse), "Traitement complet : reprise.")
         t.refresh_from_db()
         self.assertEqual(t.statut, Tache.EN_COURS)
@@ -485,7 +464,6 @@ class BattementDeCoeur(TestCase):
         self.assertLess(timezone.now() - t.maj_le, timedelta(seconds=5))
 
 
-
 @DOSSIER_TEMPORAIRE
 class SuspendreAnnuler(AvecAdmin):
     """Par tache et en global ; l'arret est cooperatif (battement de coeur)."""
@@ -496,30 +474,29 @@ class SuspendreAnnuler(AvecAdmin):
 
     def test_suspendre_puis_reprendre_au_meme_point(self):
         t = self.en_cours(reprise={"sources": ["unjobnet"]}, reprises=Tache.REPRISES_MAX)
-        reponse = self.client.post(f"/actions/tache/{t.pk}/suspendre/")
+        reponse = self.client.post(f"/api/v1/admin/taches/{t.pk}/suspendre/")
         t.refresh_from_db()
         self.assertEqual(t.statut, Tache.SUSPENDUE)
         self.assertIn("suspension", message(reponse))
-        self.assertContains(reponse, f"/actions/tache/{t.pk}/reprendre/")
         # Une tache suspendue n'est pas reprise par le planificateur.
         self.assertIsNone(Tache.a_reprendre())
         # Reprise manuelle : meme apres la limite de reprises automatiques.
         with faux_popen():
-            self.client.post(f"/actions/tache/{t.pk}/reprendre/")
+            self.client.post(f"/api/v1/admin/taches/{t.pk}/reprendre/")
         t.refresh_from_db()
         self.assertEqual((t.statut, t.reprise["sources"]), (Tache.EN_COURS, ["unjobnet"]))
 
     def test_annuler(self):
         t = self.en_cours()
-        self.client.post(f"/actions/tache/{t.pk}/annuler/")
+        self.client.post(f"/api/v1/admin/taches/{t.pk}/annuler/")
         t.refresh_from_db()
         self.assertEqual(t.statut, Tache.ANNULEE)
         self.assertIsNone(Tache.active())
 
     def test_action_impossible(self):
         t = Tache.objects.create(nom="trier", statut=Tache.TERMINEE)
-        self.assertIn("Impossible", message(self.client.post(f"/actions/tache/{t.pk}/suspendre/")))
-        self.assertEqual(self.client.get(f"/actions/tache/{t.pk}/annuler/").status_code, 405)
+        self.assertIn("Impossible", message(self.client.post(f"/api/v1/admin/taches/{t.pk}/suspendre/")))
+        self.assertEqual(self.client.get(f"/api/v1/admin/taches/{t.pk}/annuler/").status_code, 405)
 
     def test_le_processus_s_arrete_de_lui_meme(self):
         from django.db import connection
@@ -548,12 +525,12 @@ class SuspendreAnnuler(AvecAdmin):
         from apps.offres.models import Parametres
         t = self.en_cours()
         i = Tache.objects.create(nom="liens", statut=Tache.INTERROMPUE)
-        self.client.post("/actions/global/suspendre/")
+        self.client.post("/api/v1/admin/taches/toutes/suspendre/")
         self.assertTrue(Parametres.charger().automatismes_suspendus)
         self.assertEqual(set(Tache.objects.values_list("statut", flat=True)), {Tache.SUSPENDUE})
-        self.assertContains(self.client.get("/actions/etat/"), "Reprendre")
+        self.assertTrue(self.client.get("/api/v1/admin/taches/").json()["automatismes_suspendus"])
         with faux_popen() as popen:
-            self.client.post("/actions/global/reprendre/")
+            self.client.post("/api/v1/admin/taches/toutes/reprendre/")
         self.assertFalse(Parametres.charger().automatismes_suspendus)
         popen.assert_called_once()  # une seule a la fois
         t.refresh_from_db(); i.refresh_from_db()
@@ -563,14 +540,14 @@ class SuspendreAnnuler(AvecAdmin):
         self.en_cours()
         Tache.objects.create(nom="liens", statut=Tache.SUSPENDUE)
         Tache.objects.create(nom="trier", statut=Tache.TERMINEE)
-        self.client.post("/actions/global/annuler/")
+        self.client.post("/api/v1/admin/taches/toutes/annuler/")
         self.assertEqual(sorted(Tache.objects.values_list("statut", flat=True)),
                          [Tache.ANNULEE, Tache.ANNULEE, Tache.TERMINEE])
 
     def test_automatismes_suspendus_signales_sur_chaque_page(self):
         from apps.offres.models import Parametres
         Parametres.objects.filter(pk=Parametres.charger().pk).update(automatismes_suspendus=True)
-        self.assertContains(self.client.get("/actions/etat/"), "Automatismes suspendus")
+        self.assertTrue(self.client.get("/api/v1/admin/taches/").json()["automatismes_suspendus"])
 
     def test_le_planificateur_respecte_la_suspension(self):
         import io
@@ -583,16 +560,6 @@ class SuspendreAnnuler(AvecAdmin):
         with faux_popen() as popen:
             cmd.tour()
         popen.assert_not_called()
-
-
-class EnTete(AvecAdmin):
-
-    def test_les_lanceurs_sont_uniquement_dans_l_onglet_taches(self):
-        accueil = self.client.get("/offres/").content.decode()
-        self.assertNotIn("/actions/lancer/", accueil)
-        page_taches = self.client.get("/taches/").content.decode()
-        for action in ("tout", "veille", "trier", "liens"):
-            self.assertIn(f"/actions/lancer/{action}/", page_taches)
 
 
 class Parallele(TestCase):

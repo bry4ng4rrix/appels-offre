@@ -14,6 +14,7 @@ from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
+from django.test.client import BOUNDARY, MULTIPART_CONTENT, encode_multipart
 from django.utils import timezone
 
 from apps.offres.models import (Categorie, Competence, Notification, Offre, Parametres, Pays,
@@ -60,32 +61,28 @@ class Completion(AvecFichiers):
         self.madagascar = Pays.objects.create(code="madagascar", nom="Madagascar")
 
     def poster(self, section, suivant="", fichiers=None, **champs):
-        donnees = {f"{section}-{k}": v for k, v in champs.items()}
-        donnees.update({"section": section, "suivant": suivant}, **(fichiers or {}))
-        return self.client.post("/profil/", donnees)
+        """Une section du profil par l'API (multipart, comme le frontend) ; le CV par sa route."""
+        if section == "cv":
+            return self.client.post("/api/v1/profil/cv/", fichiers or {})
+        return self.client.put(f"/api/v1/profil/{section}/",
+                               encode_multipart(BOUNDARY, {**champs, **(fichiers or {})}),
+                               content_type=MULTIPART_CONTENT)
 
-    def test_l_inscription_mene_a_la_completion_du_profil(self):
-        self.client.logout()
-        reponse = self.client.post("/comptes/signup/", {
-            "email": "neuf@exemple.org", "password1": "Un-mot-de-passe-42", "password2": "Un-mot-de-passe-42"})
-        self.assertEqual(reponse["Location"], "/profil/?bienvenue=1")
-        self.assertContains(self.client.get(reponse["Location"]), "Bienvenue")
 
     def test_informations_personnelles(self):
-        reponse = self.poster("perso", suivant="pro", first_name="Jean", last_name="Rakoto",
+        reponse = self.poster("perso", first_name="Jean", last_name="Rakoto",
                               telephone="+261 34 00 000 00", ville="Antananarivo",
                               pays=self.madagascar.pk, adresse="Lot II", code_postal="101")
-        self.assertEqual(reponse["Location"], "/profil/#pro")
+        self.assertEqual(reponse.status_code, 200, reponse.content)
         self.user.refresh_from_db()
         fiche = Profil.de(self.user)
         self.assertEqual((self.user.first_name, fiche.telephone, fiche.pays), ("Jean", "+261 34 00 000 00", self.madagascar))
         self.assertGreater(fiche.completion(), 0)
 
-    def test_saisie_invalide_rouvre_la_section_sans_rien_perdre(self):
+    def test_saisie_invalide_refusee_par_champ(self):
         reponse = self.poster("perso", telephone="appelez-moi", first_name="Jean")
         self.assertEqual(reponse.status_code, 400)
-        self.assertContains(reponse, 'data-onglet-actif="perso"', status_code=400)
-        self.assertContains(reponse, 'value="Jean"', status_code=400)
+        self.assertIn("telephone", reponse.json()["champs"])
         self.assertEqual(Profil.de(self.user).telephone, "")
 
     def test_domaines_et_competences_sans_doublon(self):
@@ -105,7 +102,7 @@ class Completion(AvecFichiers):
         self.assertEqual(Competence.objects.filter(nom__iexact="python").count(), 1)
 
     def test_preferences(self):
-        self.poster("preferences", suivant="suggestions", regions=["afrique"], pays=[self.madagascar.pk],
+        self.poster("preferences", regions=["afrique"], pays=[self.madagascar.pk],
                     types_offres=["emploi"], villes="Tamatave, tamatave", seuil="60", notifications="on")
         prefs = Preferences.de(self.user)
         self.assertEqual((prefs.regions, prefs.types_offres, prefs.villes, prefs.seuil),
@@ -113,21 +110,21 @@ class Completion(AvecFichiers):
         self.assertTrue(prefs.notifications)
 
     def test_cv_importer_telecharger_remplacer_supprimer(self):
-        self.poster("cv", fichiers={"cv-fichier": SimpleUploadedFile("Mon CV.pdf", PDF)})
+        self.poster("cv", fichiers={"fichier": SimpleUploadedFile("Mon CV.pdf", PDF)})
         fiche = Profil.de(self.user)
         self.assertEqual(fiche.cv_nom, "Mon CV.pdf")
         self.assertNotIn("Mon CV", fiche.cv.name)  # nom aleatoire sur disque
-        reponse = self.client.get(f"/profil/cv/{self.user.pk}/")
+        reponse = self.client.get("/api/v1/profil/cv/")
         self.assertIn('filename="Mon CV.pdf"', reponse["Content-Disposition"])
         self.assertEqual(b"".join(reponse.streaming_content), PDF)
 
         ancien = fiche.cv.path
-        self.poster("cv", fichiers={"cv-fichier": SimpleUploadedFile("cv.docx", docx())})
+        self.poster("cv", fichiers={"fichier": SimpleUploadedFile("cv.docx", docx())})
         self.assertFalse(shutil.os.path.exists(ancien))
         self.assertEqual(Profil.de(self.user).cv_nom, "cv.docx")
 
         chemin = Profil.de(self.user).cv.path
-        self.client.post("/profil/", {"section": "cv-supprimer"})
+        self.assertEqual(self.client.delete("/api/v1/profil/cv/").status_code, 204)
         self.assertFalse(Profil.de(self.user).cv)
         self.assertFalse(shutil.os.path.exists(chemin))
 
@@ -135,24 +132,22 @@ class Completion(AvecFichiers):
         for nom, contenu in (("faux.pdf", b"bonjour"), ("cv.exe", PDF), ("faux.docx", b"PK pas un zip"),
                              ("gros.pdf", PDF + b"0" * (5 * 1024 * 1024))):
             with self.subTest(nom=nom):
-                reponse = self.poster("cv", fichiers={"cv-fichier": SimpleUploadedFile(nom, contenu)})
+                reponse = self.poster("cv", fichiers={"fichier": SimpleUploadedFile(nom, contenu)})
                 self.assertEqual(reponse.status_code, 400)
         self.assertFalse(Profil.de(self.user).cv)
 
     def test_cv_et_photo_invisibles_pour_un_autre_user(self):
-        self.poster("cv", fichiers={"cv-fichier": SimpleUploadedFile("cv.pdf", PDF)})
-        self.poster("perso", fichiers={"perso-photo": SimpleUploadedFile("moi.png", PNG)})
-        proprietaire = self.user.pk
-        self.assertEqual(self.client.get(f"/profil/photo/{proprietaire}/")["Content-Type"], "image/png")
+        """L'API ne sert que les fichiers du compte connecte : pas d'identifiant a deviner."""
+        self.poster("cv", fichiers={"fichier": SimpleUploadedFile("cv.pdf", PDF)})
+        self.poster("perso", fichiers={"photo": SimpleUploadedFile("moi.png", PNG)})
+        self.assertEqual(self.client.get("/api/v1/profil/photo/")["Content-Type"], "image/png")
         self.client.force_login(membre("curieux@exemple.org"))
-        for url in (f"/profil/cv/{proprietaire}/", f"/profil/photo/{proprietaire}/"):
+        for url in ("/api/v1/profil/cv/", "/api/v1/profil/photo/"):
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 404)
-        self.client.force_login(connecter(self.client))  # admin
-        self.assertEqual(self.client.get(f"/profil/cv/{proprietaire}/").status_code, 200)
 
     def test_photo_qui_n_est_pas_une_image_refusee(self):
-        reponse = self.poster("perso", fichiers={"perso-photo": SimpleUploadedFile("moi.png", b"<svg/>")})
+        reponse = self.poster("perso", fichiers={"photo": SimpleUploadedFile("moi.png", b"<svg/>")})
         self.assertEqual(reponse.status_code, 400)
         self.assertFalse(Profil.de(self.user).photo)
 
@@ -198,17 +193,16 @@ class Correspondance(TestCase):
         _, offres = suggestions(self.user)
         self.assertEqual([o.id for o in offres], ["parfaite", "moyenne"])
 
-    def test_page_pour_vous(self):
+    def test_suggestions_par_l_api(self):
         self.offre("parfaite", titre="Python Django")
         self.client.force_login(self.user)
-        reponse = self.client.get("/pour-vous/")
-        self.assertContains(reponse, "parfaite")
-        self.assertContains(reponse, "100 %")
-        self.assertContains(reponse, "Madagascar (pays de résidence)")
+        reponse = self.client.get("/api/v1/pour-vous/").json()
+        self.assertEqual([(o["id"], o["score"]) for o in reponse["resultats"]], [("parfaite", 100)])
+        self.assertIn("Madagascar (pays de résidence)", str(reponse["resume"]))
 
     def test_profil_vide_invite_a_le_completer(self):
         self.client.force_login(membre("vide@exemple.org"))
-        self.assertContains(self.client.get("/pour-vous/"), "Compléter mon profil")
+        self.assertTrue(self.client.get("/api/v1/pour-vous/").json()["profil_vide"])
 
 
 class Alertes(TestCase):
@@ -297,36 +291,8 @@ class Alertes(TestCase):
         self.offre("o1")
         alertes.traiter()
         self.client.force_login(self.user)
-        self.assertContains(self.client.get("/notifications/"), "Developpeur Python o1")
+        self.assertIn("Developpeur Python o1", str(self.client.get("/api/v1/notifications/").json()))
         self.client.force_login(membre("autre@exemple.org"))
-        self.assertNotContains(self.client.get("/notifications/"), "Developpeur Python o1")
+        self.assertNotIn("Developpeur Python o1", str(self.client.get("/api/v1/notifications/").json()))
 
 
-class GuidePasAPas(TestCase):
-    """Après l'inscription, une bulle d'aide par bouton, une fois par page."""
-
-    def setUp(self):
-        self.user = membre()
-        self.client.force_login(self.user)
-
-    def test_le_guide_demarre_a_la_premiere_visite_seulement(self):
-        page = self.client.get("/profil/")
-        self.assertContains(page, 'data-guide-page="web-profil" data-guide-auto')
-        self.assertContains(page, 'data-aide-titre="Votre CV"')
-        self.assertEqual(self.client.post("/guide/vu/", {"page": "web-profil"}).status_code, 204)
-        self.client.post("/guide/vu/", {"page": "web-profil"})
-        self.assertEqual(Profil.de(self.user).guides_vus, ["web-profil"])
-        self.assertNotContains(self.client.get("/profil/"), "data-guide-auto")
-        # Les autres pages gardent leur premiere visite guidee.
-        self.assertContains(self.client.get("/pour-vous/"), "data-guide-auto")
-
-    def test_page_inconnue_refusee(self):
-        self.assertEqual(self.client.post("/guide/vu/", {"page": "../admin"}).status_code, 400)
-        self.assertEqual(Profil.de(self.user).guides_vus, [])
-
-    def test_pas_de_demarrage_seul_pour_un_admin_ni_pour_un_visiteur(self):
-        self.client.force_login(connecter(self.client))
-        self.assertNotContains(self.client.get("/offres/"), "data-guide-auto")
-        self.client.logout()
-        self.assertNotContains(self.client.get("/comptes/login/"), "data-guide-auto")
-        self.assertNotContains(self.client.get("/comptes/login/"), "guide.js")

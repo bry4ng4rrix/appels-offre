@@ -12,6 +12,7 @@ from allauth.account.models import EmailAddress
 from allauth.socialaccount.models import SocialAccount
 from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
 from allauth.socialaccount.providers.oauth2.client import OAuth2Client
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.management import call_command
@@ -19,10 +20,11 @@ from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
 
 from apps.offres.models import Offre
-from apps.offres.tests.outils import connecter
+from apps.offres.tests.outils import connecter, poster_json
 
 User = get_user_model()
 MDP = "Un-mot-de-passe-solide-42"
+APP = "/_allauth/app/v1"
 GOOGLE = {"google": {"APPS": [{"client_id": "id-de-test", "secret": "secret-de-test"}],
                      "SCOPE": ["openid", "profile", "email"]}}
 
@@ -38,68 +40,31 @@ def compte_verifie(email, **champs):
 
 
 class Inscription(TestCase):
+    """Inscription par l'API des frontends (allauth headless) : Django ne sert plus de formulaire."""
 
     def test_inscription_donne_acces_tout_de_suite(self):
         """Verification coupee tant que l'email n'est pas configure (settings.py)."""
-        self.client.post("/comptes/signup/", {
-            "email": "direct@exemple.org", "password1": MDP, "password2": MDP})
+        reponse = poster_json(self.client, f"{APP}/auth/signup", {"email": "direct@exemple.org", "password": MDP})
+        self.assertEqual(reponse.status_code, 200, reponse.content)
         self.assertFalse(User.objects.get(email="direct@exemple.org").is_staff)
-        self.assertEqual(self.client.get("/offres/").status_code, 200)
+        jeton = reponse.json()["meta"]["session_token"]
+        self.assertEqual(self.client.get("/api/v1/moi/", HTTP_X_SESSION_TOKEN=jeton).status_code, 200)
         self.assertEqual(len(mail.outbox), 0)
 
-    @override_settings(ACCOUNT_EMAIL_VERIFICATION="mandatory")
-    def test_inscription_puis_verification_de_l_email(self):
-        reponse = self.client.post("/comptes/signup/", {
-            "email": "nouveau@exemple.org", "password1": MDP, "password2": MDP})
-        self.assertEqual(reponse.status_code, 302)
-        user = User.objects.get(email="nouveau@exemple.org")
-        self.assertFalse(user.is_staff)
-        self.assertFalse(EmailAddress.objects.get(user=user).verified)
-        # Pas d'acces avant la verification.
-        self.assertEqual(self.client.get("/offres/").status_code, 302)
-
-        self.assertEqual(len(mail.outbox), 1)
-        confirmation = urlparse(lien(mail.outbox[0])).path
-        self.assertEqual(self.client.get(confirmation).status_code, 200)  # GET ne valide rien
-        self.assertFalse(EmailAddress.objects.get(user=user).verified)
-        self.client.post(confirmation)
-        self.assertTrue(EmailAddress.objects.get(user=user).verified)
-        self.assertEqual(self.client.get("/offres/").status_code, 200)
-
     def test_l_inscription_ne_donne_jamais_le_role_admin(self):
-        self.client.post("/comptes/signup/", {
-            "email": "malin@exemple.org", "password1": MDP, "password2": MDP,
-            "is_staff": "on", "is_superuser": "on"})
+        poster_json(self.client, f"{APP}/auth/signup", {
+            "email": "malin@exemple.org", "password": MDP, "is_staff": True, "is_superuser": True})
         user = User.objects.get(email="malin@exemple.org")
         self.assertFalse(user.is_staff or user.is_superuser)
 
-    @override_settings(ACCOUNT_EMAIL_VERIFICATION="mandatory")
     def test_les_emails_partent_par_le_serveur_configure(self):
+        compte_verifie("x@exemple.org")
         faux = mock.Mock()
         with mock.patch("apps.offres.services.notification.NotificationService.configuration",
                         return_value=(faux, "veille@exemple.org", [])):
-            self.client.post("/comptes/signup/", {
-                "email": "x@exemple.org", "password1": MDP, "password2": MDP})
+            poster_json(self.client, f"{APP}/auth/password/request", {"email": "x@exemple.org"})
         (message,), = faux.send_messages.call_args.args
         self.assertEqual((message.to, message.from_email), (["x@exemple.org"], "veille@exemple.org"))
-
-
-class TableauDEcheances(TestCase):
-    """Le panneau de connexion : l'illustration et le nombre d'offres ouvertes,
-    sans les sources non rediffusables ni les offres closes."""
-
-    @override_settings(API_PUBLIQUE_SOURCES_EXCLUES=["unjobnet"])
-    def test_illustration_et_offres_ouvertes_comptees(self):
-        from datetime import timedelta
-        from django.utils import timezone
-        dans = lambda j: timezone.now().date() + timedelta(days=j)
-        Offre.objects.create(id="a", source="armp", titre="Fourniture de serveurs", pays="Madagascar", date_limite=dans(5))
-        Offre.objects.create(id="b", source="unjobnet", titre="Poste confidentiel", pays="Kenya", date_limite=dans(5))
-        Offre.objects.create(id="c", source="armp", titre="Offre close", pays="Bénin", date_limite=dans(-1))
-        page = self.client.get("/comptes/login/")
-        self.assertContains(page, 'aria-label="Deux personnes consultent des offres')
-        self.assertContains(page, "1</strong> offre ouverte en ce moment")
-        self.assertNotContains(page, "Fourniture de serveurs")
 
 
 class Connexion(TestCase):
@@ -107,33 +72,29 @@ class Connexion(TestCase):
     def setUp(self):
         compte_verifie("membre@exemple.org")
 
-    def test_connexion_par_email_puis_deconnexion(self):
-        reponse = self.client.post("/comptes/login/", {"login": "membre@exemple.org", "password": MDP})
-        # Un USER arrive sur ses suggestions (un admin sur la liste complete).
-        self.assertRedirects(reponse, "/pour-vous/", fetch_redirect_response=False)
-        self.assertEqual(self.client.get("/offres/").status_code, 200)
-        self.client.post("/comptes/logout/")
-        self.assertEqual(self.client.get("/offres/").status_code, 302)
+    def connexion(self, mot_de_passe):
+        return poster_json(self.client, f"{APP}/auth/login", {"email": "membre@exemple.org", "password": mot_de_passe})
 
     def test_mauvais_mot_de_passe(self):
-        reponse = self.client.post("/comptes/login/", {"login": "membre@exemple.org", "password": "faux"})
-        self.assertEqual(reponse.status_code, 200)
-        self.assertNotIn("_auth_user_id", self.client.session)
+        reponse = self.connexion("faux")
+        self.assertEqual(reponse.status_code, 400)
+        self.assertNotIn("session_token", reponse.json().get("meta", {}))
 
     def test_trop_d_echecs_bloquent_le_compte_un_moment(self):
         for _ in range(5):
-            self.client.post("/comptes/login/", {"login": "membre@exemple.org", "password": "faux"})
-        self.client.post("/comptes/login/", {"login": "membre@exemple.org", "password": MDP})
-        self.assertNotIn("_auth_user_id", self.client.session)
+            self.connexion("faux")
+        self.assertNotEqual(self.connexion(MDP).status_code, 200)
 
-    def test_reinitialisation_du_mot_de_passe(self):
-        self.client.post("/comptes/password/reset/", {"email": "membre@exemple.org"})
+    def test_reinitialisation_du_mot_de_passe_par_le_frontend(self):
+        poster_json(self.client, f"{APP}/auth/password/request", {"email": "membre@exemple.org"})
         self.assertEqual(len(mail.outbox), 1)
-        formulaire = self.client.get(urlparse(lien(mail.outbox[0])).path, follow=True)
+        # Le lien de l'email mene a la page du frontend, qui renvoie la cle a l'API.
+        adresse = lien(mail.outbox[0])
+        self.assertTrue(adresse.startswith(f"{settings.FRONTEND_URL}/mot-de-passe-oublie/nouveau?cle="), adresse)
+        cle = parse_qs(urlparse(adresse).query)["cle"][0]
         nouveau = "Encore-plus-solide-2026"
-        self.client.post(formulaire.redirect_chain[-1][0] if formulaire.redirect_chain
-                         else urlparse(lien(mail.outbox[0])).path,
-                         {"password1": nouveau, "password2": nouveau})
+        reponse = poster_json(self.client, f"{APP}/auth/password/reset", {"key": cle, "password": nouveau})
+        self.assertIn(reponse.status_code, (200, 401), reponse.content)  # 401 : change, connexion a faire
         self.assertTrue(User.objects.get(email="membre@exemple.org").check_password(nouveau))
 
 
@@ -144,7 +105,8 @@ class ConnexionGoogle(TestCase):
         donnees = {"sub": "1234567890", "email": "jean@gmail.com", "email_verified": True,
                    "given_name": "Jean", "family_name": "Rakoto",
                    "picture": "https://lh3.googleusercontent.com/photo"} | revendications
-        depart = self.client.post("/comptes/google/login/?process=login")
+        depart = self.client.post("/_allauth/browser/v1/auth/provider/redirect",
+                                  {"provider": "google", "callback_url": "/", "process": "login"})
         cible = urlparse(depart["Location"])
         self.assertEqual(cible.netloc, "accounts.google.com")
         parametres = parse_qs(cible.query)
@@ -163,7 +125,7 @@ class ConnexionGoogle(TestCase):
         self.assertTrue(EmailAddress.objects.get(user=user).verified)
         self.assertEqual(SocialAccount.objects.get(user=user).extra_data["picture"],
                          "https://lh3.googleusercontent.com/photo")
-        self.assertEqual(self.client.get("/offres/").status_code, 200)
+        self.assertEqual(self.client.get("/api/v1/moi/").status_code, 200)
 
     def test_un_compte_existant_au_meme_email_verifie_est_relie(self):
         existant = compte_verifie("jean@gmail.com")
@@ -179,13 +141,13 @@ class ConnexionGoogle(TestCase):
 
 
 class Roles(TestCase):
-    """Le serveur refuse : masquer un bouton ne suffit pas."""
+    """Le serveur refuse : masquer un bouton dans le frontend ne suffit pas."""
 
-    ADMIN_GET = ["/taches/", "/parametres/", "/actions/etat/"]
-    ADMIN_POST = ["/actions/lancer/veille/", "/offre/o-1/dater/", "/offre/o-1/decider/",
-                  "/parametres/email/", "/parametres/email/tester/", "/taches/cles/creer/",
-                  "/parametres/secteurs/creer/", "/parametres/pays/creer/",
-                  "/actions/global/suspendre/"]
+    ADMIN_GET = ["/api/v1/admin/taches/", "/api/v1/admin/parametres/", "/api/v1/admin/abonnements/"]
+    ADMIN_POST = ["/api/v1/admin/taches/lancer/veille/", "/api/v1/admin/offres/o-1/echeance/",
+                  "/api/v1/admin/offres/o-1/decision/", "/api/v1/admin/parametres/email/",
+                  "/api/v1/admin/parametres/email/tester/", "/api/v1/admin/cles/",
+                  "/api/v1/admin/secteurs/", "/api/v1/admin/pays/", "/api/v1/admin/taches/toutes/suspendre/"]
 
     def setUp(self):
         Offre.objects.create(id="o-1", source="test", titre="Offre", pertinent=True)
@@ -197,30 +159,27 @@ class Roles(TestCase):
                 self.assertEqual(self.client.get(url).status_code, 403)
         for url in self.ADMIN_POST:
             with self.subTest(url=url):
-                self.assertEqual(self.client.post(url, {"statut": "gagne", "nom": "x"}).status_code, 403)
+                reponse = poster_json(self.client, url, {"statut": "gagne", "nom": "x", "echeance": "2030-01-01"})
+                self.assertEqual(reponse.status_code, 403)
         self.assertFalse(Offre.objects.get(pk="o-1").date_limite)
 
-    def test_un_user_consulte_les_offres_sans_les_menus_admin(self):
+    def test_un_user_consulte_les_offres(self):
         connecter(self.client, admin=False)
-        for url in ("/offres/", "/offre/o-1/", "/carte/"):
+        for url in ("/api/v1/offres/", "/api/v1/offres/o-1/", "/api/v1/carte/points/"):
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 200)
-        page = self.client.get("/offres/")
-        self.assertNotContains(page, 'href="/parametres/"')
-        self.assertNotContains(page, "Modifier l'échéance")
 
     def test_un_admin_accede_a_tout(self):
         connecter(self.client)
-        for url in self.ADMIN_GET + ["/offres/"]:
+        for url in self.ADMIN_GET + ["/api/v1/offres/"]:
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 200)
-        self.assertContains(self.client.get("/offres/"), 'href="/parametres/"')
 
     def test_un_admin_desactive_perd_l_acces(self):
         admin = connecter(self.client)
         admin.is_active = False
         admin.save()
-        self.assertEqual(self.client.get("/parametres/").status_code, 302)
+        self.assertIn(self.client.get("/api/v1/admin/parametres/").status_code, (401, 403))
 
 
 class CreerAdmin(TestCase):
@@ -230,8 +189,9 @@ class CreerAdmin(TestCase):
             call_command("creer_admin", "--email", "Chef@Exemple.org", stdout=mock.Mock())
         admin = User.objects.get(email="chef@exemple.org")
         self.assertTrue(admin.is_staff and admin.is_superuser)
-        self.client.post("/comptes/login/", {"login": "chef@exemple.org", "password": MDP})
-        self.assertEqual(self.client.get("/parametres/").status_code, 200)
+        jeton = poster_json(self.client, f"{APP}/auth/login",
+                            {"email": "chef@exemple.org", "password": MDP}).json()["meta"]["session_token"]
+        self.assertEqual(self.client.get("/api/v1/admin/parametres/", HTTP_X_SESSION_TOKEN=jeton).status_code, 200)
 
     def test_promouvoir_un_compte_existant(self):
         compte_verifie("membre@exemple.org")
