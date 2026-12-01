@@ -40,9 +40,9 @@ from . import serializers as s
 from .api_drf import Binaire, EstAdmin, Refus, appliquer, paginer
 from .comptes import est_admin
 from .models import (Abonnement, Categorie, CleApi, Consultation, Inscription, Notification, Offre,
-                     Paiement, Parametres, Pays, Plan, Preferences, Profil, Secteur, Suivi, Tache)
+                     Paiement, Parametres, Pays, Plan, Preferences, Profil, ResumeIA, Secteur, Suivi, Tache)
 from .scrapers import REGISTRE_SCRAPERS
-from .services import alertes, geo, papi
+from .services import alertes, geo, papi, resume_ia
 from .services.correspondance import suggestions
 from .views_api import donnees_sources, donnees_statistiques
 from .views_profil import _resume, deposer_cv, demander_plan, supprimer_cv
@@ -59,6 +59,11 @@ ETATS = [("toutes", "Ouvertes"), ("actionnables", "Actionnables"), ("retenues", 
 ADMIN = [IsAuthenticated, EstAdmin]
 ERREURS = {400: s.ErreurSerializer, 401: s.ErreurSerializer, 403: s.ErreurSerializer,
            404: s.ErreurSerializer, 429: s.ErreurSerializer}
+
+
+class ResumeThrottle(UserRateThrottle):
+    """Resumes IA : chacun occupe le processeur du VPS ~20 s (DEFAULT_THROTTLE_RATES)."""
+    scope = "resume_ia"
 
 
 class ConsulterThrottle(UserRateThrottle):
@@ -204,6 +209,37 @@ def consulter(request, offre_id):
         return Response({"erreur": CREDITS_EPUISES, "code": "credits_epuises",
                          "credits": s.credits(user)}, status=status.HTTP_402_PAYMENT_REQUIRED)
     return Response({"lien": fiche.lien, "credits": s.credits(user)})
+
+
+def _langue_resume(langue):
+    if langue not in resume_ia.LANGUES:
+        raise Refus("Langue inconnue.")
+
+
+def _resume_lu(trouve):
+    if trouve is None:
+        return {"statut": "absent", "contenu": None}
+    return {"statut": trouve.statut, "contenu": trouve.contenu if trouve.statut == ResumeIA.PRET else None}
+
+
+@extend_schema(tags=["offres"], responses={200: s.ResumeIASerializer, **ERREURS})
+@api_view(["GET"])
+def resume(request, offre_id, langue):
+    """GET /api/v1/offres/<id>/resume/<langue>/ — le résumé IA de l'offre (statut « absent » s'il n'a jamais été demandé)."""
+    _langue_resume(langue)
+    trouve = ResumeIA.objects.filter(offre_id=offre_id, langue=langue).first()
+    return Response(s.ResumeIASerializer(_resume_lu(trouve)).data)
+
+
+@extend_schema(tags=["offres"], request=None, responses={200: s.ResumeIASerializer, 202: s.ResumeIASerializer, **ERREURS})
+@api_view(["POST"])
+@throttle_classes([UserRateThrottle, ResumeThrottle])
+def resume_generer(request, offre_id, langue):
+    """POST /api/v1/offres/<id>/resume/<langue>/generer/ — lance le résumé IA (202) ou le rend s'il est prêt (200)."""
+    _langue_resume(langue)
+    fait = resume_ia.demarrer(get_object_or_404(Offre, pk=offre_id), langue)
+    return Response(s.ResumeIASerializer(_resume_lu(fait)).data,
+                    status=status.HTTP_200_OK if fait.statut == ResumeIA.PRET else status.HTTP_202_ACCEPTED)
 
 
 @extend_schema(tags=["offres"], parameters=PARAMETRES_LISTE, responses=s.CarteSerializer)

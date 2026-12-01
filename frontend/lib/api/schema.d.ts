@@ -589,6 +589,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/offres/{offre_id}/resume/{langue}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /api/v1/offres/<id>/resume/<langue>/ — le résumé IA de l'offre (statut « absent » s'il n'a jamais été demandé). */
+        get: operations["offres_resume_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offres/{offre_id}/resume/{langue}/generer/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /api/v1/offres/<id>/resume/<langue>/generer/ — lance le résumé IA (202) ou le rend s'il est prêt (200). */
+        post: operations["offres_resume_generer_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/paiements/": {
         parameters: {
             query?: never;
@@ -906,6 +940,15 @@ export interface components {
             lien: string;
             credits: components["schemas"]["Credits"];
         };
+        ContenuResume: {
+            /** @description En bref : 2 phrases. */
+            resume: string;
+            missions: string[];
+            /** @description Profil, éligibilité, pièces demandées. */
+            conditions: string[];
+            /** @description Lieu, dates, date limite, candidature. */
+            pratique: string[];
+        };
         Credits: {
             /** @description Admin, ou essai gratuit en cours : aucune limite. */
             illimites: boolean;
@@ -1094,7 +1137,7 @@ export interface components {
             readonly date: string;
         };
         /**
-         * @description Offre annotee par views_web.annoter. Le lien officiel n'est servi qu'aux
+         * @description Offre annotee par requetes.annoter. Le lien officiel n'est servi qu'aux
          *     admins : un utilisateur l'obtient par /offres/<id>/consulter/ (un credit).
          */
         Offre: {
@@ -1132,7 +1175,7 @@ export interface components {
             titre: string;
         };
         /**
-         * @description Offre annotee par views_web.annoter. Le lien officiel n'est servi qu'aux
+         * @description Offre annotee par requetes.annoter. Le lien officiel n'est servi qu'aux
          *     admins : un utilisateur l'obtient par /offres/<id>/consulter/ (un credit).
          */
         OffreDetail: {
@@ -1576,6 +1619,27 @@ export interface components {
             titre: string;
             valeurs: string[];
         };
+        ResumeIA: {
+            /**
+             * @description absent : jamais demande ; en_cours : relire dans quelques secondes.
+             *
+             *     * `absent` - absent
+             *     * `en_cours` - en_cours
+             *     * `pret` - pret
+             *     * `echec` - echec
+             */
+            statut: components["schemas"]["ResumeIAStatutEnum"];
+            /** @description null tant que le résumé n'est pas prêt. */
+            contenu: components["schemas"]["ContenuResume"] | null;
+        };
+        /**
+         * @description * `absent` - absent
+         *     * `en_cours` - en_cours
+         *     * `pret` - pret
+         *     * `echec` - echec
+         * @enum {string}
+         */
+        ResumeIAStatutEnum: "absent" | "en_cours" | "pret" | "echec";
         /**
          * @description * `tls` - STARTTLS
          *     * `ssl` - SSL/TLS
@@ -1648,7 +1712,7 @@ export interface components {
          */
         StatutSuiviEnum: "a_etudier" | "candidature" | "gagne" | "perdu" | "hors_sujet";
         /**
-         * @description Offre annotee par views_web.annoter. Le lien officiel n'est servi qu'aux
+         * @description Offre annotee par requetes.annoter. Le lien officiel n'est servi qu'aux
          *     admins : un utilisateur l'obtient par /offres/<id>/consulter/ (un credit).
          */
         Suggestion: {
@@ -3819,6 +3883,138 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CreditsEpuises"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+        };
+    };
+    offres_resume_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                langue: string;
+                offre_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResumeIA"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+        };
+    };
+    offres_resume_generer_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                langue: string;
+                offre_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResumeIA"];
+                };
+            };
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResumeIA"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
                 };
             };
             403: {

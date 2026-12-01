@@ -38,6 +38,7 @@ export type Cle = S["Cle"]
 export type CleCreee = S["CleCreee"]
 export type AbonnementAdmin = S["AbonnementAdmin"]
 export type Paiement = S["Paiement"]
+export type ResumeIA = S["ResumeIA"]
 export type PageAbonnementsAdmin = S["PageAbonnementsAdmin"]
 export type TacheReponse = S["TacheReponse"]
 

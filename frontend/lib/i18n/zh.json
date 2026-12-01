@@ -116,6 +116,7 @@
     "etats": { "actif": "有效", "termine": "已结束", "attente": "待处理", "refuse": "已拒绝" }
   },
   "paiement": { "attente": "正在确认付款…", "attenteTexte": "付款确认后，额度将立即到账。本页面会自动更新。", "paye": "已收到付款：{plan} 套餐已激活", "payeTexte": "已于 {date} 通过 {moyen} 支付 {montant}。您的额度已可使用。", "expire": "支付链接已过期", "expireTexte": "此链接已失效。请重新选择套餐进行支付。", "echec": "付款未确认", "echecTexte": "付款未得到确认。如果您的账户已被扣款，请发送邮件至 contact@labeltechnology.mg 并注明参考号 {ref}。", "reprendre": "继续付款", "retour": "返回订阅", "voirCredits": "查看我的额度", "reessayer": "选择套餐", "reference": "参考号 {ref}", "carte": "银行卡" },
+  "resumeIa": { "titre": "AI 摘要", "texte": "公告要点（任务、要求、截止日期），由 AI 用您的语言撰写。", "bouton": "用{langue}总结", "enCours": "正在撰写摘要……首次约需 20 秒。", "echec": "无法生成摘要。请稍后重试。", "reessayer": "重试", "avertissement": "由 AI 根据公告自动撰写：请以官方公告中的信息为准。", "missions": "任务", "conditions": "资格与要求", "pratique": "实用信息", "tropDemandes": "摘要请求过多：请一小时后再试。" },
   "plan": { "emails": "每周 {n} 天的提醒邮件", "emailsTous": "每天的提醒邮件",
     "payer": "支付 {montant}", "moyens": "MVola、Orange Money、Airtel Money 或 Visa 卡", "autreMoyen": "通过转账或现金支付",
     "parJour": "每天 {n} 点额度", "enReserve": "{n} 点储备额度",

@@ -334,6 +334,19 @@
     "reference": "Reference {ref}",
     "carte": "bank card"
   },
+  "resumeIa": {
+    "titre": "AI summary",
+    "texte": "The essentials of the notice (tasks, requirements, deadline), written by AI in your language.",
+    "bouton": "Summarize in {langue}",
+    "enCours": "Writing the summary… about 20 seconds the first time.",
+    "echec": "The summary could not be written. Try again in a moment.",
+    "reessayer": "Try again",
+    "avertissement": "Written automatically by AI from the notice: check the details in the official notice.",
+    "missions": "Tasks",
+    "conditions": "Profile and requirements",
+    "pratique": "Practical details",
+    "tropDemandes": "Too many summaries requested: try again in an hour."
+  },
   "plan": {
     "payer": "Pay {montant}",
     "moyens": "MVola, Orange Money, Airtel Money or Visa card",

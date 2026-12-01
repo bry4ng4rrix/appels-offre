@@ -12,7 +12,7 @@ from rest_framework import serializers
 
 from .comptes import est_admin
 from .forms import CVForm, DomainesForm, InfosPersonnellesForm, InfosProForm, PreferencesForm
-from .models import (Abonnement, CleApi, Consultation, Inscription, Paiement, Parametres, Plan, Preferences,
+from .models import (Abonnement, CleApi, Consultation, Inscription, Paiement, Parametres, Plan, Preferences, ResumeIA,
                      Profil, Suivi)
 from .operations import CRITERES_SCORE, NOTE_MAX
 from .services import geo
@@ -394,6 +394,19 @@ class MesAbonnementsSerializer(S.Serializer):
 
 class DemandeSerializer(S.Serializer):
     plan = S.PrimaryKeyRelatedField(queryset=Plan.objects.filter(actif=True), help_text="id d'un plan proposé.")
+
+
+class ContenuResumeSerializer(S.Serializer):
+    resume = S.CharField(help_text="En bref : 2 phrases.")
+    missions = S.ListField(child=S.CharField())
+    conditions = S.ListField(child=S.CharField(), help_text="Profil, éligibilité, pièces demandées.")
+    pratique = S.ListField(child=S.CharField(), help_text="Lieu, dates, date limite, candidature.")
+
+
+class ResumeIASerializer(S.Serializer):
+    statut = S.ChoiceField(choices=["absent", *[c for c, _ in ResumeIA.STATUTS]],
+                           help_text="absent : jamais demande ; en_cours : relire dans quelques secondes.")
+    contenu = ContenuResumeSerializer(allow_null=True, help_text="null tant que le résumé n'est pas prêt.")
 
 
 class PaiementSerializer(S.Serializer):

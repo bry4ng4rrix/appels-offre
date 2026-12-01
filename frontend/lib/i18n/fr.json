@@ -334,6 +334,19 @@
     "reference": "Référence {ref}",
     "carte": "carte bancaire"
   },
+  "resumeIa": {
+    "titre": "Résumé par l'IA",
+    "texte": "L'essentiel de l'annonce (missions, conditions, date limite), rédigé par l'IA dans votre langue.",
+    "bouton": "Résumer en {langue}",
+    "enCours": "Rédaction du résumé… environ 20 secondes la première fois.",
+    "echec": "Le résumé n'a pas pu être rédigé. Réessayez dans un instant.",
+    "reessayer": "Réessayer",
+    "avertissement": "Rédigé automatiquement par l'IA à partir de l'annonce : vérifiez les détails sur l'annonce officielle.",
+    "missions": "Missions",
+    "conditions": "Profil et conditions",
+    "pratique": "Infos pratiques",
+    "tropDemandes": "Trop de résumés demandés : réessayez dans une heure."
+  },
   "plan": {
     "payer": "Payer {montant}",
     "moyens": "MVola, Orange Money, Airtel Money ou carte Visa",

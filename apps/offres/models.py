@@ -770,6 +770,29 @@ class Abonnement(models.Model):
                                   user=user, statut=cls.VALIDE, debut__lte=jour)
 
 
+class ResumeIA(models.Model):
+    """Resume d'une offre redige par l'IA (Ollama), un par langue, partage entre les comptes :
+    seul le premier clic attend la generation (services/resume_ia.py)."""
+
+    EN_COURS, PRET, ECHEC = "en_cours", "pret", "echec"
+    STATUTS = [(EN_COURS, "En cours"), (PRET, "Prêt"), (ECHEC, "Échec")]
+
+    offre = models.ForeignKey(Offre, on_delete=models.CASCADE, related_name="resumes_ia")
+    langue = models.CharField(max_length=5)
+    statut = models.CharField(max_length=10, choices=STATUTS, default=EN_COURS)
+    #: {"resume": str, "missions": [str], "conditions": [str], "pratique": [str]}
+    contenu = models.JSONField(default=dict, blank=True)
+    modele = models.CharField(max_length=60, blank=True)
+    maj_le = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "resumes_ia"
+        constraints = [models.UniqueConstraint(fields=["offre", "langue"], name="resume_ia_unique_par_langue")]
+
+    def __str__(self):
+        return f"{self.offre_id} · {self.langue} · {self.get_statut_display()}"
+
+
 class Paiement(models.Model):
     """Paiement en ligne d'un plan par Papi.mg. Paye : l'abonnement est cree et valide
     sans intervention de l'admin (voir services/papi.py)."""

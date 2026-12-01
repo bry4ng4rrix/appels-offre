@@ -116,6 +116,7 @@
     "etats": { "actif": "有効", "termine": "終了", "attente": "保留中", "refuse": "却下" }
   },
   "paiement": { "attente": "お支払いを確認しています…", "attenteTexte": "お支払いが確認され次第、クレジットが追加されます。このページは自動で更新されます。", "paye": "お支払いを受け付けました：{plan} プランが有効になりました", "payeTexte": "{date} に {moyen} で {montant} をお支払いいただきました。クレジットをご利用いただけます。", "expire": "支払いリンクの有効期限が切れました", "expireTexte": "このリンクは無効になりました。もう一度プランを選んでお支払いください。", "echec": "お支払いが確認できませんでした", "echecTexte": "お支払いが確認できませんでした。引き落とされた場合は、参照番号 {ref} を添えて contact@labeltechnology.mg までご連絡ください。", "reprendre": "支払いを再開する", "retour": "サブスクリプションに戻る", "voirCredits": "クレジットを見る", "reessayer": "プランを選ぶ", "reference": "参照番号 {ref}", "carte": "銀行カード" },
+  "resumeIa": { "titre": "AIによる要約", "texte": "公告の要点（業務内容、条件、締め切り）をAIがあなたの言語でまとめます。", "bouton": "{langue}で要約する", "enCours": "要約を作成しています…初回は約20秒かかります。", "echec": "要約を作成できませんでした。しばらくしてからもう一度お試しください。", "reessayer": "再試行", "avertissement": "AIが公告をもとに自動作成したものです。詳細は公式の公告でご確認ください。", "missions": "業務内容", "conditions": "応募資格と条件", "pratique": "実務情報", "tropDemandes": "要約のリクエストが多すぎます。1時間後にもう一度お試しください。" },
   "plan": { "emails": "週 {n} 日のアラートメール", "emailsTous": "毎日のアラートメール",
     "payer": "{montant} を支払う", "moyens": "MVola、Orange Money、Airtel Money、または Visa カード", "autreMoyen": "振込または現金で支払う",
     "parJour": "毎日 {n} クレジット", "enReserve": "予備 {n} クレジット",

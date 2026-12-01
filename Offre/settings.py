@@ -199,6 +199,7 @@ REST_FRAMEWORK = {
         "user": os.environ.get("API_DEBIT_UTILISATEUR", "300/min"),
         "consulter": "30/min",      # ouvrir des annonces : les credits limitent deja par jour
         "televersement": "20/hour",  # depots de CV
+        "resume_ia": "20/hour",      # resumes IA : ~20 s de processeur du VPS chacun
     },
     "EXCEPTION_HANDLER": "apps.offres.api_drf.erreurs",
     # ?format= appartient a l'export (csv, json), pas a la negociation de DRF.

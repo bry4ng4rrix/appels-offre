@@ -9,6 +9,7 @@ import { lienOffre } from "@/lib/liens"
 import { Consulter } from "@/components/offres/consulter"
 import { CompteARebours, Meche, texteEcheance } from "@/components/offres/echeance"
 import { IconeSecteur } from "@/components/offres/icone-secteur"
+import { ResumeIA } from "@/components/offres/resume-ia"
 import { SuiviAdmin, Verdict } from "@/components/offres/suivi-admin"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -52,7 +53,7 @@ function Puce({ children }: { children: React.ReactNode }) {
 }
 
 async function Fiche({ params }: Pick<PageProps<"/[lang]/offres/[...id]">, "params">) {
-  const { id: segments } = await params
+  const { id: segments, lang } = await params
   // Selon la version, Next rend les segments encodes ou non : on decode prudemment.
   const id = segments.map((s) => { try { return decodeURIComponent(s) } catch { return s } }).join("/")
   const [offre, m, ref, d] = await Promise.all([
@@ -112,6 +113,8 @@ async function Fiche({ params }: Pick<PageProps<"/[lang]/offres/[...id]">, "para
         </div>
 
         <div className="order-3 min-w-0 lg:col-start-1">
+          {/* La langue du resume est celle de la page, choisie dans le menu des langues. */}
+          <ResumeIA offre={offre.id} langue={lang} />
           <section className="rounded-[22px] verre-carte p-5 sm:p-8" aria-labelledby="t-description">
             <h2 id="t-description" className="text-sm text-muted-foreground">
               {d.fiche.description}
