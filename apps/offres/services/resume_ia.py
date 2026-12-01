@@ -67,7 +67,7 @@ def _ollama(systeme: str, demande: str) -> dict:
 def propre(contenu: dict) -> dict:
     """Champs attendus seulement, sans les gabarits « [a completer] » du petit modele."""
     # shortcut: gabarits retires a la main ; un modele plus grand n'en laisserait pas.
-    net = lambda texte: re.sub(r"\[[^\]\n]{3,80}\]", "", str(texte)).strip()
+    net = lambda texte: re.sub(r"\[[^\]\n]{3,200}\]", "", str(texte)).strip()
     resultat = {"resume": net(contenu.get("resume") or "")}
     for cle in LISTES:
         resultat[cle] = [x for x in map(net, contenu.get(cle) or []) if x][:6]
