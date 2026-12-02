@@ -10,6 +10,7 @@
 """
 
 import re
+from urllib.parse import urljoin
 import time
 from datetime import date, datetime, timedelta
 
@@ -21,7 +22,8 @@ from Offre.sources import (UNPD_URL, UNPD_MAX_PAGES, OSCE_URL, OSCE_BASE, OSCE_M
                            OPEC_URL, UA_URL, RAVINALA_URL, UNITAID_URL, PAKISTAN_URL,
                            PAKISTAN_BASE, PAKISTAN_MAX_PAGES, SIERRA_LEONE_URL, SEAE_URL,
                            SEAE_MAX_PAGES, BCE_URL,
-                           PAGES_SANS_DATE_MAX_JOURS, FIRST_RUN_MAX_ITEMS)
+                           PAGES_SANS_DATE_MAX_JOURS, FIRST_RUN_MAX_ITEMS,
+                           SPC_URL, SPC_BASE)
 
 HEADERS = {"User-Agent": "veille-appels/1.0"}
 
@@ -377,5 +379,37 @@ class BceScraper(PagesScraper):
                 "date_publication": dt["isodate"], "date_limite": details.get("Closing date", ""),
                 "description": f"{categorie.capitalize()}. Procedure : {details.get('Procedure type', '')}",
                 "lien": "https://www.ecb.europa.eu" + lien["href"].split("?")[0],
+            })
+        return avis
+
+
+class SpcScraper(PagesScraper):
+    """Communaute du Pacifique (SPC, siege a Noumea, bureaux a Fidji) : un seul tableau porte
+    tous les avis depuis des annees ; seuls ceux au statut "Advertised" sont ouverts."""
+    source_key = "spc"
+    nom = "Communaute du Pacifique (SPC)"
+    site = SPC_URL
+    url = SPC_URL
+
+    def extraire(self, html):
+        avis = []
+        for ligne in BeautifulSoup(html, "html.parser").select("tr"):
+            statut = texte(ligne.select_one(".views-field-field-tender-grant-status"))
+            lien = ligne.select_one(".views-field-field-amendment-s-to-procurement a[href]")
+            if statut != "Advertised" or not lien:
+                continue
+            # Deux <time> : date de publication, puis date de cloture.
+            dates = [t["datetime"][:10] for t in ligne.select("time[datetime]")]
+            reference = texte(ligne.select_one(".views-field-field-reference-no-"))
+            lieu = texte(ligne.select_one(".views-field-field-country-for-deliverables"))
+            categorie = texte(ligne.select_one(".views-field-field-tender-category"))
+            avis.append({
+                "id": f"spc-{reference or lien['href'].rstrip('/').rsplit('/', 1)[-1]}",
+                "source": self.source_key, "titre": texte(lien),
+                "organisation": "Pacific Community (SPC)", "pays": lieu,
+                "date_publication": dates[0] if dates else "",
+                "date_limite": dates[1] if len(dates) > 1 else "",
+                "description": f"{categorie} ({reference}). {texte(lien)}. Lieu : {lieu or 'non précisé'}.",
+                "lien": urljoin(SPC_BASE, lien["href"]),
             })
         return avis

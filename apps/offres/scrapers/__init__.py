@@ -5,6 +5,7 @@ conditions d'utilisation demandent un accord ecrit (voir Offre/sources.py).
 """
 
 from .afriquedusud import AfriqueDuSudScraper
+from .bonfire import PORTAILS_BONFIRE
 from .africacdc import AfricaCdcScraper
 from .armp_madagascar import ArmpScraper
 from .bad import BadScraper
@@ -47,7 +48,8 @@ from .colombie import ColombieScraper
 from .flux import (AiibProjetsScraper, AiibScraper, AllemagneScraper, EspagneScraper, RbiScraper,
                    ReliefwebScraper, UruguayScraper)
 from .nationaux import (ActScraper, AustralieOccidentaleScraper, CongoScraper, EswatiniScraper,
-                        HaitiScraper, MozambiqueScraper, VictoriaScraper)
+                        HaitiScraper, LibanScraper, MozambiqueScraper, TerritoireDuNordScraper,
+                        VictoriaScraper)
 from .ocds import (ContractsFinderScraper, FindATenderScraper, ParaguayScraper, PerouScraper,
                    QuebecScraper)
 from .ong import (DrcScraper, GoalScraper, HandicapInternationalScraper, IrcScraper,
@@ -55,7 +57,7 @@ from .ong import (DrcScraper, GoalScraper, HandicapInternationalScraper, IrcScra
                   ScienceForAfricaScraper, WelthungerhilfeScraper)
 from .organisations import (BceScraper, OnuAchatsScraper, OpecFundScraper, OsceScraper,
                             PakistanScraper, RavinalaScraper, SeaeScraper, SierraLeoneScraper,
-                            UnionAfricaineScraper, UnitaidScraper)
+                            SpcScraper, UnionAfricaineScraper, UnitaidScraper)
 from .portails import (DelawareScraper, ErateScraper, LosAngelesScraper, MontgomeryScraper,
                        NewYorkScraper, PaysBasScraper, RoumanieScraper, SuisseScraper,
                        TexasDotScraper, TorontoScraper)
@@ -187,4 +189,9 @@ REGISTRE_SCRAPERS = [
     IrcScraper,
     MedairScraper,
     ScienceForAfricaScraper,
+    # Septieme vague (01/12/2026).
+    SpcScraper,
+    LibanScraper,
+    TerritoireDuNordScraper,
+    *PORTAILS_BONFIRE,
 ]

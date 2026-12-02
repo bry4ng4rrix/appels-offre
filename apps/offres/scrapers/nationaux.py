@@ -12,7 +12,8 @@ from bs4 import BeautifulSoup
 
 from .organisations import PagesScraper, date_libre, date_texte, texte
 from Offre.sources import (VICTORIA_URL, ACT_URL, TENDERS_AU_MAX_PAGES, WA_URL, ESWATINI_URL,
-                           CONGO_URL, HAITI_URL, MOZAMBIQUE_URL, ONG_SANS_DATE_MAX_JOURS)
+                           CONGO_URL, HAITI_URL, MOZAMBIQUE_URL, ONG_SANS_DATE_MAX_JOURS,
+                           LIBAN_URL, NT_URL, NT_BASE, NT_MAX_PAGES)
 
 
 # Appels fictifs laisses en ligne pour s'entrainer a deposer une offre.
@@ -175,4 +176,76 @@ class MozambiqueScraper(PagesScraper):
             avis.append(item(self.source_key, f"mz-{ref}"[:200], objet, entite, "Mozambique", "",
                              texte(bloc.select_one("u")), f"{modalite}. {entite}. {objet}",
                              urljoin(self.url, lien["href"].strip())))
+        return avis
+
+
+#: Mois du calendrier levantin (Liban, Syrie), graphies courantes comprises.
+MOIS_LEVANTINS = {"كانون الثاني": 1, "شباط": 2, "آذار": 3, "اذار": 3, "أذار": 3, "نيسان": 4, "أيار": 5,
+                  "ايار": 5, "حزيران": 6, "تموز": 7, "آب": 8, "اب": 8, "أيلول": 9, "ايلول": 9,
+                  "تشرين الأول": 10, "تشرين الاول": 10, "تشرين الثاني": 11, "كانون الأول": 12, "كانون الاول": 12}
+_DATE_LEVANTINE = re.compile(r"(\d{1,2})\s+(" + "|".join(sorted(MOIS_LEVANTINS, key=len, reverse=True))
+                             + r")\s+(\d{4})")
+
+
+def date_levantine(brut: str) -> str:
+    """« الاثنين 14 كانون الأول 2026 15:00 » -> « 2026-12-14 »."""
+    m = _DATE_LEVANTINE.search(brut or "")
+    return f"{m.group(3)}-{MOIS_LEVANTINS[m.group(2)]:02d}-{int(m.group(1)):02d}" if m else ""
+
+
+class LibanScraper(PagesScraper):
+    """Liban, Autorite des marches publics (PPA) : les 30 derniers avis de toutes les
+    administrations. L'echeance est la date d'ouverture des plis."""
+    source_key = "liban"
+    nom = "Liban (Autorite des marches publics)"
+    site = LIBAN_URL
+    url = LIBAN_URL
+
+    def extraire(self, html):
+        avis = []
+        for ligne in BeautifulSoup(html, "html.parser").select("tr"):
+            champs = {td.get("data-label"): td for td in ligne.find_all("td") if td.get("data-label")}
+            lien = champs.get("عنوان الصفقة") and champs["عنوان الصفقة"].find("a", href=True)
+            ident = texte(champs.get("المعرف"))
+            if not lien or not ident:
+                continue
+            titre = texte(lien).lstrip("←").strip()
+            methode, code = texte(champs.get("طريقة الشراء")), texte(champs.get("رمز الشراء"))
+            avis.append({
+                "id": f"liban-{ident}", "source": self.source_key, "titre": titre,
+                "organisation": texte(champs.get("الجهة الشارية")), "pays": "Liban",
+                "date_publication": date_levantine(texte(champs.get("أعلنت في"))),
+                "date_limite": date_levantine(texte(champs.get("فض العروض في"))),
+                "description": f"{methode}. Code {code}. {titre}" if code else f"{methode}. {titre}",
+                "lien": lien["href"],
+            })
+        return avis
+
+
+class TerritoireDuNordScraper(PagesScraper):
+    """Australie, Territoire du Nord : fragment HTML des appels en cours (5 par page)."""
+    source_key = "territoire_du_nord"
+    nom = "Australie, Territoire du Nord"
+    site = NT_BASE + "/Tender/List"
+    url, param_page, premiere_page, max_pages = NT_URL, "page", 1, NT_MAX_PAGES
+    pause = 0.5
+
+    def extraire(self, html):
+        avis = []
+        for carte in BeautifulSoup(html, "html.parser").select(".tender-card"):
+            lien = carte.select_one(".tender-card__title a[href]")
+            m = re.search(r"/Tender/Details/(\d+)", lien["href"]) if lien else None
+            if not m:
+                continue
+            numero = texte(carte.select_one(".tender-card__tender-number")).replace("Tender", "").strip()
+            cloture = re.search(r"(\d{2})/(\d{2})/(\d{4})", texte(carte.select_one(".tender-card__closing-date")))
+            avis.append({
+                "id": f"nt-{m.group(1)}", "source": self.source_key, "titre": texte(lien),
+                "organisation": texte(carte.select_one(".tender-card__agency-text")) or "Northern Territory Government",
+                "pays": "Australie",
+                "date_publication": "",
+                "date_limite": f"{cloture.group(3)}-{cloture.group(2)}-{cloture.group(1)}" if cloture else "",
+                "description": f"Appel {numero}. {texte(carte.select_one('.tender-card__description-text'))}",
+                "lien": urljoin(NT_BASE, f"/Tender/Details/{m.group(1)}"),
+            })
         return avis

@@ -823,3 +823,30 @@ ONG_SANS_DATE_MAX_JOURS = 30
 #   - Moldavie (MTender), Norvege (Doffin, cle requise), Alberta (cle requise), Kosovo (albanais, pas d'API).
 #   - Save the Children, ACTED, JETRO, GeBIZ : listes en JavaScript ou par formulaire POST.
 #   - Medecins du Monde, Solidarites, PUI, Concern, Oxfam, CARE : pas de page d'appels trouvee.
+
+
+# --- Septieme vague (01/12/2026) : 20 sources dans le monde, sondees depuis le VPS ---
+# Bonfire (Euna) : portails d'achat de villes, comtes et universites d'Amerique du Nord
+# (bonfirehub.com aux Etats-Unis, bonfirehub.ca au Canada). Une liste JSON publique par
+# portail, sans compte : numero, titre, date de cloture. Voir scrapers/bonfire.py.
+BONFIRE_LISTE = "https://{portail}/PublicPortal/getOpenPublicOpportunitiesSectionData"
+BONFIRE_FICHE = "https://{portail}/opportunities/{id}"
+BONFIRE_PORTAIL = "https://{portail}/portal/?tab=openOpportunities"
+# Communaute du Pacifique (SPC) : un tableau porte tous les avis (~1 200) ; "Advertised" = ouvert.
+SPC_URL = "https://spc.int/procurement"
+SPC_BASE = "https://spc.int"
+# Liban, Autorite des marches publics : les 30 derniers avis, titres en arabe ou en anglais.
+LIBAN_URL = "https://ppa.gov.lb/"
+# Australie, Territoire du Nord : fragment HTML des appels en cours, 5 par page.
+NT_URL = "https://tendersonline.nt.gov.au/Tender/SearchResults/Current"
+NT_BASE = "https://tendersonline.nt.gov.au"
+NT_MAX_PAGES = 15
+
+# Ecartees lors de la septieme vague :
+#   - SPREP, CTBTO, IRENA, NSPA (OTAN), Nouveau-Brunswick : Cloudflare ou 403.
+#   - GGGI, OMPI, UPU, BID, ITER, Bahrein, Liberia, Gambie, eTendersNI : listes chargees en JavaScript.
+#   - Ecosse (Public Contracts Scotland) : l'API repond sans aucun avis, quel que soit le format de date.
+#   - Botswana, Egypte, Somalie, Angola, Algerie, Tchad, Lesotho, Fidji, Vanuatu : injoignables d'ici.
+#   - ONG sous WordPress (FAPBM, ALIMA, DanChurchAid, BirdLife, Fauna & Flora, IITA...) : aucune
+#     categorie ni type d'appels d'offres dans leur API.
+#   - Mesa (Arizona), Illinois : jeux Socrata sans date de cloture.
