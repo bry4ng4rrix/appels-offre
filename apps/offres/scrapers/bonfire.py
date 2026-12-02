@@ -6,6 +6,7 @@ titre, date de cloture (UTC). Une source = un portail, declare en trois attribut
 s'ouvre dans un navigateur.
 """
 
+import time
 from datetime import date
 
 from .base import BaseScraper
@@ -20,8 +21,10 @@ class BonfireScraper(BaseScraper):
     portail: str = ""
     organisation: str = ""
     pays: str = ""
-    #: Meme hebergeur : les portails sont interroges l'un apres l'autre.
+    #: Meme hebergeur : les portails sont interroges l'un apres l'autre...
     groupe = "bonfire"
+    #: ...et espaces : Bonfire repond 429 a des appels enchaines depuis la meme adresse.
+    pause: float = 4
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
@@ -49,6 +52,7 @@ class BonfireScraper(BaseScraper):
 
     def scrape(self, seen_ids, complet=False):
         limite = None if complet or seen_ids else FIRST_RUN_MAX_ITEMS
+        time.sleep(self.pause)
         projets = ((get_json(BONFIRE_LISTE.format(portail=self.portail), HEADERS) or {})
                    .get("payload") or {}).get("projects") or {}
         aujourdhui = date.today().isoformat()

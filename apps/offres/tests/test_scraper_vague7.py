@@ -17,10 +17,11 @@ def test_bonfire_appels_ouverts_seulement():
                    "DateClose": f"{DEMAIN} 19:00:00", "DepartmentID": "4895"},
         "250001": {"ProjectID": "250001", "ReferenceID": "", "ProjectName": "Deja clos", "DateClose": f"{HIER} 19:00:00"},
         "250002": {"ProjectID": "250002", "ProjectName": ""}}}}
-    with patch.object(bonfire, "get_json", return_value=liste) as appel:
+    with patch.object(bonfire, "get_json", return_value=liste) as appel, patch.object(bonfire.time, "sleep") as pause:
         items = bonfire.CharlotteScraper().scrape(set(), complet=True)
     assert appel.call_args.args[0] == ("https://charlottenc.bonfirehub.com/PublicPortal/"
                                        "getOpenPublicOpportunitiesSectionData")
+    pause.assert_called_once_with(4)  # espacement des portails (sinon 429)
     assert [i["id"] for i in items] == ["bonfire-charlottenc-250718"]
     item = items[0]
     assert (item["date_limite"], item["pays"], item["organisation"]) == (DEMAIN, "Etats-Unis", "City of Charlotte")
