@@ -159,7 +159,7 @@
     "enregistre": "Perfil guardado.", "cvDepose": "CV carregado.", "cvSupprime": "CV eliminado.", "cvChoisir": "Escolha um ficheiro PDF ou DOCX.",
     "sectionInconnue": "Secção desconhecida."
   },
-  "entree": { "nouveauTitre": "Nova palavra-passe", "nouveauTexte": "Escolha a sua nova palavra-passe e depois inicie sessão com ela.", "nouveauBouton": "Guardar a palavra-passe", "nouveauFait": "Palavra-passe alterada. Inicie sessão com a nova.", "lienIncomplet": "Este link está incompleto ou expirou: peça um novo.",
+  "entree": { "verifierTitre": "Confirme o seu endereço de email", "verifierTexte": "Clique no botão para confirmar o seu endereço: depois poderá iniciar sessão e receber os seus alertas.", "verifierBouton": "Confirmar o meu endereço", "verifierFait": "Endereço confirmado. Já pode iniciar sessão.", "nouveauTitre": "Nova palavra-passe", "nouveauTexte": "Escolha a sua nova palavra-passe e depois inicie sessão com ela.", "nouveauBouton": "Guardar a palavra-passe", "nouveauFait": "Palavra-passe alterada. Inicie sessão com a nova.", "lienIncomplet": "Este link está incompleto ou expirou: peça um novo.",
     "masquer": "Ocultar a palavra-passe", "afficher": "Mostrar a palavra-passe", "seConnecter": "Iniciar sessão", "pasDeCompte": "Ainda não tem conta?",
     "creerGratuit": "Criar uma conta gratuita", "expiree": "A sua sessão expirou: inicie sessão novamente.", "motDePasse": "Palavra-passe", "oublie": "Esqueceu-se?",
     "creerCompte": "Criar uma conta", "gratuit": "14 dias grátis, anúncios oficiais ilimitados. Já está registado?", "confirmer": "Confirmar a palavra-passe",

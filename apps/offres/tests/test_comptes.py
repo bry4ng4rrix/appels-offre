@@ -42,14 +42,21 @@ def compte_verifie(email, **champs):
 class Inscription(TestCase):
     """Inscription par l'API des frontends (allauth headless) : Django ne sert plus de formulaire."""
 
-    def test_inscription_donne_acces_tout_de_suite(self):
-        """Verification coupee tant que l'email n'est pas configure (settings.py)."""
+    def test_inscription_puis_confirmation_par_le_frontend(self):
+        """Verification obligatoire : pas de connexion avant le lien de l'email, qui mene au frontend."""
         reponse = poster_json(self.client, f"{APP}/auth/signup", {"email": "direct@exemple.org", "password": MDP})
-        self.assertEqual(reponse.status_code, 200, reponse.content)
+        self.assertEqual(reponse.status_code, 401, reponse.content)
+        self.assertTrue(any(f["id"] == "verify_email" and f.get("is_pending") for f in reponse.json()["data"]["flows"]))
         self.assertFalse(User.objects.get(email="direct@exemple.org").is_staff)
-        jeton = reponse.json()["meta"]["session_token"]
+        connexion = {"email": "direct@exemple.org", "password": MDP}
+        self.assertEqual(poster_json(self.client, f"{APP}/auth/login", connexion).status_code, 401)
+        adresse = lien(mail.outbox[0])
+        self.assertTrue(adresse.startswith(f"{settings.FRONTEND_URL}/verifier-email?cle="), adresse)
+        cle = parse_qs(urlparse(adresse).query)["cle"][0]
+        self.assertIn(poster_json(self.client, f"{APP}/auth/email/verify", {"key": cle}).status_code, (200, 401))
+        self.assertTrue(EmailAddress.objects.get(email="direct@exemple.org").verified)
+        jeton = poster_json(self.client, f"{APP}/auth/login", connexion).json()["meta"]["session_token"]
         self.assertEqual(self.client.get("/api/v1/moi/", HTTP_X_SESSION_TOKEN=jeton).status_code, 200)
-        self.assertEqual(len(mail.outbox), 0)
 
     def test_l_inscription_ne_donne_jamais_le_role_admin(self):
         poster_json(self.client, f"{APP}/auth/signup", {

@@ -88,6 +88,9 @@ export async function inscription(_: Resultat | null, f: FormData): Promise<Resu
     "X-Client-Ip": (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "",
   }
   const r = await allauth("/auth/signup", "POST", { email: texte(f, "email"), password: motDePasse }, undefined, origine)
+  // Verification obligatoire : compte cree, l'adresse se confirme par le lien de l'email.
+  if (r.status === 401 && r.data?.flows?.some((x) => x.id === "verify_email" && x.is_pending))
+    return { ok: true, message: d.entree.emailConfirmation }
   if (r.status !== 200 || !r.meta?.session_token) return enResultat(d, r, d.entree.erreurInscription)
   await ouvrirSession(r.meta.session_token)
   redirect("/profil?bienvenue=1")
@@ -105,6 +108,20 @@ export async function motDePasseOublie(_: Resultat | null, f: FormData): Promise
   const r = await allauth("/auth/password/request", "POST", { email: texte(f, "email") })
   if (r.status !== 200) return enResultat(d, r, d.entree.envoiImpossible)
   return { ok: true, message: d.entree.resetEnvoye }
+}
+
+/** Lien de l'email de confirmation (HEADLESS_FRONTEND_URLS) : la cle confirme l'adresse.
+ *  Un clic est exige (pas a l'ouverture de la page) : un antivirus qui suit le lien ne confirme rien. */
+export async function confirmerEmail(cle: string): Promise<Resultat> {
+  const d = await dicoAction()
+  const r = await allauth("/auth/email/verify", "POST", { key: cle })
+  if (r.status === 200 && r.meta?.session_token) {
+    await ouvrirSession(r.meta.session_token)
+    redirect("/profil?bienvenue=1")
+  }
+  // 401 : adresse confirmee, la connexion reste a faire.
+  if (r.status !== 200 && r.status !== 401) return enResultat(d, r, d.entree.lienIncomplet)
+  return { ok: true, message: d.entree.verifierFait }
 }
 
 /** Lien de l'email « mot de passe oublie » (HEADLESS_FRONTEND_URLS) : la cle et le nouveau mot de passe. */

@@ -159,7 +159,7 @@
     "enregistre": "Profil kaydedildi.", "cvDepose": "Özgeçmiş yüklendi.", "cvSupprime": "Özgeçmiş silindi.", "cvChoisir": "Bir PDF veya DOCX dosyası seçin.",
     "sectionInconnue": "Bilinmeyen bölüm."
   },
-  "entree": { "nouveauTitre": "Yeni parola", "nouveauTexte": "Yeni parolanızı seçin, ardından onunla oturum açın.", "nouveauBouton": "Parolayı kaydet", "nouveauFait": "Parola değiştirildi. Yeni parolanızla oturum açın.", "lienIncomplet": "Bu bağlantı eksik ya da süresi dolmuş: yenisini isteyin.",
+  "entree": { "verifierTitre": "E-posta adresinizi doğrulayın", "verifierTexte": "Adresinizi doğrulamak için düğmeye tıklayın: ardından oturum açıp uyarılarınızı alabilirsiniz.", "verifierBouton": "Adresimi doğrula", "verifierFait": "Adres doğrulandı. Artık oturum açabilirsiniz.", "nouveauTitre": "Yeni parola", "nouveauTexte": "Yeni parolanızı seçin, ardından onunla oturum açın.", "nouveauBouton": "Parolayı kaydet", "nouveauFait": "Parola değiştirildi. Yeni parolanızla oturum açın.", "lienIncomplet": "Bu bağlantı eksik ya da süresi dolmuş: yenisini isteyin.",
     "masquer": "Şifreyi gizle", "afficher": "Şifreyi göster", "seConnecter": "Giriş yap", "pasDeCompte": "Henüz hesabınız yok mu?",
     "creerGratuit": "Ücretsiz hesap oluştur", "expiree": "Oturumunuzun süresi doldu: tekrar giriş yapın.", "motDePasse": "Şifre", "oublie": "Unuttunuz mu?",
     "creerCompte": "Hesap oluştur", "gratuit": "14 gün ücretsiz, sınırsız resmî ilan. Zaten kayıtlı mısınız?", "confirmer": "Şifreyi onayla",

@@ -159,7 +159,7 @@
     "enregistre": "资料已保存。", "cvDepose": "简历已上传。", "cvSupprime": "简历已删除。", "cvChoisir": "请选择 PDF 或 DOCX 文件。",
     "sectionInconnue": "未知部分。"
   },
-  "entree": { "nouveauTitre": "新密码", "nouveauTexte": "设置新密码，然后用它登录。", "nouveauBouton": "保存密码", "nouveauFait": "密码已更改。请使用新密码登录。", "lienIncomplet": "此链接不完整或已过期：请重新申请。",
+  "entree": { "verifierTitre": "确认您的电子邮箱", "verifierTexte": "点击按钮确认您的邮箱：之后即可登录并接收提醒。", "verifierBouton": "确认我的邮箱", "verifierFait": "邮箱已确认，现在可以登录。", "nouveauTitre": "新密码", "nouveauTexte": "设置新密码，然后用它登录。", "nouveauBouton": "保存密码", "nouveauFait": "密码已更改。请使用新密码登录。", "lienIncomplet": "此链接不完整或已过期：请重新申请。",
     "masquer": "隐藏密码", "afficher": "显示密码", "seConnecter": "登录", "pasDeCompte": "还没有账户？",
     "creerGratuit": "免费创建账户", "expiree": "您的会话已过期：请重新登录。", "motDePasse": "密码", "oublie": "忘记了？",
     "creerCompte": "创建账户", "gratuit": "免费 14 天，官方公告不限次数。已经注册？", "confirmer": "确认密码",

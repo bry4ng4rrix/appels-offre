@@ -159,7 +159,7 @@
     "enregistre": "Profiel opgeslagen.", "cvDepose": "Cv geüpload.", "cvSupprime": "Cv verwijderd.", "cvChoisir": "Kies een PDF- of DOCX-bestand.",
     "sectionInconnue": "Onbekende sectie."
   },
-  "entree": { "nouveauTitre": "Nieuw wachtwoord", "nouveauTexte": "Kies uw nieuwe wachtwoord en meld u daarmee aan.", "nouveauBouton": "Wachtwoord opslaan", "nouveauFait": "Wachtwoord gewijzigd. Meld u aan met het nieuwe.", "lienIncomplet": "Deze link is onvolledig of verlopen: vraag een nieuwe aan.",
+  "entree": { "verifierTitre": "Bevestig uw e-mailadres", "verifierTexte": "Klik op de knop om uw adres te bevestigen: daarna kunt u inloggen en uw meldingen ontvangen.", "verifierBouton": "Mijn adres bevestigen", "verifierFait": "Adres bevestigd. U kunt nu inloggen.", "nouveauTitre": "Nieuw wachtwoord", "nouveauTexte": "Kies uw nieuwe wachtwoord en meld u daarmee aan.", "nouveauBouton": "Wachtwoord opslaan", "nouveauFait": "Wachtwoord gewijzigd. Meld u aan met het nieuwe.", "lienIncomplet": "Deze link is onvolledig of verlopen: vraag een nieuwe aan.",
     "masquer": "Wachtwoord verbergen", "afficher": "Wachtwoord tonen", "seConnecter": "Inloggen", "pasDeCompte": "Nog geen account?",
     "creerGratuit": "Gratis account aanmaken", "expiree": "Uw sessie is verlopen: log opnieuw in.", "motDePasse": "Wachtwoord", "oublie": "Vergeten?",
     "creerCompte": "Account aanmaken", "gratuit": "14 dagen gratis, onbeperkt officiële aankondigingen. Al geregistreerd?", "confirmer": "Wachtwoord bevestigen",

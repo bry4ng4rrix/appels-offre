@@ -518,7 +518,11 @@
     "nouveauTexte": "Choose your new password, then sign in with it.",
     "nouveauBouton": "Save password",
     "nouveauFait": "Password changed. Sign in with your new one.",
-    "lienIncomplet": "This link is incomplete or has expired: request a new one."
+    "lienIncomplet": "This link is incomplete or has expired: request a new one.",
+    "verifierTitre": "Confirm your email address",
+    "verifierTexte": "Click the button to confirm your address: you can then sign in and receive your alerts.",
+    "verifierBouton": "Confirm my address",
+    "verifierFait": "Address confirmed. You can now sign in."
   },
   "vitrine": {
     "voirOffres": "View opportunities",

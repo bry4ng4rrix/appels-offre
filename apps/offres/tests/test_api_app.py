@@ -7,11 +7,14 @@ import re
 import shutil
 import tempfile
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 from unittest import mock
 
 from datetime import timedelta
 
+from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
+from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, TestCase, override_settings
 from django.utils import timezone
@@ -42,7 +45,8 @@ class Api(TestCase):
         return getattr(self.client, methode)(url, **extra)
 
     def connecter_appli(self, email, admin=False):
-        get_user_model().objects.create_user(email, email=email, password=MDP, is_staff=admin)
+        user = get_user_model().objects.create_user(email, email=email, password=MDP, is_staff=admin)
+        EmailAddress.objects.create(user=user, email=email, verified=True, primary=True)  # verification obligatoire
         reponse = self.client.post("/_allauth/app/v1/auth/login", json.dumps(
             {"email": email, "password": MDP}), content_type="application/json")
         self.assertEqual(reponse.status_code, 200, reponse.content)
@@ -51,8 +55,15 @@ class Api(TestCase):
 
 class Connexion(Api):
 
-    def test_inscription_connexion_et_deconnexion_par_jeton(self):
+    def test_inscription_confirmation_connexion_et_deconnexion_par_jeton(self):
         reponse = self.client.post("/_allauth/app/v1/auth/signup", json.dumps(
+            {"email": "nouveau@exemple.org", "password": MDP}), content_type="application/json")
+        # Compte cree, adresse a confirmer : pas de session avant le lien de l'email.
+        self.assertEqual(reponse.status_code, 401, reponse.content)
+        cle = parse_qs(urlparse(re.search(r"https?://\S+", mail.outbox[0].body).group(0)).query)["cle"][0]
+        self.assertIn(self.client.post("/_allauth/app/v1/auth/email/verify", json.dumps({"key": cle}),
+                                       content_type="application/json").status_code, (200, 401))
+        reponse = self.client.post("/_allauth/app/v1/auth/login", json.dumps(
             {"email": "nouveau@exemple.org", "password": MDP}), content_type="application/json")
         self.assertEqual(reponse.status_code, 200, reponse.content)
         self.jeton = reponse.json()["meta"]["session_token"]

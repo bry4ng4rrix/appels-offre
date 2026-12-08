@@ -159,7 +159,7 @@
     "enregistre": "Profilo salvato.", "cvDepose": "CV caricato.", "cvSupprime": "CV eliminato.", "cvChoisir": "Scegli un file PDF o DOCX.",
     "sectionInconnue": "Sezione sconosciuta."
   },
-  "entree": { "nouveauTitre": "Nuova password", "nouveauTexte": "Scegli la tua nuova password, poi accedi con essa.", "nouveauBouton": "Salva la password", "nouveauFait": "Password cambiata. Accedi con quella nuova.", "lienIncomplet": "Questo link è incompleto o scaduto: richiedine uno nuovo.",
+  "entree": { "verifierTitre": "Conferma il tuo indirizzo email", "verifierTexte": "Fai clic sul pulsante per confermare il tuo indirizzo: potrai poi accedere e ricevere i tuoi avvisi.", "verifierBouton": "Conferma il mio indirizzo", "verifierFait": "Indirizzo confermato. Ora puoi accedere.", "nouveauTitre": "Nuova password", "nouveauTexte": "Scegli la tua nuova password, poi accedi con essa.", "nouveauBouton": "Salva la password", "nouveauFait": "Password cambiata. Accedi con quella nuova.", "lienIncomplet": "Questo link è incompleto o scaduto: richiedine uno nuovo.",
     "masquer": "Nascondi la password", "afficher": "Mostra la password", "seConnecter": "Accedi", "pasDeCompte": "Non hai ancora un account?",
     "creerGratuit": "Crea un account gratuito", "expiree": "La sessione è scaduta: accedi di nuovo.", "motDePasse": "Password", "oublie": "Dimenticata?",
     "creerCompte": "Crea un account", "gratuit": "14 giorni gratis, bandi ufficiali illimitati. Già registrato?", "confirmer": "Conferma la password",

@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Spinner } from "@/components/ui/spinner"
-import { connexion, inscription, motDePasseOublie, nouveauMotDePasse } from "@/lib/actions/compte"
+import { confirmerEmail, connexion, inscription, motDePasseOublie, nouveauMotDePasse } from "@/lib/actions/compte"
 import type { Resultat } from "@/lib/api/types"
 
 function MotDePasse({ id, nom, autoComplete }: { id: string; nom: string; autoComplete: string }) {
@@ -106,6 +106,15 @@ export function FormulaireConnexion({ suivant, expiree }: { suivant?: string; ex
 export function FormulaireInscription() {
   const tx = useDico()
   const { etat, surEnvoi, enCours, erreurs } = useEnvoi(inscription)
+  if (etat?.ok)
+    return (
+      <div className="grid gap-6">
+        <Titre titre={tx.entree.verifierTitre} sous={etat.message} />
+        <Link href="/connexion" className="text-center text-sm text-muted-foreground hover:text-foreground">
+          {tx.entree.retourConnexion}
+        </Link>
+      </div>
+    )
   return (
     <form onSubmit={surEnvoi} className="grid gap-6">
       <Titre
@@ -188,6 +197,35 @@ export function FormulaireNouveauMotDePasse({ cle }: { cle: string }) {
       ) : (
         <Button nativeButton={false} size="lg" className="h-12 text-base" render={<Link href="/mot-de-passe-oublie" />}>
           {tx.entree.envoyerLien}
+        </Button>
+      )}
+      <Link href="/connexion" className="text-center text-sm text-muted-foreground hover:text-foreground">
+        {tx.entree.retourConnexion}
+      </Link>
+    </form>
+  )
+}
+
+/** Arrivee par le lien de l'email de confirmation (?cle=...). */
+export function FormulaireVerifierEmail({ cle }: { cle: string }) {
+  const tx = useDico()
+  const { etat, surEnvoi, enCours } = useEnvoi(confirmerEmail.bind(null, cle))
+  if (etat?.ok)
+    return (
+      <div className="grid gap-6">
+        <Titre titre={tx.entree.verifierTitre} sous={etat.message} />
+        <Button nativeButton={false} size="lg" className="h-12 text-base" render={<Link href="/connexion" />}>
+          {tx.entree.seConnecter}
+        </Button>
+      </div>
+    )
+  return (
+    <form onSubmit={surEnvoi} className="grid gap-6">
+      <Titre titre={tx.entree.verifierTitre} sous={cle ? tx.entree.verifierTexte : tx.entree.lienIncomplet} />
+      <Annonce etat={etat && !etat.ok ? etat : null} />
+      {cle && (
+        <Button type="submit" size="lg" disabled={enCours} className="h-12 text-base">
+          {enCours && <Spinner />} {tx.entree.verifierBouton}
         </Button>
       )}
       <Link href="/connexion" className="text-center text-sm text-muted-foreground hover:text-foreground">

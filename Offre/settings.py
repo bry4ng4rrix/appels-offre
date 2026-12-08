@@ -146,9 +146,10 @@ AUTHENTICATION_BACKENDS = [
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 ACCOUNT_UNIQUE_EMAIL = True
-# shortcut: verification coupee tant que l'envoi d'email n'est pas configure ;
-# repasser a "mandatory" avant les alertes email (sinon n'importe qui inscrit l'adresse d'un autre).
-ACCOUNT_EMAIL_VERIFICATION = "none"
+# Adresse confirmee avant la premiere connexion : sinon n'importe qui inscrirait l'adresse
+# d'un autre et lui ferait envoyer les alertes. Le lien de l'email mene au frontend
+# (HEADLESS_FRONTEND_URLS : page /verifier-email).
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_CONFIRM_EMAIL_ON_GET = False  # un POST : un antivirus qui suit le lien ne valide rien
 ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
 ACCOUNT_SESSION_REMEMBER = None  # case « Rester connecte »
@@ -266,6 +267,8 @@ FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000").strip().r
 # Pages du frontend vers lesquelles allauth renvoie (emails, erreurs Google).
 HEADLESS_FRONTEND_URLS = {
     "account_reset_password_from_key": f"{FRONTEND_URL}/mot-de-passe-oublie/nouveau?cle={{key}}",
+    "account_confirm_email": f"{FRONTEND_URL}/verifier-email?cle={{key}}",
+    "account_reset_password": f"{FRONTEND_URL}/mot-de-passe-oublie",
     "account_signup": f"{FRONTEND_URL}/inscription",
     "socialaccount_login_error": f"{FRONTEND_URL}/connexion?erreur=google",
 }

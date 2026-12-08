@@ -518,7 +518,11 @@
     "nouveauTexte": "Choisissez votre nouveau mot de passe, puis connectez-vous avec.",
     "nouveauBouton": "Enregistrer le mot de passe",
     "nouveauFait": "Mot de passe changé. Connectez-vous avec le nouveau.",
-    "lienIncomplet": "Ce lien est incomplet ou a expiré : demandez-en un nouveau."
+    "lienIncomplet": "Ce lien est incomplet ou a expiré : demandez-en un nouveau.",
+    "verifierTitre": "Confirmez votre adresse email",
+    "verifierTexte": "Cliquez sur le bouton pour confirmer votre adresse : vous pourrez ensuite vous connecter et recevoir vos alertes.",
+    "verifierBouton": "Confirmer mon adresse",
+    "verifierFait": "Adresse confirmée. Vous pouvez vous connecter."
   },
   "vitrine": {
     "voirOffres": "Voir les offres",
