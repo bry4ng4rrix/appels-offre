@@ -9,6 +9,7 @@ import { NombreAnime } from "@/components/app/nombre-anime"
 import { GrilleOffres } from "@/components/offres/carte-offre"
 import { ApercuEmail } from "@/components/vitrine/apercu-email"
 import { CarteHero } from "@/components/vitrine/carte-hero"
+import { IllustrationRappel } from "@/components/vitrine/illustration-rappel"
 import { ScenesSecteurs } from "@/components/vitrine/scenes-secteurs"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -163,7 +164,7 @@ async function Avantages() {
   if (m) return null
   const avantages = [d.vitrine.avantage1, d.vitrine.avantage2, d.vitrine.avantage3, d.vitrine.avantage4, d.vitrine.avantage5]
   return (
-    <Panneau className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-10">
+    <Panneau className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-10 xl:grid-cols-[minmax(0,26rem)_1fr_minmax(0,17rem)]">
       <ApercuEmail libelle={d.vitrine.emailExemple} sujet={d.vitrine.emailSujet} prefixe={d.echeance.prefixe} />
       <div>
         <h2 className="text-2xl font-light tracking-tight text-balance">{d.vitrine.avantagesTitre}</h2>
@@ -180,6 +181,7 @@ async function Avantages() {
           {d.vitrine.creerGratuit}
         </BoutonLien>
       </div>
+      <IllustrationRappel className="hidden h-auto w-full xl:block" />
     </Panneau>
   )
 }
