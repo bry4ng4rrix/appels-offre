@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "motion/react"
 import { CircleAlertIcon, CircleCheckIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 import Link from "next/link"
 import Script from "next/script"
-import { useTheme } from "next-themes"
 import { useEffect, useRef, useState, useTransition } from "react"
 
 import { Champ } from "@/components/app/champ"
@@ -68,7 +67,6 @@ type Gis = {
 function BoutonGoogle({ clientId, suivant, texte }: { clientId: string; suivant?: string; texte: "signin_with" | "signup_with" }) {
   const tx = useDico()
   const langue = useLangue()
-  const { resolvedTheme } = useTheme()
   const zone = useRef<HTMLDivElement>(null)
   const [pret, setPret] = useState(false)
   const [etat, setEtat] = useState<Resultat | null>(null)
@@ -86,11 +84,12 @@ function BoutonGoogle({ clientId, suivant, texte }: { clientId: string; suivant?
       size: "large",
       shape: "pill",
       text: texte,
-      theme: resolvedTheme === "dark" ? "filled_black" : "outline",
+      // Blanc dans les deux themes : le gris de « filled_black » se perdait sur le fond sombre.
+      theme: "outline",
       locale: langue,
       width: Math.max(200, Math.min(400, zone.current.offsetWidth)),
     })
-  }, [pret, clientId, suivant, texte, resolvedTheme, langue])
+  }, [pret, clientId, suivant, texte, langue])
 
   return (
     <div className="grid gap-4">
