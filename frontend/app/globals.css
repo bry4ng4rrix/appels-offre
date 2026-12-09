@@ -358,3 +358,39 @@ body::before {
 .cx-cadenas { transform: translateY(-3px); animation: cx-cadenas 7s ease-in-out infinite; }
 .cx-carte { animation: cx-carte 7s ease-out infinite; }
 .cx-pointe { transform-origin: 208px 110px; animation: cx-pointe 7s ease-in-out infinite; }
+
+/* Fonds de l'accueil (components/vitrine/fond.tsx). Les images sont des masques de luminance :
+   leur noir est transparent, leurs traits prennent la teinte de la section (vert de la marque,
+   reflet ambre). Sans support des masques de luminance, rien ne s'affiche. */
+@supports (mask-mode: luminance) {
+  .fond {
+    background: radial-gradient(55% 60% at 68% 38%, var(--ambre), transparent 75%), var(--fond-teinte, var(--marque));
+    /* Second calque : bords fondus quel que soit le recadrage de cover. */
+    mask: var(--fond) center / cover no-repeat luminance, radial-gradient(closest-side, #000 60%, transparent) alpha;
+    mask-composite: intersect;
+    opacity: .55;
+  }
+  .dark .fond { opacity: .8; }
+}
+/* Parallaxe et apparition au defilement : CSS seul, ordinateur seulement. */
+@keyframes fond-parallaxe { from { transform: translateY(-5%) scale(1.1); } to { transform: translateY(5%) scale(1.1); } }
+@keyframes fond-apparait { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  @supports (animation-timeline: view()) {
+    .fond {
+      animation: fond-apparait linear both, fond-parallaxe linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 90%, cover 0% cover 100%;
+    }
+  }
+}
+/* Halos : lumiere douce en degrade radial (pas de filter: blur, couteux). */
+.halo {
+  pointer-events: none;
+  position: absolute;
+  z-index: -10;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--halo, color-mix(in oklab, var(--marque) 32%, transparent)), transparent);
+}
+@keyframes halo-derive { to { transform: translate(7%, -9%) scale(1.12); } }
+.halo-derive { animation: halo-derive 18s ease-in-out infinite alternate; }

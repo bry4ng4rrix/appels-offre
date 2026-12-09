@@ -27,6 +27,7 @@ import {
 
 import { BoutonLien } from "@/components/app/bouton-lien"
 import { IconeSecteur } from "@/components/offres/icone-secteur"
+import { Fond, type ImageFond } from "@/components/vitrine/fond"
 import { IllustrationConnexion } from "@/components/vitrine/illustration-connexion"
 import { Scene } from "@/components/vitrine/scene"
 import { f, type Dico } from "@/lib/i18n"
@@ -53,7 +54,7 @@ const OFFRES_EMAIL = [
 export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSources: number; ouvertes: number; entier: (n: number) => string }) {
   const t = d.promo
   return (
-    <section id="pourquoi" aria-labelledby="pourquoi-titre" className="verre min-w-0 overflow-hidden rounded-[30px] p-5 sm:p-8 lg:p-12">
+    <section id="pourquoi" aria-labelledby="pourquoi-titre" className="verre relative isolate min-w-0 overflow-clip rounded-[30px] p-5 sm:p-8 lg:p-12">
       <header className="max-w-2xl">
         <h2 id="pourquoi-titre" className="text-3xl leading-tight font-light tracking-tight text-balance sm:text-4xl">
           {t.titre}
@@ -61,23 +62,23 @@ export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSo
         <p className="mt-3 leading-relaxed text-muted-foreground">{t.texte}</p>
       </header>
       <div className="mt-10 grid gap-14 lg:mt-14 lg:gap-20">
-        <Bloc sens="large" recit={<Recit large icone={SplitIcon} textes={t.avant} />} demo={<AvantApres t={t} d={d} />} />
+        <Bloc image="problem" sens="large" recit={<Recit large icone={SplitIcon} textes={t.avant} />} demo={<AvantApres t={t} d={d} />} />
         <Separateur />
-        <Bloc recit={<Recit icone={MailIcon} textes={t.email} />} demo={<BoiteMail t={t} d={d} />} />
+        <Bloc image="notifications" recit={<Recit icone={MailIcon} textes={t.email} />} demo={<BoiteMail t={t} d={d} />} />
         <Separateur />
-        <Bloc sens="demo" recit={<Recit icone={SparklesIcon} textes={t.match} />} demo={<Correspondance t={t} />} />
+        <Bloc image="recommendations" sens="demo" recit={<Recit icone={SparklesIcon} textes={t.match} />} demo={<Correspondance t={t} />} />
         <Separateur />
-        <Bloc sens="large" recit={<Recit large icone={SlidersHorizontalIcon} textes={t.criteres} />} demo={<Criteres t={t} d={d} entier={entier} />} />
+        <Bloc image="search" sens="large" recit={<Recit large icone={SlidersHorizontalIcon} textes={t.criteres} />} demo={<Criteres t={t} d={d} entier={entier} />} />
         <Separateur />
-        <Bloc sens="demo" recit={<Recit icone={CompassIcon} textes={t.decouverte} />} demo={<Decouverte t={t} d={d} />} />
+        <Bloc image="discovery" sens="demo" recit={<Recit icone={CompassIcon} textes={t.decouverte} />} demo={<Decouverte t={t} d={d} />} />
         <Separateur />
-        <Bloc
+        <Bloc image="centralization"
           sens="large"
           recit={<Recit large icone={LayersIcon} textes={{ ...t.sources, texte: f(t.sources.texte, { n: entier(nbSources) }) }} />}
           demo={<Sources t={t} d={d} nbSources={nbSources} entier={entier} />}
         />
         <Separateur />
-        <Bloc recit={<Recit icone={ShieldCheckIcon} textes={t.donnees} />} demo={<Donnees t={t} d={d} />} />
+        <Bloc image="security" recit={<Recit icone={ShieldCheckIcon} textes={t.donnees} />} demo={<Donnees t={t} d={d} />} />
         <AppelFinal t={t} d={d} ouvertes={ouvertes} entier={entier} />
       </div>
     </section>
@@ -86,7 +87,7 @@ export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSo
 
 /* ---------- Mise en page ---------- */
 
-function Bloc({ recit, demo, sens = "texte" }: { recit: React.ReactNode; demo: React.ReactNode; sens?: "texte" | "demo" | "large" }) {
+function Bloc({ recit, demo, image, sens = "texte" }: { recit: React.ReactNode; demo: React.ReactNode; image: ImageFond; sens?: "texte" | "demo" | "large" }) {
   const grille = {
     texte: "lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]",
     demo: "lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]",
@@ -96,6 +97,7 @@ function Bloc({ recit, demo, sens = "texte" }: { recit: React.ReactNode; demo: R
     <div className={`grid grid-cols-1 items-center gap-8 lg:gap-14 ${grille}`}>
       {recit}
       <div className={`relative isolate min-w-0 ${sens === "demo" ? "lg:order-first" : ""}`}>
+        <Fond image={image} className="-inset-x-6 -inset-y-10 sm:-inset-x-16 sm:-inset-y-20" />
         <div
           aria-hidden
           className="absolute -inset-6 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--marque)_20%,transparent),transparent)]"
@@ -787,11 +789,13 @@ function Donnees({ t, d }: { t: T; d: Dico }) {
 
 function AppelFinal({ t, d, ouvertes, entier }: { t: T; d: Dico; ouvertes: number; entier: (n: number) => string }) {
   return (
-    <div className="relative isolate mt-2 grid items-center gap-8 overflow-hidden rounded-[26px] bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:px-14">
+    <div className="relative isolate mt-2 grid items-center gap-8 overflow-clip rounded-[26px] bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:px-14">
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(45%_70%_at_100%_0%,color-mix(in_oklab,var(--ambre)_32%,transparent),transparent),radial-gradient(40%_80%_at_0%_100%,color-mix(in_oklab,var(--marque)_30%,transparent),transparent)]"
+        className="absolute inset-0 -z-20 bg-[radial-gradient(45%_70%_at_100%_0%,color-mix(in_oklab,var(--ambre)_32%,transparent),transparent),radial-gradient(40%_80%_at_0%_100%,color-mix(in_oklab,var(--marque)_30%,transparent),transparent)]"
       />
+      <Fond image="cta" className="inset-0 [--fond-teinte:currentColor]" />
+      <span className="halo halo-derive -top-1/3 -right-[10%] size-[26rem] sm:size-[40rem] [--halo:color-mix(in_oklab,var(--ambre)_40%,transparent)]" />
       <div className="min-w-0">
         <h3 className="max-w-2xl text-3xl leading-tight font-light tracking-tight text-balance sm:text-4xl">{t.cta.titre}</h3>
         <p className="mt-4 max-w-xl leading-relaxed opacity-80">{t.cta.texte}</p>

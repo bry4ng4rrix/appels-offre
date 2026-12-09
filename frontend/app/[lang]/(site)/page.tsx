@@ -10,6 +10,7 @@ import { GrilleOffres } from "@/components/offres/carte-offre"
 import { ApercuEmail } from "@/components/vitrine/apercu-email"
 import { CarteHero } from "@/components/vitrine/carte-hero"
 import { IllustrationRappel } from "@/components/vitrine/illustration-rappel"
+import { Fond } from "@/components/vitrine/fond"
 import { SectionPromo } from "@/components/vitrine/promo"
 import { ScenesSecteurs } from "@/components/vitrine/scenes-secteurs"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -26,7 +27,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Accueil() {
   return (
-    <div className="grid gap-4">
+    <div className="relative isolate grid gap-4">
+      {/* Halos derriere les panneaux de verre : la lumiere passe d'une section a l'autre. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
+        <span className="halo top-[4%] -left-[12%] size-[26rem] sm:size-[44rem] [--halo:color-mix(in_oklab,var(--ambre)_22%,transparent)]" />
+        <span className="halo top-[22%] -right-[14%] size-[28rem] sm:size-[48rem]" />
+        <span className="halo top-[46%] -left-[16%] size-[28rem] sm:size-[46rem]" />
+        <span className="halo top-[68%] -right-[12%] size-[26rem] sm:size-[44rem] [--halo:color-mix(in_oklab,var(--ambre)_18%,transparent)]" />
+        <span className="halo top-[88%] left-[20%] size-[24rem] sm:size-[40rem]" />
+      </div>
       <Suspense fallback={<Skeleton className="h-[34rem] w-full rounded-[30px]" />}>
         <Hero />
       </Suspense>
@@ -91,7 +100,10 @@ async function Hero() {
   const [{ stats, nbSources }, points, d] = await Promise.all([vitrine(), pointsPublics(), dico()])
   const { entier } = formateurs(d.locale)
   return (
-    <Panneau className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:p-10">
+    <Panneau className="relative isolate overflow-clip grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:p-10">
+      <Fond image="hero" />
+      {/* Lumiere derriere le titre */}
+      <span className="halo halo-derive -top-[30%] -left-[18%] size-[30rem] sm:size-[46rem] [--halo:color-mix(in_oklab,var(--ambre)_26%,transparent)]" />
       <div>
         <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs text-accent-foreground">
           <span className="size-1.5 rounded-full bg-ambre battement" /> {d.vitrine.collecte}
@@ -168,7 +180,8 @@ async function Avantages() {
   if (m) return null
   const avantages = [d.vitrine.avantage1, d.vitrine.avantage2, d.vitrine.avantage3, d.vitrine.avantage4, d.vitrine.avantage5]
   return (
-    <Panneau className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-10 xl:grid-cols-[minmax(0,26rem)_1fr_minmax(0,17rem)]">
+    <Panneau className="relative isolate overflow-clip grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-10 xl:grid-cols-[minmax(0,26rem)_1fr_minmax(0,17rem)]">
+      <Fond image="deadlines" />
       <ApercuEmail libelle={d.vitrine.emailExemple} sujet={d.vitrine.emailSujet} prefixe={d.echeance.prefixe} />
       <div>
         <h2 className="text-2xl font-light tracking-tight text-balance">{d.vitrine.avantagesTitre}</h2>
@@ -207,7 +220,8 @@ async function Questions() {
     { q: d.vitrine.q3, r: d.vitrine.r3 },
   ]
   return (
-    <Panneau className="grid gap-6 lg:grid-cols-[18rem_1fr]">
+    <Panneau className="relative isolate overflow-clip grid gap-6 lg:grid-cols-[18rem_1fr]">
+      <Fond image="faq" />
       <div id="questions" className="scroll-mt-24">
         <h2 className="text-xl font-medium sm:text-[1.4rem]">{d.vitrine.faqTitre}</h2>
         <p className="mt-1.5 text-sm text-muted-foreground">{d.vitrine.faqTexte}</p>
@@ -232,7 +246,8 @@ async function Credits() {
     { icone: RotateCcwIcon, titre: d.vitrine.c3Titre, texte: d.vitrine.c3Texte },
   ]
   return (
-    <Panneau>
+    <Panneau className="relative isolate overflow-clip">
+      <Fond image="pricing" />
       <h2 className="text-xl font-medium sm:text-[1.4rem]">{d.vitrine.creditsTitre}</h2>
       <p className="mt-1.5 text-sm text-muted-foreground">
         {d.vitrine.creditsTexte}
@@ -252,7 +267,9 @@ async function Credits() {
         <>
           <h3 className="mt-10 text-lg font-medium">{d.vitrine.plusCredits}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{d.vitrine.plusCreditsTexte}</p>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div className="relative isolate mt-5 grid gap-4 md:grid-cols-3">
+            {/* Lumiere derriere la formule mise en avant (la deuxieme) */}
+            <span className="halo top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 sm:size-[36rem] [--halo:color-mix(in_oklab,var(--ambre)_30%,transparent)]" />
             {liste.map((p, i) => (
               <CartePlan
                 key={p.id}
@@ -277,12 +294,14 @@ async function Appel() {
   const { entier } = formateurs(d.locale)
   if (m) return null
   return (
-    <section className="flex flex-wrap items-center justify-between gap-6 rounded-[30px] bg-primary p-6 text-primary-foreground sm:p-10">
+    <section className="relative isolate flex flex-wrap items-center justify-between gap-6 overflow-clip rounded-[30px] bg-primary p-6 text-primary-foreground sm:p-10">
+      <Fond image="cta" className="inset-0 [--fond-teinte:currentColor]" />
+      <span className="halo halo-derive -top-1/2 right-0 size-[30rem] [--halo:color-mix(in_oklab,var(--ambre)_35%,transparent)]" />
       <p className="max-w-xl text-2xl font-light text-balance sm:text-3xl">
         {f(d.vitrine.appel, { n: entier(stats.ouvertes) })}
       </p>
       <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:grow">
-        <BoutonLien href="/inscription" variant="secondary" size="lg" className="h-12 px-6">
+        <BoutonLien href="/inscription" size="lg" className="h-12 bg-ambre px-6 text-ambre-foreground hover:bg-ambre/90">
           {d.nav.creerCompte}
         </BoutonLien>
         <BoutonLien href="/connexion" variant="ghost" size="lg" className="h-12 px-6 text-primary-foreground hover:bg-white/10 hover:text-primary-foreground">
