@@ -46,17 +46,21 @@ def origine(requete) -> tuple[str, str]:
     return requete.headers.get("X-Client-Ip", "").strip() or ip, requete.headers.get("X-Appareil", "").strip()
 
 
+def appareil_deja_utilise(requete) -> bool:
+    from .models import Inscription
+
+    _, appareil = origine(requete)
+    return bool(appareil) and Inscription.objects.filter(appareil=empreinte(appareil)).exists()
+
+
 class FormulaireInscription(forms.Form):
     """Base du formulaire d'inscription d'allauth (pages web et API headless)."""
 
     def clean(self):
         from allauth.core import context
 
-        from .models import Inscription
-
         donnees = super().clean()
-        _, appareil = origine(context.request)
-        if appareil and Inscription.objects.filter(appareil=empreinte(appareil)).exists():
+        if appareil_deja_utilise(context.request):
             raise forms.ValidationError(MESSAGE_APPAREIL, code="appareil_deja_utilise")
         return donnees
 

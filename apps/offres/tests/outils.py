@@ -42,7 +42,7 @@ def ids_filtres(**params) -> set:
     return set(lot.order_by("date_limite", "-date_ajout").values_list("id", flat=True)[:PAR_PAGE])
 
 
-def poster_json(client, url, corps):
+def poster_json(client, url, corps, **entetes):
     """POST JSON avec la session du client de test (SessionAuthentication de l'API)."""
     import json
-    return client.post(url, json.dumps(corps), content_type="application/json")
+    return client.post(url, json.dumps(corps), content_type="application/json", **entetes)

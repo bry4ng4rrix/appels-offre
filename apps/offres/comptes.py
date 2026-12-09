@@ -9,6 +9,7 @@ from functools import wraps
 
 from allauth.account.adapter import DefaultAccountAdapter
 from allauth.core import context
+from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
 from django.core.exceptions import PermissionDenied
@@ -43,3 +44,13 @@ class CompteAdapter(DefaultAccountAdapter):
         mailer, expediteur, _ = NotificationService.configuration()
         msg.from_email = expediteur
         mailer.send_messages([msg])
+
+
+class CompteSocialAdapter(DefaultSocialAccountAdapter):
+
+    def is_open_for_signup(self, request, sociallogin):
+        """Google suit la regle de l'inscription par email : un appareil ne cree qu'un compte.
+        Se connecter a un compte existant reste permis (ce n'est pas une inscription)."""
+        from apps.offres.inscription import appareil_deja_utilise
+
+        return super().is_open_for_signup(request, sociallogin) and not appareil_deja_utilise(request)

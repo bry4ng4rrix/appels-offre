@@ -158,6 +158,7 @@ ACCOUNT_ADAPTER = "apps.offres.comptes.CompteAdapter"
 ACCOUNT_SIGNUP_FORM_CLASS = "apps.offres.inscription.FormulaireInscription"  # un compte par appareil
 # Limites par defaut d'allauth : 5 echecs de connexion / 5 min par compte,
 # 10 / min par IP ; elles s'appuient sur le cache ci-dessous.
+SOCIALACCOUNT_ADAPTER = "apps.offres.comptes.CompteSocialAdapter"
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True  # email verifie par Google = meme compte
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 SOCIALACCOUNT_LOGIN_ON_GET = False

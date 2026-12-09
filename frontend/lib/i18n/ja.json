@@ -159,7 +159,7 @@
     "enregistre": "プロフィールを保存しました。", "cvDepose": "履歴書をアップロードしました。", "cvSupprime": "履歴書を削除しました。", "cvChoisir": "PDF または DOCX ファイルを選んでください。",
     "sectionInconnue": "不明なセクションです。"
   },
-  "entree": { "verifierTitre": "メールアドレスを確認してください", "verifierTexte": "ボタンをクリックしてメールアドレスを確認すると、ログインして通知を受け取れるようになります。", "verifierBouton": "メールアドレスを確認する", "verifierFait": "メールアドレスが確認されました。ログインできます。", "nouveauTitre": "新しいパスワード", "nouveauTexte": "新しいパスワードを設定し、そのパスワードでログインしてください。", "nouveauBouton": "パスワードを保存", "nouveauFait": "パスワードを変更しました。新しいパスワードでログインしてください。", "lienIncomplet": "このリンクは不完全か期限切れです。新しいリンクをリクエストしてください。",
+  "entree": { "verifierTitre": "メールアドレスを確認してください", "verifierTexte": "ボタンをクリックしてメールアドレスを確認すると、ログインして通知を受け取れるようになります。", "verifierBouton": "メールアドレスを確認する", "verifierFait": "メールアドレスが確認されました。ログインできます。", "ou": "または", "erreurGoogle": "Google でログインできませんでした。もう一度お試しいただくか、メールアドレスをご利用ください。", "nouveauTitre": "新しいパスワード", "nouveauTexte": "新しいパスワードを設定し、そのパスワードでログインしてください。", "nouveauBouton": "パスワードを保存", "nouveauFait": "パスワードを変更しました。新しいパスワードでログインしてください。", "lienIncomplet": "このリンクは不完全か期限切れです。新しいリンクをリクエストしてください。",
     "masquer": "パスワードを隠す", "afficher": "パスワードを表示", "seConnecter": "ログイン", "pasDeCompte": "アカウントをお持ちでない方",
     "creerGratuit": "無料でアカウント作成", "expiree": "セッションの有効期限が切れました。もう一度ログインしてください。", "motDePasse": "パスワード", "oublie": "お忘れですか？",
     "creerCompte": "アカウント作成", "gratuit": "14 日間無料、公式公告は無制限。登録済みの方", "confirmer": "パスワード（確認）",

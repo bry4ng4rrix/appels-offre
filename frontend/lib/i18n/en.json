@@ -522,7 +522,9 @@
     "verifierTitre": "Confirm your email address",
     "verifierTexte": "Click the button to confirm your address: you can then sign in and receive your alerts.",
     "verifierBouton": "Confirm my address",
-    "verifierFait": "Address confirmed. You can now sign in."
+    "verifierFait": "Address confirmed. You can now sign in.",
+    "ou": "or",
+    "erreurGoogle": "Google sign-in failed. Try again or use your email."
   },
   "vitrine": {
     "voirOffres": "View opportunities",

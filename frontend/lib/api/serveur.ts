@@ -30,6 +30,19 @@ export type Options = {
   jeton?: string
 }
 
+/** Identifiant client Google (public) declare dans Django ; absent : pas de bouton Google. */
+export async function clientGoogle(): Promise<string | undefined> {
+  type Config = { data?: { socialaccount?: { providers?: { id: string; client_id?: string; flows?: string[] }[] } } }
+  try {
+    const r = await fetch(`${API_URL}/_allauth/app/v1/config`, { cache: "no-store" })
+    const config = (await r.json()) as Config
+    const google = config.data?.socialaccount?.providers?.find((p) => p.id === "google" && p.flows?.includes("provider_token"))
+    return google?.client_id
+  } catch {
+    return undefined
+  }
+}
+
 export async function jetonCourant(): Promise<string | undefined> {
   return (await cookies()).get(COOKIE_JETON)?.value
 }

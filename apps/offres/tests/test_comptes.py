@@ -143,6 +143,30 @@ class ConnexionGoogle(TestCase):
         self.assertEqual(User.objects.filter(email="jean@gmail.com").count(), 1)
         self.assertEqual(SocialAccount.objects.get(provider="google").user, existant)
 
+    def connexion_jeton(self, appareil="", **revendications):
+        """Bouton « Se connecter avec Google » du frontend : Next transmet le jeton d'identite."""
+        donnees = {"sub": "987", "email": "awa@gmail.com", "email_verified": True,
+                   "given_name": "Awa", "family_name": "Diallo"} | revendications
+        with mock.patch("allauth.socialaccount.providers.google.views._verify_and_decode", return_value=donnees):
+            return poster_json(self.client, f"{APP}/auth/provider/token",
+                               {"provider": "google", "process": "login",
+                                "token": {"client_id": "id-de-test", "id_token": "jwt"}},
+                               HTTP_X_APPAREIL=appareil)
+
+    def test_jeton_google_cree_le_compte_et_ouvre_une_session(self):
+        reponse = self.connexion_jeton(appareil="tel-1")
+        self.assertEqual(reponse.status_code, 200, reponse.content)
+        jeton = reponse.json()["meta"]["session_token"]
+        self.assertEqual(self.client.get("/api/v1/moi/", HTTP_X_SESSION_TOKEN=jeton).json()["prenom"], "Awa")
+        self.assertTrue(EmailAddress.objects.get(email="awa@gmail.com").verified)
+
+    def test_jeton_google_un_seul_compte_par_appareil(self):
+        self.connexion_jeton(appareil="tel-1")
+        self.assertEqual(self.connexion_jeton(appareil="tel-1", sub="988", email="autre@gmail.com").status_code, 403)
+        self.assertFalse(User.objects.filter(email="autre@gmail.com").exists())
+        # Revenir sur son propre compte depuis cet appareil reste permis.
+        self.assertEqual(self.connexion_jeton(appareil="tel-1").status_code, 200)
+
     def test_un_email_non_verifie_par_google_ne_relie_rien(self):
         existant = compte_verifie("jean@gmail.com")
         self.connexion_google(email_verified=False)

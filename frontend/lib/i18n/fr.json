@@ -522,7 +522,9 @@
     "verifierTitre": "Confirmez votre adresse email",
     "verifierTexte": "Cliquez sur le bouton pour confirmer votre adresse : vous pourrez ensuite vous connecter et recevoir vos alertes.",
     "verifierBouton": "Confirmer mon adresse",
-    "verifierFait": "Adresse confirmée. Vous pouvez vous connecter."
+    "verifierFait": "Adresse confirmée. Vous pouvez vous connecter.",
+    "ou": "ou",
+    "erreurGoogle": "Connexion avec Google impossible. Réessayez ou utilisez votre email."
   },
   "vitrine": {
     "voirOffres": "Voir les offres",

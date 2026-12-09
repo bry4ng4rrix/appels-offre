@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers"
 import { redirect } from "next/navigation"
 
-import { API_URL, COOKIE_JETON, ErreurApi, api, jetonCourant } from "@/lib/api/serveur"
+import { API_URL, COOKIE_JETON, ErreurApi, api, clientGoogle, jetonCourant } from "@/lib/api/serveur"
 import type { Paiement, Resultat } from "@/lib/api/types"
 import { executer, texte } from "@/lib/actions/outils"
 import type { Dico } from "@/lib/i18n"
@@ -75,19 +75,40 @@ export async function connexion(_: Resultat | null, f: FormData): Promise<Result
   redirect(destination(texte(f, "suivant")))
 }
 
+/** Django refuse un 2e compte depuis le meme appareil, et l'essai gratuit a une IP deja vue.
+ *  nginx (deploiement/nginx-offre.conf) ecrase le x-forwarded-for envoye par le client. */
+async function origineVisiteur() {
+  return {
+    "X-Appareil": (await cookies()).get("lc_appareil")?.value ?? "",
+    "X-Client-Ip": (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "",
+  }
+}
+
+/** Bouton Google : le jeton d'identite signe par Google, verifie par Django (allauth). Un compte au
+ *  meme email verifie est relie ; sinon un compte est cree (un par appareil). */
+export async function connexionGoogle(suivant: string, idToken: string): Promise<Resultat> {
+  const d = await dicoAction()
+  const clientId = await clientGoogle()
+  if (!clientId) return { ok: false, erreur: d.entree.erreurGoogle }
+  const r = await allauth(
+    "/auth/provider/token",
+    "POST",
+    { provider: "google", process: "login", token: { client_id: clientId, id_token: idToken } },
+    undefined,
+    await origineVisiteur(),
+  )
+  if (r.status === 403) return { ok: false, erreur: d.allauth.appareil_deja_utilise }
+  if (r.status !== 200 || !r.meta?.session_token) return enResultat(d, r, d.entree.erreurGoogle)
+  await ouvrirSession(r.meta.session_token)
+  redirect(destination(suivant))
+}
+
 export async function inscription(_: Resultat | null, f: FormData): Promise<Resultat> {
   const d = await dicoAction()
   const motDePasse = String(f.get("password") ?? "")
   if (motDePasse !== String(f.get("password2") ?? ""))
     return { ok: false, erreur: d.mdp.differents, champs: { password2: [d.mdp.differents] } }
-  // Django refuse un 2e compte depuis le meme appareil, et l'essai gratuit a une IP deja vue.
-  // shortcut: Next garde un x-forwarded-for envoye par le client ; pour une IP fiable, un proxy
-  // inverse devant Next doit reecrire cet en-tete.
-  const origine = {
-    "X-Appareil": (await cookies()).get("lc_appareil")?.value ?? "",
-    "X-Client-Ip": (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "",
-  }
-  const r = await allauth("/auth/signup", "POST", { email: texte(f, "email"), password: motDePasse }, undefined, origine)
+  const r = await allauth("/auth/signup", "POST", { email: texte(f, "email"), password: motDePasse }, undefined, await origineVisiteur())
   // Verification obligatoire : compte cree, l'adresse se confirme par le lien de l'email.
   if (r.status === 401 && r.data?.flows?.some((x) => x.id === "verify_email" && x.is_pending))
     return { ok: true, message: d.entree.emailConfirmation }

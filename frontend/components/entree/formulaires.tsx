@@ -3,16 +3,19 @@
 import { AnimatePresence, motion } from "motion/react"
 import { CircleAlertIcon, CircleCheckIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 import Link from "next/link"
-import { useState } from "react"
+import Script from "next/script"
+import { useTheme } from "next-themes"
+import { useEffect, useRef, useState, useTransition } from "react"
 
 import { Champ } from "@/components/app/champ"
 import { useEnvoi } from "@/components/app/formulaire"
-import { useDico } from "@/components/app/traductions"
+import { useDico, useLangue } from "@/components/app/traductions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { Separator } from "@/components/ui/separator"
 import { Spinner } from "@/components/ui/spinner"
-import { confirmerEmail, connexion, inscription, motDePasseOublie, nouveauMotDePasse } from "@/lib/actions/compte"
+import { confirmerEmail, connexion, connexionGoogle, inscription, motDePasseOublie, nouveauMotDePasse } from "@/lib/actions/compte"
 import type { Resultat } from "@/lib/api/types"
 
 function MotDePasse({ id, nom, autoComplete }: { id: string; nom: string; autoComplete: string }) {
@@ -51,6 +54,58 @@ function Annonce({ etat }: { etat: Resultat | null }) {
   )
 }
 
+type Gis = {
+  accounts: {
+    id: {
+      initialize(o: { client_id: string; callback: (r: { credential: string }) => void }): void
+      renderButton(zone: HTMLElement, o: Record<string, string | number>): void
+    }
+  }
+}
+
+/** « Continuer avec Google » : Google affiche son bouton et renvoie un jeton d'identite signe,
+ *  que le serveur Next transmet a Django. */
+function BoutonGoogle({ clientId, suivant, texte }: { clientId: string; suivant?: string; texte: "signin_with" | "signup_with" }) {
+  const tx = useDico()
+  const langue = useLangue()
+  const { resolvedTheme } = useTheme()
+  const zone = useRef<HTMLDivElement>(null)
+  const [pret, setPret] = useState(false)
+  const [etat, setEtat] = useState<Resultat | null>(null)
+  const [enCours, demarrer] = useTransition()
+
+  useEffect(() => {
+    const google = (window as Window & { google?: Gis }).google
+    if (!pret || !google || !zone.current) return
+    google.accounts.id.initialize({
+      client_id: clientId,
+      callback: ({ credential }) => demarrer(async () => setEtat(await connexionGoogle(suivant ?? "", credential))),
+    })
+    google.accounts.id.renderButton(zone.current, {
+      type: "standard",
+      size: "large",
+      shape: "pill",
+      text: texte,
+      theme: resolvedTheme === "dark" ? "filled_black" : "outline",
+      locale: langue,
+      width: Math.max(200, Math.min(400, zone.current.offsetWidth)),
+    })
+  }, [pret, clientId, suivant, texte, resolvedTheme, langue])
+
+  return (
+    <div className="grid gap-4">
+      <Script src="https://accounts.google.com/gsi/client" onReady={() => setPret(true)} />
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <Separator className="flex-1" />
+        {tx.entree.ou}
+        <Separator className="flex-1" />
+      </div>
+      <Annonce etat={etat} />
+      <div ref={zone} aria-busy={enCours} className={`flex min-h-11 justify-center ${enCours ? "pointer-events-none opacity-60" : ""}`} />
+    </div>
+  )
+}
+
 function Titre({ titre, sous }: { titre: string; sous: React.ReactNode }) {
   return (
     <div>
@@ -60,7 +115,7 @@ function Titre({ titre, sous }: { titre: string; sous: React.ReactNode }) {
   )
 }
 
-export function FormulaireConnexion({ suivant, expiree }: { suivant?: string; expiree?: boolean }) {
+export function FormulaireConnexion({ suivant, expiree, google }: { suivant?: string; expiree?: boolean; google?: string }) {
   const tx = useDico()
   const { etat, surEnvoi, enCours, erreurs } = useEnvoi(connexion)
   return (
@@ -99,11 +154,12 @@ export function FormulaireConnexion({ suivant, expiree }: { suivant?: string; ex
       <Button type="submit" size="lg" disabled={enCours} className="h-12 text-base">
         {enCours && <Spinner />} {tx.entree.seConnecter}
       </Button>
+      {google && <BoutonGoogle clientId={google} suivant={suivant} texte="signin_with" />}
     </form>
   )
 }
 
-export function FormulaireInscription() {
+export function FormulaireInscription({ google }: { google?: string }) {
   const tx = useDico()
   const { etat, surEnvoi, enCours, erreurs } = useEnvoi(inscription)
   if (etat?.ok)
@@ -141,6 +197,7 @@ export function FormulaireInscription() {
       <Button type="submit" size="lg" disabled={enCours} className="h-12 text-base">
         {enCours && <Spinner />} {tx.entree.creerMonCompte}
       </Button>
+      {google && <BoutonGoogle clientId={google} texte="signup_with" />}
     </form>
   )
 }
