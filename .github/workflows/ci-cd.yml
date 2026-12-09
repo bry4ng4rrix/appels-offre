@@ -20,7 +20,7 @@
 #             VPS_USER        (obligatoire) garrix
 #             VPS_PORT, VPS_APP_DIR, VEILLE_HEURE, SMTP_HOST, SMTP_PORT,
 #             SMTP_USER, NOTIFY_TO, CLASSIFICATEUR_IA, OLLAMA_TIMEOUT,
-#             GOOGLE_CLIENT_ID, SITE_URL
+#             GOOGLE_CLIENT_ID, SITE_URL, DERRIERE_TLS (1 derriere nginx en https)
 #             (optionnelles ; le défaut active Gemma 3:1b)
 #   Frontend  (variables, toutes optionnelles)
 #             FRONTEND_PORT          3000
@@ -161,6 +161,7 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
           SITE_URL: ${{ vars.SITE_URL }}
+          DERRIERE_TLS: ${{ vars.DERRIERE_TLS }}
           VEILLE_HEURE: ${{ vars.VEILLE_HEURE }}
           CLASSIFICATEUR_IA: ${{ vars.CLASSIFICATEUR_IA || 'ollama' }}
           OLLAMA_TIMEOUT: ${{ vars.OLLAMA_TIMEOUT || '45' }}
@@ -177,7 +178,7 @@ jobs:
           # Seules les valeurs renseignees sont ecrites : les autres gardent
           # leur valeur par defaut (docker-compose.yml, Offre/settings.py).
           # Entre apostrophes : docker compose les lit alors telles quelles.
-          for nom in SECRET_KEY VEILLE_HEURE CLASSIFICATEUR_IA OLLAMA_TIMEOUT SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASSWORD NOTIFY_TO GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET SITE_URL FRONTEND_PORT FRONTEND_BIND FRONTEND_SITE_URL FRONTEND_API_URL_BUILD; do
+          for nom in SECRET_KEY VEILLE_HEURE CLASSIFICATEUR_IA OLLAMA_TIMEOUT SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASSWORD NOTIFY_TO GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET SITE_URL DERRIERE_TLS FRONTEND_PORT FRONTEND_BIND FRONTEND_SITE_URL FRONTEND_API_URL_BUILD; do
             valeur="${!nom}"
             [ -z "$valeur" ] && continue
             case "$valeur" in *"'"*) echo "::error::$nom contient une apostrophe."; exit 1;; esac

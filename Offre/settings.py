@@ -264,6 +264,10 @@ PAPI_URL = os.environ.get("PAPI_URL", "https://app.papi.mg/engine/api").strip().
 PAPI_NOTIFICATION_URL = os.environ.get("PAPI_NOTIFICATION_URL", "").strip()
 # Frontend ou le client revient apres le paiement.
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000").strip().rstrip("/")
+# Le domaine public sert aussi l'API : nginx y envoie /api/, /_allauth/ et /comptes/ a Django
+# (deploiement/nginx-offre.conf).
+if (_hote := urlparse(FRONTEND_URL).hostname) and _hote not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_hote)
 # Pages du frontend vers lesquelles allauth renvoie (emails, erreurs Google).
 HEADLESS_FRONTEND_URLS = {
     "account_reset_password_from_key": f"{FRONTEND_URL}/mot-de-passe-oublie/nouveau?cle={{key}}",
