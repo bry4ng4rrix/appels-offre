@@ -8,6 +8,7 @@ export type ImageFond =
   | "discovery"
   | "security"
   | "centralization"
+  | "languages"
   | "pricing"
   | "faq"
   | "cta"

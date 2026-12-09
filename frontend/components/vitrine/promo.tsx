@@ -8,6 +8,7 @@ import {
   FileTextIcon,
   GiftIcon,
   InboxIcon,
+  LanguagesIcon,
   LayersIcon,
   LockIcon,
   MailIcon,
@@ -27,10 +28,12 @@ import {
 
 import { BoutonLien } from "@/components/app/bouton-lien"
 import { IconeSecteur } from "@/components/offres/icone-secteur"
+import CircularCarousel from "@/components/vitrine/circular-carousel"
 import { Fond, type ImageFond } from "@/components/vitrine/fond"
 import { IllustrationConnexion } from "@/components/vitrine/illustration-connexion"
 import { Scene } from "@/components/vitrine/scene"
 import { f, type Dico } from "@/lib/i18n"
+import { LANGUES, NOMS, type Langue } from "@/lib/i18n/langues"
 
 // Section « Une veille qui travaille pour vous » de l'accueil des visiteurs. Les maquettes
 // montrent des fonctions reelles (email du jour, score, criteres, CV prive) avec des donnees
@@ -76,6 +79,12 @@ export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSo
           sens="large"
           recit={<Recit large icone={LayersIcon} textes={{ ...t.sources, texte: f(t.sources.texte, { n: entier(nbSources) }) }} />}
           demo={<Sources t={t} d={d} nbSources={nbSources} entier={entier} />}
+        />
+        <Separateur />
+        <Bloc image="languages"
+          sens="demo"
+          recit={<Recit icone={LanguagesIcon} textes={{ ...t.langues, label: f(t.langues.label, { n: LANGUES.length }), texte: f(t.langues.texte, { n: LANGUES.length }) }} />}
+          demo={<Langues t={t} d={d} />}
         />
         <Separateur />
         <Bloc image="security" recit={<Recit icone={ShieldCheckIcon} textes={t.donnees} />} demo={<Donnees t={t} d={d} />} />
@@ -712,6 +721,36 @@ function Sources({ t, d, nbSources, entier }: { t: T; d: Dico; nbSources: number
         </div>
       </Fenetre>
     </Scene>
+  )
+}
+
+/* ---------- Langues ---------- */
+
+/** Les langues de l'app en carrousel de drapeaux (React Bits). La langue du lecteur ouvre la ronde. */
+function Langues({ t, d }: { t: T; d: Dico }) {
+  const actuelle = d.locale.slice(0, 2) as Langue
+  const nom = new Intl.DisplayNames(d.locale, { type: "language" })
+  const debut = Math.max(LANGUES.indexOf(actuelle), 0)
+  const items = [...LANGUES.slice(debut), ...LANGUES.slice(0, debut)].map((l) => ({
+    src: `/images/drapeaux/${l}.svg`,
+    alt: NOMS[l],
+    title: NOMS[l],
+    subtitle: l === actuelle ? t.langues.actuelle : (nom.of(l) ?? NOMS[l]),
+  }))
+  return (
+    <div className="h-56 sm:h-[22rem]">
+      <CircularCarousel
+        items={items}
+        aspectRatio={4 / 3}
+        cardWidth={170}
+        gap={22}
+        cornerRadius={10}
+        speed={16}
+        captions
+        fadeColor="var(--background)"
+        ariaLabel={f(t.langues.label, { n: LANGUES.length })}
+      />
+    </div>
   )
 }
 

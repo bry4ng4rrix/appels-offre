@@ -726,6 +726,15 @@
       "prive": "Privé",
       "aria": "Exemple : les préférences du compte, avec les alertes par email, les jours d'envoi, le contenu de l'email et un CV privé supprimable."
     },
+    "langues": {
+      "label": "{n} langues",
+      "titre": "Label Collectes parle votre langue.",
+      "texte": "Choisissez votre langue parmi {n} dans le menu Langue. Le résumé de chaque offre est rédigé par l'IA dans celle que vous lisez, quelle que soit la langue de l'annonce.",
+      "b1": "Votre choix est gardé d'une visite à l'autre.",
+      "b2": "Une annonce en anglais, en espagnol ou en portugais, résumée dans votre langue.",
+      "b3": "L'arabe s'affiche de droite à gauche.",
+      "actuelle": "Votre langue"
+    },
     "cta": {
       "titre": "Votre prochaine opportunité pourrait déjà vous attendre.",
       "texte": "Créez votre compte gratuitement et commencez à découvrir les opportunités qui correspondent à vos ambitions.",

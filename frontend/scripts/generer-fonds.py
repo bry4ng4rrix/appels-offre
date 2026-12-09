@@ -2,9 +2,9 @@
 
 Images originales, abstraites, aux couleurs du site : un motif par section, trois plans
 (lointain tres floute, median floute, proche net), bords fondus dans un fond noir.
-Le noir disparait a l'affichage : fusion « screen » en theme sombre, image inversee et
-fusion « multiply » en theme clair (globals.css, .fond-image). Opaques, elles se compressent
-bien mieux qu'avec un canal alpha, qui casse les degrades flous en paliers.
+A l'affichage, l'image sert de masque de luminance a une couleur du theme (globals.css,
+.fond) : le noir disparait. Opaques, elles se compressent bien mieux qu'avec un canal
+alpha, qui casse les degrades flous en paliers.
 
     python3 scripts/generer-fonds.py      (depuis frontend/, demande ImageMagick avec librsvg)
 """
@@ -195,6 +195,27 @@ def securite():
     return svg("".join(hexagone(random.uniform(0, W), random.uniform(0, H), random.uniform(60, 140), VERT, 1, .7, VERT) for _ in range(8)), "".join(hexes), concentriques + particules(40), (.5, .5, .72))
 
 
+def bulle(x, y, w, h, couleur, o):
+    """Bulle de dialogue : contour, queue et deux lignes de texte."""
+    return (f'<g fill="none" stroke="{couleur}" stroke-width="2" opacity="{o:.2f}"><rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{h / 2.6:.0f}"/>'
+            f'<path d="M{x + w * .25:.0f} {y + h:.0f} l-10 24 l28 -24"/></g>'
+            + trait(x + 22, y + h * .38, x + w * .7, y + h * .38, couleur, 3, o * .8) + trait(x + 22, y + h * .64, x + w * .45, y + h * .64, couleur, 3, o * .6))
+
+
+def langues():
+    cx, cy, r = W * .5, H * .5, 270
+    globe = f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r}" fill="none" stroke="{MENTHE}" stroke-width="2.2" opacity=".85"/>'
+    globe += "".join(f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="{r * math.cos(a):.0f}" ry="{r}" fill="none" stroke="{VERT}" stroke-width="1.4" opacity=".75"/>' for a in (math.pi / 2 * k / 4 for k in (1, 2, 3)))
+    globe += "".join(trait(cx - r * math.cos(b), cy + r * math.sin(b), cx + r * math.cos(b), cy + r * math.sin(b), VERT, 1.4, .75) for b in (math.pi / 2 * k / 4 * sg for k in (0, 1, 2, 3) for sg in ((1,) if k == 0 else (1, -1))))
+    bulles = []
+    for k in range(9):
+        a = math.tau * k / 9 + random.uniform(-.2, .2)
+        w, h = random.uniform(130, 210), random.uniform(56, 74)
+        d = r + random.uniform(120, 230)
+        bulles.append(bulle(cx + d * 1.25 * math.cos(a) - w / 2, cy + d * .72 * math.sin(a) - h / 2, w, h, AMBRE if k % 4 == 0 else MENTHE, random.uniform(.55, .9)))
+    return svg(orbes(6, 80, 170), particules(70, rmax=3.2) + "".join(bulles[::2]), globe + "".join(bulles[1::2]) + particules(40), (.5, .5, .75))
+
+
 def centralisation():
     fx, fy = W * .74, H * .5
     sources = [(random.uniform(40, 420), random.uniform(60, H - 60)) for _ in range(26)]
@@ -240,7 +261,7 @@ def cta():
 FONDS = {
     "hero": hero, "problem": probleme, "deadlines": echeances, "notifications": notifications,
     "search": recherche, "recommendations": recommandations, "discovery": decouverte, "security": securite,
-    "centralization": centralisation, "pricing": tarifs, "faq": faq, "cta": cta,
+    "centralization": centralisation, "languages": langues, "pricing": tarifs, "faq": faq, "cta": cta,
 }
 
 if __name__ == "__main__":

@@ -726,6 +726,15 @@
       "prive": "Private",
       "aria": "Example: account preferences, with email alerts, sending days, email content and a private CV that can be deleted."
     },
+    "langues": {
+      "label": "{n} languages",
+      "titre": "Label Collectes speaks your language.",
+      "texte": "Pick your language from {n} in the Language menu. The AI writes each offer's summary in the language you read, whatever language the notice is in.",
+      "b1": "Your choice is kept from one visit to the next.",
+      "b2": "A notice in English, Spanish or Portuguese, summarized in your language.",
+      "b3": "Arabic is displayed right to left.",
+      "actuelle": "Your language"
+    },
     "cta": {
       "titre": "Your next opportunity may already be waiting for you.",
       "texte": "Create your free account and start discovering the opportunities that match your ambitions.",
