@@ -278,3 +278,57 @@ body::before {
 .sc-sonne { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-sonne 3.2s ease-in-out infinite; }
 .sc-tinte { animation: sc-tinte 3.2s linear infinite; }
 .sc-bulle { transform-box: fill-box; transform-origin: 80% 100%; animation: sc-bulle 4.8s ease-out infinite; }
+
+/* Section « Une veille qui travaille pour vous » (components/vitrine/promo.tsx). Chaque animation
+   joue une fois, quand sa scene entre dans l'ecran (components/vitrine/scene.tsx). Sans attribut
+   data-scene (serveur, sans JS, mouvement reduit), rien n'est cache : le repos est l'image finale. */
+@property --pr-n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes pr-monte { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pr-glisse { from { opacity: 0; transform: translateX(-22px); } }
+@keyframes pr-arrive { from { opacity: 0; transform: translateY(-14px) scale(.97); } }
+@keyframes pr-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.08); } }
+@keyframes pr-tombe { from { opacity: 0; transform: translateY(-26px) rotate(calc(var(--r, 0deg) - 9deg)); } }
+@keyframes pr-fond { from { opacity: 0; } }
+@keyframes pr-trace { from { stroke-dashoffset: 1; } }
+@keyframes pr-perle { from { stroke-dashoffset: .08; } to { stroke-dashoffset: -1; } }
+@keyframes pr-anneau { from { stroke-dasharray: 0 100; } }
+@keyframes pr-compte { from { --pr-n: 0; } }
+@keyframes pr-bascule { from { translate: 0 0; } }
+/* Compteur de resultats : six valeurs, une par critere coche (pastilles a .5s, 1.3s... 3.7s). */
+@keyframes pr-defile {
+  0%, 11.9% { translate: 0 0; }
+  16.7%, 31% { translate: 0 -16.667%; }
+  35.7%, 50% { translate: 0 -33.333%; }
+  54.8%, 69% { translate: 0 -50%; }
+  73.8%, 88.1% { translate: 0 -66.667%; }
+  92.9%, 100% { translate: 0 -83.333%; }
+}
+.pr-tombe { transform: rotate(var(--r, 0deg)); }
+.pr-trace { stroke-dasharray: 1; }
+.pr-perle { stroke-dasharray: .08 1; stroke-dashoffset: -1; }
+.pr-anneau { stroke-dasharray: var(--fin) 100; }
+.pr-n { --pr-n: var(--fin); counter-reset: pr-n var(--pr-n); }
+.pr-n::after { content: counter(pr-n); }
+.pr-bascule { translate: 1rem 0; }
+.pr-defile { translate: 0 -83.333%; }
+[data-scene="attente"] :is(.pr-monte, .pr-glisse, .pr-arrive, .pr-pop, .pr-tombe, .pr-fond) { opacity: 0; }
+[data-scene="attente"] .pr-trace { stroke-dashoffset: 1; }
+[data-scene="attente"] :is(.pr-bascule, .pr-defile) { translate: 0 0; }
+[data-scene="joue"] :is(.pr-monte, .pr-glisse, .pr-arrive, .pr-pop, .pr-tombe, .pr-fond, .pr-trace, .pr-perle, .pr-anneau, .pr-n, .pr-bascule, .pr-defile) {
+  animation-duration: .7s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: both;
+}
+[data-scene="joue"] .pr-monte { animation-name: pr-monte; }
+[data-scene="joue"] .pr-glisse { animation-name: pr-glisse; }
+[data-scene="joue"] .pr-arrive { animation-name: pr-arrive; }
+[data-scene="joue"] .pr-pop { animation-name: pr-pop; animation-duration: .45s; }
+[data-scene="joue"] .pr-tombe { animation-name: pr-tombe; }
+[data-scene="joue"] .pr-fond { animation-name: pr-fond; animation-duration: .35s; }
+[data-scene="joue"] .pr-trace { animation-name: pr-trace; animation-duration: 1s; }
+[data-scene="joue"] .pr-perle { animation-name: pr-perle; animation-duration: 1.4s; animation-timing-function: ease-in-out; animation-iteration-count: 2; }
+[data-scene="joue"] .pr-anneau { animation-name: pr-anneau; animation-duration: 1.4s; }
+[data-scene="joue"] .pr-n { animation-name: pr-compte; animation-duration: 1.4s; }
+[data-scene="joue"] .pr-bascule { animation-name: pr-bascule; animation-duration: .35s; }
+[data-scene="joue"] .pr-defile { animation-name: pr-defile; animation-duration: 4.2s; animation-delay: 0s; }

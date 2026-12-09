@@ -10,6 +10,7 @@ import { GrilleOffres } from "@/components/offres/carte-offre"
 import { ApercuEmail } from "@/components/vitrine/apercu-email"
 import { CarteHero } from "@/components/vitrine/carte-hero"
 import { IllustrationRappel } from "@/components/vitrine/illustration-rappel"
+import { SectionPromo } from "@/components/vitrine/promo"
 import { ScenesSecteurs } from "@/components/vitrine/scenes-secteurs"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -34,6 +35,9 @@ export default function Accueil() {
       </Suspense>
       <Suspense fallback={null}>
         <Avantages />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Promo />
       </Suspense>
       <Suspense fallback={<Skeleton className="h-[40rem] w-full rounded-[30px]" />}>
         <Urgentes />
@@ -184,6 +188,14 @@ async function Avantages() {
       <IllustrationRappel className="hidden h-auto w-full xl:block" />
     </Panneau>
   )
+}
+
+/** Pour les visiteurs : ce que fait un compte, en demonstrations animees. */
+async function Promo() {
+  const [m, { stats, nbSources }, d] = await Promise.all([moiOuRien(), vitrine(), dico()])
+  if (m) return null
+  const { entier } = formateurs(d.locale)
+  return <SectionPromo d={d} nbSources={nbSources} ouvertes={stats.ouvertes} entier={entier} />
 }
 
 async function Questions() {
