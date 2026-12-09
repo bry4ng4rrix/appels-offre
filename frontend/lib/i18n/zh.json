@@ -188,7 +188,8 @@
     "c3Texte": "同一天再次打开同一机会，只计一次。", "creditsTitre": "额度与订阅",
     "creditsTexte": "搜索、筛选和阅读详情均免费。额度用于打开官方公告。", "plusCredits": "免费试用结束后",
     "plusCreditsTexte": "不支持在线支付：收到您的付款后，订阅即刻生效。",
-    "appel": "登录即可查看 {n} 个可用机会及其官方公告。"
+    "appel": "登录即可查看 {n} 个可用机会及其官方公告。",
+    "secteursTitre": "您的行业也在其中", "secteursTexte": "当前开放的机会，按行业分类。选择您的行业查看相关机会。", "nOffres": "{n} 个开放机会", "avantagesTitre": "不再错过任何截止日期", "avantagesTexte": "免费账户为您提供本页面没有的内容。", "avantage1": "完整的机会列表及筛选：行业、国家、类型和截止日期。", "avantage2": "根据您的资料推荐，并显示匹配度。", "avantage3": "在您选择的日子发送汇总邮件。", "avantage4": "以您的语言提供每个机会的摘要。", "avantage5": "14 天试用：无限查看官方公告。", "emailSujet": "3 个新机会与您的资料匹配", "emailExemple": "汇总邮件示例", "secteurs": {"construction": "建筑", "education": "教育", "finance": "金融", "energie": "能源", "sante": "卫生", "informatique": "信息技术", "eau": "水务", "transport": "交通运输"}
   },
   "allauth": { "appareil_deja_utilise": "此设备已创建过账户。请使用该账户登录。",
     "email_password_mismatch": "邮箱或密码错误。", "email_taken": "该邮箱已注册账户。",

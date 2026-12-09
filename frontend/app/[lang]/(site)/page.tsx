@@ -1,4 +1,4 @@
-import { BookOpenCheckIcon, CircleCheckIcon, FlagIcon, GlobeIcon, LayersIcon, RotateCcwIcon, SparklesIcon } from "lucide-react"
+import { BookOpenCheckIcon, CheckIcon, CircleCheckIcon, FlagIcon, GlobeIcon, LayersIcon, RotateCcwIcon, SparklesIcon } from "lucide-react"
 import type { Metadata } from "next"
 import { Suspense } from "react"
 
@@ -7,7 +7,9 @@ import { BoutonLien } from "@/components/app/bouton-lien"
 import { Panneau } from "@/components/app/coque"
 import { NombreAnime } from "@/components/app/nombre-anime"
 import { GrilleOffres } from "@/components/offres/carte-offre"
+import { ApercuEmail } from "@/components/vitrine/apercu-email"
 import { CarteHero } from "@/components/vitrine/carte-hero"
+import { ScenesSecteurs } from "@/components/vitrine/scenes-secteurs"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Skeleton } from "@/components/ui/skeleton"
 import { formateurs } from "@/lib/format"
@@ -125,12 +127,64 @@ async function Urgentes() {
       </div>
       <div className="mt-6">
         {urgentes.length ? (
-          <GrilleOffres offres={urgentes} />
+          <GrilleOffres
+            offres={urgentes}
+            encarts={{
+              3: <Secteurs key="secteurs" />,
+              6: (
+                <Suspense key="avantages" fallback={null}>
+                  <Avantages />
+                </Suspense>
+              ),
+            }}
+          />
         ) : (
           <p className="rounded-[22px] bg-card p-10 text-center text-muted-foreground">{d.vitrine.aucuneUrgente}</p>
         )}
       </div>
     </Panneau>
+  )
+}
+
+/** Encart entre les offres : un secteur par scene animee, avec ses offres ouvertes. */
+async function Secteurs() {
+  const [{ stats }, d] = await Promise.all([vitrine(), dico()])
+  const { entier } = formateurs(d.locale)
+  return (
+    <section id="secteurs" className="col-span-full scroll-mt-24 rounded-[22px] verre-carte p-4 sm:p-6">
+      <h3 className="text-lg font-medium">{d.vitrine.secteursTitre}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{d.vitrine.secteursTexte}</p>
+      <div className="mt-4">
+        <ScenesSecteurs noms={d.vitrine.secteurs} nombre={(code) => f(d.vitrine.nOffres, { n: entier(stats.par_secteur?.[code] ?? 0) })} />
+      </div>
+    </section>
+  )
+}
+
+/** Encart entre les offres, pour les visiteurs : ce qu'un compte gratuit ajoute. */
+async function Avantages() {
+  const [m, d] = await Promise.all([moiOuRien(), dico()])
+  if (m) return null
+  const avantages = [d.vitrine.avantage1, d.vitrine.avantage2, d.vitrine.avantage3, d.vitrine.avantage4, d.vitrine.avantage5]
+  return (
+    <section className="col-span-full grid grid-cols-1 items-center gap-6 rounded-[22px] verre-carte p-4 sm:p-6 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-10">
+      <ApercuEmail libelle={d.vitrine.emailExemple} sujet={d.vitrine.emailSujet} prefixe={d.echeance.prefixe} />
+      <div>
+        <h3 className="text-2xl font-light tracking-tight text-balance">{d.vitrine.avantagesTitre}</h3>
+        <p className="mt-2 text-sm text-muted-foreground">{d.vitrine.avantagesTexte}</p>
+        <ul className="mt-5 grid gap-2.5 text-sm">
+          {avantages.map((a) => (
+            <li key={a} className="flex gap-2.5">
+              <CheckIcon className="mt-0.5 size-4 shrink-0 text-lointaine" aria-hidden />
+              {a}
+            </li>
+          ))}
+        </ul>
+        <BoutonLien href="/inscription" size="lg" className="mt-6 h-12 px-6 text-base max-sm:w-full">
+          {d.vitrine.creerGratuit}
+        </BoutonLien>
+      </div>
+    </section>
   )
 }
 

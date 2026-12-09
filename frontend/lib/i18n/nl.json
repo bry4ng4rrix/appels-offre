@@ -188,7 +188,8 @@
     "c3Texte": "Dezelfde aanbieding, dezelfde dag opnieuw geopend, telt maar één keer.", "creditsTitre": "Tegoeden en abonnementen",
     "creditsTexte": "Zoeken, filteren en pagina's lezen is gratis. Met tegoeden opent u de officiële aankondigingen.", "plusCredits": "Na de gratis proefperiode",
     "plusCreditsTexte": "Geen online betaling: het abonnement wordt geactiveerd zodra uw betaling binnen is.",
-    "appel": "Log in om de {n} beschikbare aanbiedingen met hun officiële aankondigingen te zien."
+    "appel": "Log in om de {n} beschikbare aanbiedingen met hun officiële aankondigingen te zien.",
+    "secteursTitre": "Uw vakgebied staat erbij", "secteursTexte": "Nu openstaande aanbiedingen, per sector. Kies de uwe om de aanbiedingen te zien.", "nOffres": "{n} open aanbiedingen", "avantagesTitre": "Mis nooit meer een deadline", "avantagesTexte": "Een gratis account geeft u wat deze pagina niet toont.", "avantage1": "De volledige lijst met aanbiedingen, met filters: sector, land, type en deadline.", "avantage2": "Suggesties op basis van uw profiel, met hun matchscore.", "avantage3": "Een samenvattende e-mail, op de dagen die u kiest.", "avantage4": "Een samenvatting van elke aanbieding in uw taal.", "avantage5": "14 dagen proefperiode: onbeperkt officiële aankondigingen.", "emailSujet": "3 nieuwe aanbiedingen passen bij uw profiel", "emailExemple": "Voorbeeld van een samenvattende e-mail", "secteurs": {"construction": "Bouw", "education": "Onderwijs", "finance": "Financiën", "energie": "Energie", "sante": "Gezondheid", "informatique": "IT", "eau": "Water", "transport": "Transport"}
   },
   "allauth": { "appareil_deja_utilise": "Vanaf dit apparaat is al een account aangemaakt. Log in met dat account.",
     "email_password_mismatch": "Onjuist e-mailadres of wachtwoord.", "email_taken": "Er bestaat al een account met dit e-mailadres.",

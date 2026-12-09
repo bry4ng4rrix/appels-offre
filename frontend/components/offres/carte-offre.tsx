@@ -1,5 +1,6 @@
 import { CalendarDaysIcon, EyeIcon, FileTextIcon, GaugeIcon } from "lucide-react"
 import Link from "next/link"
+import { Fragment } from "react"
 
 import { BoutonLien } from "@/components/app/bouton-lien"
 import { ModifierEcheance, PartagerOffre } from "@/components/offres/actions-admin"
@@ -73,11 +74,16 @@ export async function CarteOffre({ offre, admin = false }: Props) {
   )
 }
 
-export function GrilleOffres({ offres, admin }: { offres: (Offre | Suggestion)[]; admin?: boolean }) {
+/** `encarts` : un bloc pleine largeur apres la n-ieme carte (le bloc porte lui-meme col-span-full).
+ *  grid-flow-dense comble le trou qu'il laisse sur deux colonnes. */
+export function GrilleOffres({ offres, admin, encarts }: { offres: (Offre | Suggestion)[]; admin?: boolean; encarts?: Record<number, React.ReactNode> }) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      {offres.map((o) => (
-        <CarteOffre key={o.id} offre={o} admin={admin} />
+    <div className="grid grid-flow-dense grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {offres.map((o, i) => (
+        <Fragment key={o.id}>
+          <CarteOffre offre={o} admin={admin} />
+          {encarts?.[i + 1]}
+        </Fragment>
       ))}
     </div>
   )

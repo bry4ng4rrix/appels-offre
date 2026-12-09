@@ -188,7 +188,8 @@
     "c3Texte": "Fursa ileile, ikifunguliwa tena siku hiyohiyo, huhesabiwa mara moja tu.", "creditsTitre": "Salio na usajili",
     "creditsTexte": "Kutafuta, kuchuja na kusoma maelezo ni bure. Salio hutumika kufungua matangazo rasmi.", "plusCredits": "Baada ya majaribio ya bure",
     "plusCreditsTexte": "Hakuna malipo mtandaoni: usajili huwashwa mara tunapopokea malipo yako.",
-    "appel": "Ingia ili kuona fursa {n} zinazopatikana, pamoja na matangazo yake rasmi."
+    "appel": "Ingia ili kuona fursa {n} zinazopatikana, pamoja na matangazo yake rasmi.",
+    "secteursTitre": "Sekta yako imo", "secteursTexte": "Fursa zilizo wazi sasa, kwa sekta. Chagua yako kuona fursa zake.", "nOffres": "Fursa {n} zilizo wazi", "avantagesTitre": "Usikose tena tarehe ya mwisho", "avantagesTexte": "Akaunti ya bure inakupa kile ambacho ukurasa huu hauonyeshi.", "avantage1": "Orodha kamili ya fursa, pamoja na vichujio: sekta, nchi, aina na tarehe ya mwisho.", "avantage2": "Mapendekezo kulingana na wasifu wako, pamoja na kiwango cha ulinganifu.", "avantage3": "Barua pepe ya muhtasari, siku utakazochagua.", "avantage4": "Muhtasari wa kila fursa kwa lugha yako.", "avantage5": "Siku 14 za majaribio: matangazo rasmi bila kikomo.", "emailSujet": "Fursa 3 mpya zinalingana na wasifu wako", "emailExemple": "Mfano wa barua pepe ya muhtasari", "secteurs": {"construction": "Ujenzi", "education": "Elimu", "finance": "Fedha", "energie": "Nishati", "sante": "Afya", "informatique": "TEHAMA", "eau": "Maji", "transport": "Usafiri"}
   },
   "allauth": { "appareil_deja_utilise": "Akaunti tayari imefunguliwa kutoka kifaa hiki. Ingia kwa akaunti hiyo.",
     "email_password_mismatch": "Barua pepe au nenosiri si sahihi.", "email_taken": "Tayari kuna akaunti yenye barua pepe hii.",

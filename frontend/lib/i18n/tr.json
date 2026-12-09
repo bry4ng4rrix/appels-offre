@@ -188,7 +188,8 @@
     "c3Texte": "Aynı gün yeniden açılan aynı ilan yalnızca bir kez sayılır.", "creditsTitre": "Krediler ve abonelikler",
     "creditsTexte": "Arama, filtreleme ve sayfaları okuma ücretsizdir. Krediler resmî ilanları açmak içindir.", "plusCredits": "Ücretsiz denemeden sonra",
     "plusCreditsTexte": "Çevrimiçi ödeme yok: abonelik, ödemeniz alınır alınmaz etkinleştirilir.",
-    "appel": "Resmî ilanlarıyla birlikte mevcut {n} ilanı görmek için giriş yapın."
+    "appel": "Resmî ilanlarıyla birlikte mevcut {n} ilanı görmek için giriş yapın.",
+    "secteursTitre": "Sizin alanınız da burada", "secteursTexte": "Şu anda açık ilanlar, sektöre göre. İlanlarını görmek için sektörünüzü seçin.", "nOffres": "{n} açık ilan", "avantagesTitre": "Hiçbir son tarihi kaçırmayın", "avantagesTexte": "Ücretsiz bir hesap, bu sayfanın göstermediklerini size sunar.", "avantage1": "Filtreleriyle tüm ilan listesi: sektör, ülke, tür ve son tarih.", "avantage2": "Profilinize göre öneriler ve uyum oranları.", "avantage3": "Seçtiğiniz günlerde bir özet e-postası.", "avantage4": "Her ilanın kendi dilinizde özeti.", "avantage5": "14 günlük deneme: sınırsız resmî ilan.", "emailSujet": "3 yeni ilan profilinize uyuyor", "emailExemple": "Özet e-postası örneği", "secteurs": {"construction": "İnşaat", "education": "Eğitim", "finance": "Finans", "energie": "Enerji", "sante": "Sağlık", "informatique": "Bilişim", "eau": "Su", "transport": "Ulaşım"}
   },
   "allauth": { "appareil_deja_utilise": "Bu cihazdan zaten bir hesap oluşturuldu. Lütfen o hesapla giriş yapın.",
     "email_password_mismatch": "E-posta veya şifre hatalı.", "email_taken": "Bu e-postayla zaten bir hesap var.",

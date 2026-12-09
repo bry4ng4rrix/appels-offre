@@ -558,7 +558,29 @@
     "creditsTexte": "Chercher, filtrer et lire les fiches est gratuit. Les crédits servent à ouvrir les annonces officielles.",
     "plusCredits": "Après l'essai gratuit",
     "plusCreditsTexte": "Pas de paiement en ligne : l'abonnement est activé dès réception de votre règlement.",
-    "appel": "Connectez-vous pour voir les {n} offres disponibles, avec leurs annonces officielles."
+    "appel": "Connectez-vous pour voir les {n} offres disponibles, avec leurs annonces officielles.",
+    "secteursTitre": "Votre métier y est",
+    "secteursTexte": "Offres ouvertes en ce moment, par secteur. Choisissez le vôtre pour voir ses offres.",
+    "nOffres": "{n} offres ouvertes",
+    "avantagesTitre": "Ne laissez plus passer une date limite",
+    "avantagesTexte": "Un compte gratuit vous donne ce que cette page ne montre pas.",
+    "avantage1": "La liste complète des offres, avec ses filtres : secteur, pays, type et date limite.",
+    "avantage2": "Des suggestions selon votre profil, avec leur taux de correspondance.",
+    "avantage3": "Un email de récapitulatif, les jours que vous choisissez.",
+    "avantage4": "Le résumé de chaque offre dans votre langue.",
+    "avantage5": "14 jours d'essai : annonces officielles illimitées.",
+    "emailSujet": "3 nouvelles offres correspondent à votre profil",
+    "emailExemple": "Exemple d'email de récapitulatif",
+    "secteurs": {
+      "construction": "Construction",
+      "education": "Enseignement",
+      "finance": "Finance",
+      "energie": "Énergie",
+      "sante": "Santé",
+      "informatique": "Informatique",
+      "eau": "Eau",
+      "transport": "Transport"
+    }
   },
   "adminAbo": {
     "payeVia": "payé en ligne ({moyen})",

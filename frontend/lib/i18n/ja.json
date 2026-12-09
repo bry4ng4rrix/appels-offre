@@ -188,7 +188,8 @@
     "c3Texte": "同じ日に同じ案件を再度開いても、1 回分としか数えません。", "creditsTitre": "クレジットとプラン",
     "creditsTexte": "検索・絞り込み・詳細の閲覧は無料です。クレジットは公式公告を開くために使います。", "plusCredits": "無料トライアル終了後",
     "plusCreditsTexte": "オンライン決済はありません。お支払いを確認した時点でプランが有効になります。",
-    "appel": "ログインすると、利用可能な {n} 件の案件と公式公告を確認できます。"
+    "appel": "ログインすると、利用可能な {n} 件の案件と公式公告を確認できます。",
+    "secteursTitre": "あなたの分野もあります", "secteursTexte": "現在募集中の案件を分野別に表示。分野を選ぶと案件を見られます。", "nOffres": "募集中 {n} 件", "avantagesTitre": "締切をもう見逃さない", "avantagesTexte": "無料アカウントなら、このページにない機能が使えます。", "avantage1": "全案件のリストと絞り込み：分野、国、種類、締切。", "avantage2": "プロフィールに合わせた提案と一致度。", "avantage3": "選んだ曜日に届くまとめメール。", "avantage4": "各案件の要約をあなたの言語で。", "avantage5": "14日間の無料体験：公式公告を無制限に閲覧。", "emailSujet": "プロフィールに合う新着案件が3件あります", "emailExemple": "まとめメールの例", "secteurs": {"construction": "建設", "education": "教育", "finance": "金融", "energie": "エネルギー", "sante": "保健医療", "informatique": "IT", "eau": "水", "transport": "運輸"}
   },
   "allauth": { "appareil_deja_utilise": "この端末ではすでにアカウントが作成されています。そのアカウントでログインしてください。",
     "email_password_mismatch": "メールアドレスまたはパスワードが正しくありません。", "email_taken": "このメールアドレスのアカウントは既に存在します。",

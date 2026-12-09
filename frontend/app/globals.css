@@ -236,3 +236,38 @@ body::before {
 .eq-coche { transform-box: fill-box; transform-origin: center; animation: eq-coche 4s ease-in-out infinite; }
 .eq-tape { animation: eq-tape .45s ease-in-out infinite alternate; }
 .eq-tete { transform-box: fill-box; transform-origin: 50% 90%; animation: eq-hoche 5s ease-in-out infinite; }
+
+/* Scenes des secteurs (page d'accueil, components/vitrine/scenes-secteurs.tsx). Sans animation
+   (mouvement reduit), chaque scene reste dessinee en entier : l'etat de repos est le dessin complet. */
+@keyframes sc-chariot { 50% { transform: translateX(-38px); } }
+@keyframes sc-ecrit { 0% { transform: scaleX(0); opacity: 1; } 35%, 88% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes sc-montre { 50% { transform: rotate(-9deg); } }
+@keyframes sc-piece { 0% { transform: translateY(-44px); opacity: 0; } 15% { opacity: 1; } 45%, 85% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes sc-barre { from { transform: scaleY(.35); } }
+@keyframes sc-trace { 0% { stroke-dashoffset: 100; opacity: 1; } 50%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sc-courant { to { stroke-dashoffset: -25; } }
+@keyframes sc-lumiere { 50% { opacity: .4; } }
+@keyframes sc-pouls { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -100; } }
+@keyframes sc-coeur { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.15); } }
+@keyframes sc-clignote { 50% { opacity: 0; } }
+@keyframes sc-goutte { from { transform: none; opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
+@keyframes sc-onde { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes sc-route { to { stroke-dashoffset: -16; } }
+@keyframes sc-roue { to { transform: rotate(360deg); } }
+@keyframes sc-cahot { to { transform: translateY(-1px); } }
+.sc-chariot { animation: sc-chariot 7s ease-in-out infinite; }
+.sc-ecrit { transform-box: fill-box; transform-origin: left; animation: sc-ecrit 4.5s ease-out infinite; animation-delay: var(--d, 0s); }
+.sc-montre { transform-box: fill-box; transform-origin: 0% 100%; animation: sc-montre 3s ease-in-out infinite; }
+.sc-piece { animation: sc-piece 3.6s cubic-bezier(.5, 0, .3, 1) infinite; }
+.sc-barre { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-barre 2.6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.sc-trace { stroke-dasharray: 100; animation: sc-trace 5s ease-in-out infinite; }
+.sc-courant { stroke-dasharray: 3 22; animation: sc-courant 1.1s linear infinite; }
+.sc-lumiere { animation: sc-lumiere 2.2s ease-in-out infinite; }
+.sc-pouls { stroke-dasharray: 100; animation: sc-pouls 2.6s linear infinite; }
+.sc-coeur { transform-box: fill-box; transform-origin: center; animation: sc-coeur 1.3s ease-in-out infinite; }
+.sc-clignote { animation: sc-clignote 1s steps(1) infinite; animation-delay: var(--d, 0s); }
+.sc-goutte { animation: sc-goutte 1.4s ease-in infinite; animation-delay: var(--d, 0s); }
+.sc-onde { transform-box: fill-box; transform-origin: center; animation: sc-onde 1.4s ease-out infinite; }
+.sc-route { stroke-dasharray: 8 8; animation: sc-route .5s linear infinite; }
+.sc-roue { transform-box: fill-box; transform-origin: center; animation: sc-roue .8s linear infinite; }
+.sc-cahot { animation: sc-cahot .35s ease-in-out infinite alternate; }

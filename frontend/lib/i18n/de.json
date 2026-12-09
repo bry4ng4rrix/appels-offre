@@ -188,7 +188,8 @@
     "c3Texte": "Dasselbe Angebot, am selben Tag erneut geöffnet, zählt nur einmal.", "creditsTitre": "Guthaben und Abonnements",
     "creditsTexte": "Suchen, filtern und Seiten lesen ist kostenlos. Guthaben dienen zum Öffnen der offiziellen Bekanntmachungen.", "plusCredits": "Nach der kostenlosen Testphase",
     "plusCreditsTexte": "Keine Online-Zahlung: Das Abonnement wird aktiviert, sobald Ihre Zahlung eingegangen ist.",
-    "appel": "Melden Sie sich an, um die {n} verfügbaren Angebote mit ihren offiziellen Bekanntmachungen zu sehen."
+    "appel": "Melden Sie sich an, um die {n} verfügbaren Angebote mit ihren offiziellen Bekanntmachungen zu sehen.",
+    "secteursTitre": "Ihr Fachgebiet ist dabei", "secteursTexte": "Derzeit offene Angebote nach Sektor. Wählen Sie Ihren, um seine Angebote zu sehen.", "nOffres": "{n} offene Angebote", "avantagesTitre": "Verpassen Sie keine Frist mehr", "avantagesTexte": "Ein kostenloses Konto bietet Ihnen, was diese Seite nicht zeigt.", "avantage1": "Die vollständige Angebotsliste mit Filtern: Sektor, Land, Art und Frist.", "avantage2": "Vorschläge passend zu Ihrem Profil, mit Übereinstimmungsgrad.", "avantage3": "Eine Zusammenfassung per E-Mail, an den Tagen Ihrer Wahl.", "avantage4": "Eine Zusammenfassung jedes Angebots in Ihrer Sprache.", "avantage5": "14 Tage Testphase: unbegrenzt offizielle Bekanntmachungen.", "emailSujet": "3 neue Angebote passen zu Ihrem Profil", "emailExemple": "Beispiel einer Zusammenfassungs-E-Mail", "secteurs": {"construction": "Bauwesen", "education": "Bildung", "finance": "Finanzen", "energie": "Energie", "sante": "Gesundheit", "informatique": "IT", "eau": "Wasser", "transport": "Transport"}
   },
   "allauth": { "appareil_deja_utilise": "Von diesem Gerät wurde bereits ein Konto erstellt. Melden Sie sich mit diesem Konto an.",
     "email_password_mismatch": "E-Mail oder Passwort falsch.", "email_taken": "Mit dieser E-Mail existiert bereits ein Konto.",

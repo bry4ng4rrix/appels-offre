@@ -188,7 +188,8 @@
     "c3Texte": "La misma oferta, abierta de nuevo el mismo día, solo cuenta una vez.", "creditsTitre": "Créditos y suscripciones",
     "creditsTexte": "Buscar, filtrar y leer las fichas es gratis. Los créditos sirven para abrir los anuncios oficiales.", "plusCredits": "Después de la prueba gratuita",
     "plusCreditsTexte": "Sin pago en línea: la suscripción se activa en cuanto recibimos su pago.",
-    "appel": "Inicie sesión para ver las {n} ofertas disponibles, con sus anuncios oficiales."
+    "appel": "Inicie sesión para ver las {n} ofertas disponibles, con sus anuncios oficiales.",
+    "secteursTitre": "Su sector está aquí", "secteursTexte": "Ofertas abiertas ahora mismo, por sector. Elija el suyo para ver sus ofertas.", "nOffres": "{n} ofertas abiertas", "avantagesTitre": "No vuelva a perder una fecha límite", "avantagesTexte": "Una cuenta gratuita le da lo que esta página no muestra.", "avantage1": "La lista completa de ofertas, con filtros: sector, país, tipo y fecha límite.", "avantage2": "Sugerencias según su perfil, con su grado de coincidencia.", "avantage3": "Un email de resumen, los días que usted elija.", "avantage4": "El resumen de cada oferta en su idioma.", "avantage5": "14 días de prueba: anuncios oficiales ilimitados.", "emailSujet": "3 nuevas ofertas coinciden con su perfil", "emailExemple": "Ejemplo de email de resumen", "secteurs": {"construction": "Construcción", "education": "Educación", "finance": "Finanzas", "energie": "Energía", "sante": "Salud", "informatique": "Informática", "eau": "Agua", "transport": "Transporte"}
   },
   "allauth": { "appareil_deja_utilise": "Ya se ha creado una cuenta desde este dispositivo. Inicie sesión con esa cuenta.",
     "email_password_mismatch": "Correo o contraseña incorrectos.", "email_taken": "Ya existe una cuenta con este correo.",

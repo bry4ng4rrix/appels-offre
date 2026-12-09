@@ -558,7 +558,29 @@
     "creditsTexte": "Searching, filtering and reading pages is free. Credits are used to open official notices.",
     "plusCredits": "After the free trial",
     "plusCreditsTexte": "No online payment: the subscription is activated as soon as your payment is received.",
-    "appel": "Sign in to see the {n} available opportunities, with their official notices."
+    "appel": "Sign in to see the {n} available opportunities, with their official notices.",
+    "secteursTitre": "Your field is here",
+    "secteursTexte": "Offers open right now, by sector. Pick yours to see its offers.",
+    "nOffres": "{n} open offers",
+    "avantagesTitre": "Never miss a deadline again",
+    "avantagesTexte": "A free account gives you what this page doesn't show.",
+    "avantage1": "The full list of offers, with filters: sector, country, type and deadline.",
+    "avantage2": "Suggestions based on your profile, with their match score.",
+    "avantage3": "A summary email, on the days you choose.",
+    "avantage4": "A summary of every offer in your language.",
+    "avantage5": "14-day trial: unlimited official notices.",
+    "emailSujet": "3 new offers match your profile",
+    "emailExemple": "Example of a summary email",
+    "secteurs": {
+      "construction": "Construction",
+      "education": "Education",
+      "finance": "Finance",
+      "energie": "Energy",
+      "sante": "Health",
+      "informatique": "IT",
+      "eau": "Water",
+      "transport": "Transport"
+    }
   },
   "adminAbo": {
     "payeVia": "paid online ({moyen})",

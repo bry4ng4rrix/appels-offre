@@ -188,7 +188,8 @@
     "c3Texte": "La stessa offerta, riaperta lo stesso giorno, conta una sola volta.", "creditsTitre": "Crediti e abbonamenti",
     "creditsTexte": "Cercare, filtrare e leggere le schede è gratuito. I crediti servono ad aprire i bandi ufficiali.", "plusCredits": "Dopo la prova gratuita",
     "plusCreditsTexte": "Nessun pagamento online: l'abbonamento viene attivato appena riceviamo il pagamento.",
-    "appel": "Accedi per vedere le {n} offerte disponibili, con i loro bandi ufficiali."
+    "appel": "Accedi per vedere le {n} offerte disponibili, con i loro bandi ufficiali.",
+    "secteursTitre": "Il tuo settore c'è", "secteursTexte": "Offerte aperte in questo momento, per settore. Scegli il tuo per vederne le offerte.", "nOffres": "{n} offerte aperte", "avantagesTitre": "Non perdere più una scadenza", "avantagesTexte": "Un account gratuito ti dà ciò che questa pagina non mostra.", "avantage1": "L'elenco completo delle offerte, con i filtri: settore, paese, tipo e scadenza.", "avantage2": "Suggerimenti in base al tuo profilo, con il grado di corrispondenza.", "avantage3": "Un'email di riepilogo, nei giorni che scegli tu.", "avantage4": "Il riassunto di ogni offerta nella tua lingua.", "avantage5": "14 giorni di prova: annunci ufficiali illimitati.", "emailSujet": "3 nuove offerte corrispondono al tuo profilo", "emailExemple": "Esempio di email di riepilogo", "secteurs": {"construction": "Edilizia", "education": "Istruzione", "finance": "Finanza", "energie": "Energia", "sante": "Sanità", "informatique": "Informatica", "eau": "Acqua", "transport": "Trasporti"}
   },
   "allauth": { "appareil_deja_utilise": "Da questo dispositivo è già stato creato un account. Accedi con quell'account.",
     "email_password_mismatch": "Email o password errati.", "email_taken": "Esiste già un account con questa email.",

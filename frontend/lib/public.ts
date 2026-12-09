@@ -23,7 +23,13 @@ type OffrePublique = {
   lien_etat: string | null
 }
 
-export type Statistiques = { retenues: number; ouvertes: number; urgentes: number; par_nature: Record<string, number> }
+export type Statistiques = {
+  retenues: number
+  ouvertes: number
+  urgentes: number
+  par_nature: Record<string, number>
+  par_secteur?: Record<string, number>
+}
 
 function etat(jours: number | null): EtatEcheance {
   if (jours === null) return "inconnue"
