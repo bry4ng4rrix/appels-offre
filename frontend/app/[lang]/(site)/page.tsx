@@ -28,6 +28,12 @@ export default function Accueil() {
       <Suspense fallback={<Skeleton className="h-[34rem] w-full rounded-[30px]" />}>
         <Hero />
       </Suspense>
+      <Suspense fallback={<Skeleton className="h-[24rem] w-full rounded-[30px]" />}>
+        <Secteurs />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Avantages />
+      </Suspense>
       <Suspense fallback={<Skeleton className="h-[40rem] w-full rounded-[30px]" />}>
         <Urgentes />
       </Suspense>
@@ -127,17 +133,7 @@ async function Urgentes() {
       </div>
       <div className="mt-6">
         {urgentes.length ? (
-          <GrilleOffres
-            offres={urgentes}
-            encarts={{
-              3: <Secteurs key="secteurs" />,
-              6: (
-                <Suspense key="avantages" fallback={null}>
-                  <Avantages />
-                </Suspense>
-              ),
-            }}
-          />
+          <GrilleOffres offres={urgentes} />
         ) : (
           <p className="rounded-[22px] bg-card p-10 text-center text-muted-foreground">{d.vitrine.aucuneUrgente}</p>
         )}
@@ -146,31 +142,31 @@ async function Urgentes() {
   )
 }
 
-/** Encart entre les offres : un secteur par scene animee, avec ses offres ouvertes. */
+/** Un secteur par scene animee, avec ses offres ouvertes. */
 async function Secteurs() {
   const [{ stats }, d] = await Promise.all([vitrine(), dico()])
   const { entier } = formateurs(d.locale)
   return (
-    <section id="secteurs" className="col-span-full scroll-mt-24 rounded-[22px] verre-carte p-4 sm:p-6">
-      <h3 className="text-lg font-medium">{d.vitrine.secteursTitre}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{d.vitrine.secteursTexte}</p>
-      <div className="mt-4">
+    <Panneau>
+      <h2 className="text-xl font-medium sm:text-[1.4rem]">{d.vitrine.secteursTitre}</h2>
+      <p className="mt-1.5 text-sm text-muted-foreground">{d.vitrine.secteursTexte}</p>
+      <div className="mt-5">
         <ScenesSecteurs noms={d.vitrine.secteurs} nombre={(code) => f(d.vitrine.nOffres, { n: entier(stats.par_secteur?.[code] ?? 0) })} />
       </div>
-    </section>
+    </Panneau>
   )
 }
 
-/** Encart entre les offres, pour les visiteurs : ce qu'un compte gratuit ajoute. */
+/** Pour les visiteurs : ce qu'un compte gratuit ajoute. */
 async function Avantages() {
   const [m, d] = await Promise.all([moiOuRien(), dico()])
   if (m) return null
   const avantages = [d.vitrine.avantage1, d.vitrine.avantage2, d.vitrine.avantage3, d.vitrine.avantage4, d.vitrine.avantage5]
   return (
-    <section className="col-span-full grid grid-cols-1 items-center gap-6 rounded-[22px] verre-carte p-4 sm:p-6 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-10">
+    <Panneau className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,27rem)_1fr] lg:gap-10">
       <ApercuEmail libelle={d.vitrine.emailExemple} sujet={d.vitrine.emailSujet} prefixe={d.echeance.prefixe} />
       <div>
-        <h3 className="text-2xl font-light tracking-tight text-balance">{d.vitrine.avantagesTitre}</h3>
+        <h2 className="text-2xl font-light tracking-tight text-balance">{d.vitrine.avantagesTitre}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{d.vitrine.avantagesTexte}</p>
         <ul className="mt-5 grid gap-2.5 text-sm">
           {avantages.map((a) => (
@@ -184,7 +180,7 @@ async function Avantages() {
           {d.vitrine.creerGratuit}
         </BoutonLien>
       </div>
-    </section>
+    </Panneau>
   )
 }
 
