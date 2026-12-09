@@ -28,7 +28,7 @@ import {
 
 import { BoutonLien } from "@/components/app/bouton-lien"
 import { IconeSecteur } from "@/components/offres/icone-secteur"
-import CircularCarousel from "@/components/vitrine/circular-carousel"
+import DriftWall from "@/components/vitrine/drift-wall"
 import { Fond, type ImageFond } from "@/components/vitrine/fond"
 import { IllustrationConnexion } from "@/components/vitrine/illustration-connexion"
 import { Scene } from "@/components/vitrine/scene"
@@ -726,30 +726,43 @@ function Sources({ t, d, nbSources, entier }: { t: T; d: Dico; nbSources: number
 
 /* ---------- Langues ---------- */
 
-/** Les langues de l'app en carrousel de drapeaux (React Bits). La langue du lecteur ouvre la ronde. */
+/** Les langues de l'app : un mur de drapeaux qui derivent (DriftWall de React Bits, decoratif) ;
+ *  leurs noms restent pour les lecteurs d'ecran. La langue du lecteur ouvre le mur. */
 function Langues({ t, d }: { t: T; d: Dico }) {
   const actuelle = d.locale.slice(0, 2) as Langue
-  const nom = new Intl.DisplayNames(d.locale, { type: "language" })
   const debut = Math.max(LANGUES.indexOf(actuelle), 0)
-  const items = [...LANGUES.slice(debut), ...LANGUES.slice(0, debut)].map((l) => ({
-    src: `/images/drapeaux/${l}.svg`,
-    alt: NOMS[l],
-    title: NOMS[l],
-    subtitle: l === actuelle ? t.langues.actuelle : (nom.of(l) ?? NOMS[l]),
-  }))
+  const items = [...LANGUES.slice(debut), ...LANGUES.slice(0, debut)].map((l) => ({ image: `/images/drapeaux/${l}.svg`, title: NOMS[l], href: undefined }))
   return (
-    <div className="h-56 sm:h-[22rem]">
-      <CircularCarousel
-        items={items}
-        aspectRatio={4 / 3}
-        cardWidth={170}
-        gap={22}
-        cornerRadius={10}
-        speed={16}
-        captions
-        fadeColor="var(--background)"
-        ariaLabel={f(t.langues.label, { n: LANGUES.length })}
+    <div className="relative">
+      {/* Voile sombre propre a ce bloc, sous le mur et sur l'image de fond. */}
+      <div
+        aria-hidden
+        className="absolute -inset-x-6 -inset-y-10 -z-10 bg-[radial-gradient(closest-side,var(--voile)_55%,transparent)] [--voile:rgb(0_0_0/.22)] sm:-inset-x-16 sm:-inset-y-20 dark:[--voile:rgb(0_0_0/.55)]"
       />
+      <div className="h-80 sm:h-[30rem]">
+        <DriftWall
+          items={items}
+          columns={5}
+          tileWidth={144}
+          tileHeight={108}
+          gap={16}
+          radius={10}
+          speed={28}
+          dim={0.9}
+          lift={48}
+          fade={0.55}
+          overlayColor="var(--background)"
+        />
+      </div>
+      {/* Le mur est decoratif : la liste des langues reste pour les lecteurs d'ecran. */}
+      <ul className="sr-only">
+        {LANGUES.map((l) => (
+          <li key={l} lang={l}>
+            {NOMS[l]}
+            {l === actuelle && <span lang={d.locale}>, {t.langues.actuelle}</span>}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
