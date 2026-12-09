@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react"
+import { CheckIcon, InfoIcon } from "lucide-react"
 
 import type { Plan } from "@/lib/api/types"
 import { formateurs } from "@/lib/format"
@@ -6,8 +6,21 @@ import { f } from "@/lib/i18n"
 import { dico } from "@/lib/i18n/serveur"
 import { cn } from "@/lib/utils"
 
-/** Un plan en carte de tarif. Le texte vient des champs du plan (administration). */
-export async function CartePlan({ plan, vedette, action }: { plan: Plan; vedette?: boolean; action: React.ReactNode }) {
+/** Un plan en carte de tarif. Le texte vient des champs du plan (administration).
+ *  Les classes pr-* n'animent qu'a l'interieur d'une Scene (accueil) ; ailleurs, la carte est fixe. */
+export async function CartePlan({
+  plan,
+  vedette,
+  action,
+  className,
+  style,
+}: {
+  plan: Plan
+  vedette?: boolean
+  action: React.ReactNode
+  className?: string
+  style?: React.CSSProperties
+}) {
   const d = await dico()
   const { euro } = formateurs(d.locale)
   const p = d.plan
@@ -19,9 +32,15 @@ export async function CartePlan({ plan, vedette, action }: { plan: Plan; vedette
   ]
   return (
     <div
+      style={style}
       className={cn(
-        "relative flex flex-col rounded-[22px] verre-carte p-6",
-        vedette && "shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--ambre)_70%,transparent)] ring-2 ring-ambre/60",
+        "relative isolate flex flex-col overflow-hidden rounded-[24px] verre-carte p-6 transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1",
+        // Lumiere en haut de la carte, plus chaude sur la formule mise en avant.
+        "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-40 before:bg-linear-to-b before:from-foreground/[0.07] before:to-transparent",
+        vedette
+          ? "shadow-[0_24px_60px_-26px_color-mix(in_oklab,var(--ambre)_70%,transparent)] ring-2 ring-ambre/60 before:from-ambre/20 hover:shadow-[0_30px_70px_-26px_color-mix(in_oklab,var(--ambre)_85%,transparent)]"
+          : "hover:shadow-[0_28px_60px_-30px_var(--ombre)] hover:ring-1 hover:ring-ambre/30",
+        className,
       )}
     >
       <div className="flex items-center justify-between gap-3">
@@ -39,13 +58,21 @@ export async function CartePlan({ plan, vedette, action }: { plan: Plan; vedette
       </p>
       <div className="mt-6">{action}</div>
       <ul className="mt-6 grid gap-2.5 text-sm" aria-label={p.inclus}>
-        {inclus.map((l) => (
-          <li key={l} className="flex gap-2.5">
-            <CheckIcon className="mt-0.5 size-4 shrink-0 text-marque" aria-hidden />
+        {inclus.map((l, i) => (
+          <li key={l} className="pr-glisse flex gap-2.5" style={{ "--d": `${0.5 + i * 0.08}s` } as React.CSSProperties}>
+            <span className={cn("grid size-5 shrink-0 place-items-center rounded-full", vedette ? "bg-ambre text-ambre-foreground" : "bg-marque/15 text-marque")}>
+              <CheckIcon className="size-3" aria-hidden />
+            </span>
             {l}
           </li>
         ))}
       </ul>
+      {plan.par_jour && (
+        <p className="mt-auto flex gap-2 pt-5 text-xs text-muted-foreground">
+          <InfoIcon className="mt-px size-3.5 shrink-0" aria-hidden />
+          {p.nonReportes}
+        </p>
+      )}
     </div>
   )
 }

@@ -367,7 +367,8 @@
     "demandeEnvoyee": "Request sent.",
     "choisirCe": "Choose this plan",
     "emails": "Alert email {n} day(s) a week",
-    "emailsTous": "Alert email every day"
+    "emailsTous": "Alert email every day",
+    "nonReportes": "Unused daily credits do not carry over."
   },
   "carteMonde": {
     "titre": "{n} open opportunities in {lieux} places",
@@ -580,6 +581,68 @@
       "informatique": "IT",
       "eau": "Water",
       "transport": "Transport"
+    },
+    "faq": {
+      "titre": "Frequently asked questions",
+      "texte": "What to know before you start, from how offers are collected to credits.",
+      "recherche": "Search a question",
+      "effacer": "Clear search",
+      "toutes": "All",
+      "aucune": "No question contains “{q}”.",
+      "resultats": "{n} question(s)",
+      "categories": {
+        "general": "General",
+        "compte": "Account and alerts",
+        "credits": "Credits and plans"
+      },
+      "qLangues": "Is the site available in my language?",
+      "rLangues": "Yes, in {n} languages, chosen from the Language menu. The AI writes each offer's summary in the language you read, whatever language the notice is in.",
+      "qEmail": "How do I get new offers by email?",
+      "rEmail": "In your profile, turn on alerts and choose your sending days. Around 7 am (Madagascar time), an email gathers the new offers that match your profile and the deadlines of the notices you opened. The number of days depends on your plan.",
+      "qCredit": "How much does opening an official notice cost?",
+      "rCredit": "One credit, deducted when you click “View the official notice”. Reopening the same offer on the same day is free, and nothing is deducted during the 14-day trial. Searching, filtering and reading the summaries stays free.",
+      "qJour": "Daily credits or a credit pack: what's the difference?",
+      "rJour": "Daily plans give their credits back every day, for their duration; unused credits do not carry over to the next day. A pack keeps with no end date, until used up. If you have both, daily credits are used first.",
+      "qPayer": "How do I activate a plan?",
+      "rPayerEnLigne": "On the Subscription page, choose a plan and pay online (MVola, Orange Money, Airtel Money or Visa card), or request it and pay by bank transfer or in cash. Credits are activated as soon as the payment is confirmed.",
+      "rPayerHorsLigne": "On the Subscription page, request a plan, then pay Label Technology by bank transfer or in cash. Credits are activated as soon as the payment is confirmed.",
+      "bulleR": "One credit. Reopening the same offer on the same day is free.",
+      "enLigne": "Team online",
+      "aide": "Help centre",
+      "encore": "Still have questions?",
+      "equipe": "Our team is here to help.",
+      "ecrire": "Email the team"
+    },
+    "tarifs": {
+      "titre": "Choose the plan that matches your ambitions.",
+      "texte": "Flexible credits and plans suited to your search pace and your needs.",
+      "comparer": "Compare plans",
+      "critere": "Plan",
+      "prix": "Price",
+      "credits": "Credits",
+      "duree": "Duration",
+      "prixCredit": "Price per credit",
+      "alertes": "Alert emails",
+      "sim": {
+        "titre": "Your balance",
+        "aria": "Simulation of how credits are deducted",
+        "credits": "credits",
+        "consulter": "View the official notice",
+        "cout": "1 credit",
+        "rouvrir": "Reopen",
+        "debit": "−1 credit",
+        "deja": "Already opened today: 0 credits.",
+        "ouverte": "Notice opened: −1 credit.",
+        "vide": "No credits left: move to the next day or choose a pack.",
+        "lendemain": "Next day",
+        "jour": "Day {n}",
+        "recharge": "Your {n} daily credits are back.",
+        "garde": "A pack does not refill: it keeps until used up.",
+        "recommencer": "Start over",
+        "modeJour": "{plan}: {n} per day",
+        "modeLot": "{plan}: pack of {n}",
+        "note": "Simulation: your real balance is never changed."
+      }
     }
   },
   "promo": {

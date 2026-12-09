@@ -1,4 +1,20 @@
-import { BookOpenCheckIcon, CheckIcon, CircleCheckIcon, FlagIcon, GlobeIcon, LayersIcon, RotateCcwIcon, SparklesIcon } from "lucide-react"
+import {
+  BookOpenCheckIcon,
+  CalendarRangeIcon,
+  CheckIcon,
+  CircleCheckIcon,
+  TicketIcon,
+  FlagIcon,
+  GlobeIcon,
+  LayersIcon,
+  MailIcon,
+  MessagesSquareIcon,
+  ReceiptIcon,
+  RotateCcwIcon,
+  SparklesIcon,
+  TagIcon,
+  type LucideIcon,
+} from "lucide-react"
 import type { Metadata } from "next"
 import { Suspense } from "react"
 
@@ -11,19 +27,26 @@ import { ApercuEmail } from "@/components/vitrine/apercu-email"
 import { CarteHero } from "@/components/vitrine/carte-hero"
 import { IllustrationRappel } from "@/components/vitrine/illustration-rappel"
 import { Fond } from "@/components/vitrine/fond"
+import { Faq, type Question } from "@/components/vitrine/faq"
+import { IllustrationAide } from "@/components/vitrine/illustration-aide"
+import { Scene } from "@/components/vitrine/scene"
+import { SimulateurCredits } from "@/components/vitrine/simulateur-credits"
 import { SectionPromo } from "@/components/vitrine/promo"
 import { ScenesSecteurs } from "@/components/vitrine/scenes-secteurs"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Skeleton } from "@/components/ui/skeleton"
 import { formateurs } from "@/lib/format"
 import { f } from "@/lib/i18n"
 import { dico } from "@/lib/i18n/serveur"
 import { pointsPublics, vitrine } from "@/lib/public"
-import { moiOuRien, plans } from "@/lib/session"
+import { moiOuRien, plans, reference } from "@/lib/session"
+import type { Plan } from "@/lib/api/types"
+import { LANGUES } from "@/lib/i18n/langues"
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: (await dico()).titres.accueilComplet } }
 }
+
+const apres = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties
 
 export default function Accueil() {
   return (
@@ -212,77 +235,222 @@ async function Promo() {
 }
 
 async function Questions() {
-  const [{ stats, nbSources }, d] = await Promise.all([vitrine(), dico()])
+  const [{ stats, nbSources }, ref, d] = await Promise.all([vitrine(), reference().catch(() => null), dico()])
   const { entier } = formateurs(d.locale)
-  const faq = [
-    { q: d.vitrine.q1, r: f(d.vitrine.r1, { sources: nbSources, total: entier(stats.retenues) }) },
-    { q: d.vitrine.q2, r: d.vitrine.r2 },
-    { q: d.vitrine.q3, r: d.vitrine.r3 },
+  const t = d.vitrine.faq
+  const questions: Question[] = [
+    { cat: "general", q: d.vitrine.q1, r: f(d.vitrine.r1, { sources: nbSources, total: entier(stats.retenues) }) },
+    { cat: "general", q: d.vitrine.q2, r: d.vitrine.r2 },
+    { cat: "general", q: t.qLangues, r: f(t.rLangues, { n: LANGUES.length }) },
+    { cat: "compte", q: d.vitrine.q3, r: d.vitrine.r3 },
+    { cat: "compte", q: t.qEmail, r: t.rEmail },
+    { cat: "credits", q: t.qCredit, r: t.rCredit },
+    { cat: "credits", q: t.qJour, r: t.rJour },
+    { cat: "credits", q: t.qPayer, r: ref?.paiement_en_ligne ? t.rPayerEnLigne : t.rPayerHorsLigne },
   ]
   return (
-    <Panneau className="relative isolate overflow-clip grid gap-6 lg:grid-cols-[18rem_1fr]">
+    <Panneau className="relative isolate overflow-clip">
       <Fond image="faq" />
-      <div id="questions" className="scroll-mt-24">
-        <h2 className="text-xl font-medium sm:text-[1.4rem]">{d.vitrine.faqTitre}</h2>
-        <p className="mt-1.5 text-sm text-muted-foreground">{d.vitrine.faqTexte}</p>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
+        <div id="questions" className="min-w-0 scroll-mt-24">
+          <h2 className="text-2xl font-light tracking-tight text-balance sm:text-3xl">{t.titre}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.texte}</p>
+          <IllustrationAide t={t} question={t.qCredit} />
+        </div>
+        <Faq questions={questions} t={t} />
       </div>
-      <Accordion defaultValue={[faq[0].q]} className="grid gap-2">
-        {faq.map((f) => (
-          <AccordionItem key={f.q} value={f.q} className="rounded-[22px] border-0 verre-carte px-5 ">
-            <AccordionTrigger className="text-base font-normal hover:no-underline">{f.q}</AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">{f.r}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[22px] verre-carte p-5 sm:p-6">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ambre text-ambre-foreground">
+            <MessagesSquareIcon className="size-5" aria-hidden />
+          </span>
+          <div className="min-w-0">
+            <p className="font-medium">{t.encore}</p>
+            <p className="text-sm text-muted-foreground">{t.equipe}</p>
+          </div>
+        </div>
+        <a
+          href="mailto:contact@labeltechnology.mg"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-[background-color,scale] hover:bg-primary/90 active:scale-95 max-sm:w-full max-sm:justify-center"
+        >
+          <MailIcon className="size-4" aria-hidden />
+          {t.ecrire}
+          <span className="sr-only">: contact@labeltechnology.mg</span>
+        </a>
+      </div>
     </Panneau>
   )
 }
 
 async function Credits() {
-  const [liste, d] = await Promise.all([plans(), dico()])
+  const [liste, ref, d] = await Promise.all([plans(), reference().catch(() => null), dico()])
+  const { euro } = formateurs(d.locale)
+  const tt = d.vitrine.tarifs
   const etapes = [
     { icone: BookOpenCheckIcon, titre: d.vitrine.c1Titre, texte: d.vitrine.c1Texte },
     { icone: CircleCheckIcon, titre: d.vitrine.c2Titre, texte: d.vitrine.c2Texte },
     { icone: RotateCcwIcon, titre: d.vitrine.c3Titre, texte: d.vitrine.c3Texte },
   ]
+  // Le simulateur reprend les vraies formules : la premiere au jour et le premier lot.
+  const auJour = liste.find((p) => p.par_jour)
+  const lot = liste.find((p) => !p.par_jour)
+  const formules = {
+    ...(auJour && { jour: { plan: auJour.nom, n: auJour.credits } }),
+    ...(lot && { lot: { plan: lot.nom, n: lot.credits } }),
+  }
+  const s = d.promo.sources
+  const offres = (["o1", "o2", "o3"] as const).map((cle, i) => {
+    const secteur = (["construction", "energie", "informatique"] as const)[i]
+    return { titre: s[cle], secteur, libelle: d.vitrine.secteurs[secteur] }
+  })
+  const p = d.plan
+  const lignes: { icone: LucideIcon; nom: string; valeur: (x: Plan) => string }[] = [
+    { icone: TagIcon, nom: tt.prix, valeur: (x) => `${euro(x.prix)} ${x.par_jour && x.duree_jours ? f(p.parDuree, { j: x.duree_jours }) : p.uneFois}` },
+    { icone: TicketIcon, nom: tt.credits, valeur: (x) => f(x.par_jour ? p.parJour : p.enReserve, { n: x.credits }) },
+    { icone: CalendarRangeIcon, nom: tt.duree, valeur: (x) => (x.duree_jours ? f(p.pendant, { j: x.duree_jours }) : p.sansLimite) },
+    { icone: ReceiptIcon, nom: tt.prixCredit, valeur: (x) => euro(x.prix_credit) },
+    {
+      icone: MailIcon,
+      nom: tt.alertes,
+      valeur: (x) => (x.alertes_par_semaine ? (x.alertes_par_semaine === 7 ? p.emailsTous : f(p.emails, { n: x.alertes_par_semaine })) : "—"),
+    },
+  ]
   return (
     <Panneau className="relative isolate overflow-clip">
       <Fond image="pricing" />
-      <h2 className="text-xl font-medium sm:text-[1.4rem]">{d.vitrine.creditsTitre}</h2>
-      <p className="mt-1.5 text-sm text-muted-foreground">
-        {d.vitrine.creditsTexte}
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
+        <TicketIcon className="size-3.5" aria-hidden /> {d.vitrine.creditsTitre}
+      </span>
+      <h2 className="mt-4 max-w-2xl text-2xl leading-tight font-light tracking-tight text-balance sm:text-3xl">{tt.titre}</h2>
+      <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
+        {tt.texte} {d.vitrine.creditsTexte}
       </p>
-      <div className="mt-6 grid gap-3 md:grid-cols-3">
-        {etapes.map(({ icone: Icone, titre, texte }) => (
-          <div key={titre} className="rounded-[22px] verre-carte p-5 ">
-            <span className="grid size-10 place-items-center rounded-full bg-ambre text-ambre-foreground">
-              <Icone className="size-5" />
-            </span>
-            <h3 className="mt-4 font-medium">{titre}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{texte}</p>
+
+      <Scene className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-10">
+        {Object.keys(formules).length > 0 && (
+          <div className="pr-monte relative isolate min-w-0" style={apres(0.1)}>
+            <span className="halo top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 sm:size-[34rem] [--halo:color-mix(in_oklab,var(--marque)_28%,transparent)]" />
+            <SimulateurCredits t={tt.sim} exemple={d.promo.exemple} offres={offres} formules={formules} />
           </div>
-        ))}
-      </div>
+        )}
+        <ol className="grid gap-3">
+          {etapes.map(({ icone: Icone, titre, texte }, i) => (
+            <li key={titre} className="pr-glisse flex gap-4 rounded-[22px] verre-carte p-4" style={apres(0.3 + i * 0.12)}>
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ambre text-ambre-foreground">
+                <Icone className="size-5" aria-hidden />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-medium">{titre}</span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">{texte}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </Scene>
+
       {liste.length > 0 && (
         <>
-          <h3 className="mt-10 text-lg font-medium">{d.vitrine.plusCredits}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{d.vitrine.plusCreditsTexte}</p>
-          <div className="relative isolate mt-5 grid gap-4 md:grid-cols-3">
+          <h3 className="mt-12 text-lg font-medium">{d.vitrine.plusCredits}</h3>
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+            {ref?.paiement_en_ligne ? (
+              <>
+                {d.abonnement.paiementEnLigne}{" "}
+                <a className="font-medium text-foreground underline-offset-4 hover:underline" href="mailto:contact@labeltechnology.mg">
+                  contact@labeltechnology.mg
+                </a>
+                . {d.abonnement.paiementApres}
+              </>
+            ) : (
+              d.vitrine.plusCreditsTexte
+            )}
+          </p>
+          <Scene className="relative isolate mt-6 grid gap-4 md:grid-cols-3">
             {/* Lumiere derriere la formule mise en avant (la deuxieme) */}
             <span className="halo top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 sm:size-[36rem] [--halo:color-mix(in_oklab,var(--ambre)_30%,transparent)]" />
-            {liste.map((p, i) => (
+            {liste.map((x, i) => (
               <CartePlan
-                key={p.id}
-                plan={p}
+                key={x.id}
+                plan={x}
                 vedette={i === 1}
+                className="pr-monte"
+                style={apres(0.1 + i * 0.12)}
                 action={
-                  <BoutonLien href="/abonnement" variant={i === 1 ? "default" : "secondary"} size="lg" className="h-11 w-full">
+                  <BoutonLien
+                    href="/abonnement"
+                    variant={i === 1 ? "default" : "secondary"}
+                    size="lg"
+                    className="h-11 w-full transition-[background-color,scale] active:scale-[0.98]"
+                  >
                     {d.plan.choisirCe}
                   </BoutonLien>
                 }
               />
             ))}
-          </div>
+          </Scene>
+
+          {liste.length > 1 && (
+            <>
+              <h3 className="mt-12 text-lg font-medium">{tt.comparer}</h3>
+              {/* Sur mobile, un critere par carte : rien a faire defiler de cote. */}
+              <div className="mt-4 grid gap-3 md:hidden">
+                {lignes.map(({ icone: Icone, nom, valeur }) => (
+                  <div key={nom} className="rounded-[22px] verre-carte p-4">
+                    <p className="flex items-center gap-2 text-sm font-medium">
+                      <Icone className="size-4 shrink-0 text-lointaine" aria-hidden />
+                      {nom}
+                    </p>
+                    <dl className="mt-3 grid gap-2 text-sm">
+                      {liste.map((x, i) => (
+                        <div key={x.id} className="flex items-baseline justify-between gap-3">
+                          <dt className="flex items-center gap-1.5 text-muted-foreground">
+                            {i === 1 && <span className="size-1.5 shrink-0 rounded-full bg-ambre" aria-hidden />}
+                            {x.nom}
+                          </dt>
+                          <dd className="text-end">{valeur(x)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 hidden overflow-x-auto rounded-[22px] verre-carte md:block">
+                <table className="w-full min-w-[36rem] text-sm">
+                  <thead>
+                    <tr className="border-b">
+                      <th scope="col" className="sticky start-0 bg-popover/95 px-4 py-3 text-start font-medium text-muted-foreground">
+                        {tt.critere}
+                      </th>
+                      {liste.map((x, i) => (
+                        <th key={x.id} scope="col" className={`px-4 py-3 text-start font-medium ${i === 1 ? "bg-ambre/10" : ""}`}>
+                          <span className="flex flex-wrap items-center gap-2">
+                            {x.nom}
+                            {i === 1 && <span className="rounded-full bg-ambre px-2 py-0.5 text-[0.7rem] text-ambre-foreground">{p.recommande}</span>}
+                          </span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {lignes.map(({ icone: Icone, nom, valeur }) => (
+                      <tr key={nom} className="border-b last:border-0">
+                        <th scope="row" className="sticky start-0 bg-popover/95 px-4 py-3 text-start font-normal text-muted-foreground">
+                          <span className="flex items-center gap-2">
+                            <Icone className="size-4 shrink-0 text-lointaine" aria-hidden />
+                            {nom}
+                          </span>
+                        </th>
+                        {liste.map((x, i) => (
+                          <td key={x.id} className={`px-4 py-3 ${i === 1 ? "bg-ambre/10" : ""}`}>
+                            {valeur(x)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </>
       )}
     </Panneau>

@@ -367,7 +367,8 @@
     "demandeEnvoyee": "Demande envoyée.",
     "choisirCe": "Choisir ce plan",
     "emails": "Email d'alertes {n} jour(s) par semaine",
-    "emailsTous": "Email d'alertes chaque jour"
+    "emailsTous": "Email d'alertes chaque jour",
+    "nonReportes": "Les crédits du jour non utilisés ne se reportent pas."
   },
   "carteMonde": {
     "titre": "{n} offres ouvertes dans {lieux} lieux",
@@ -580,6 +581,68 @@
       "informatique": "Informatique",
       "eau": "Eau",
       "transport": "Transport"
+    },
+    "faq": {
+      "titre": "Questions fréquentes",
+      "texte": "Ce qu'il faut savoir avant de commencer, de la collecte des offres aux crédits.",
+      "recherche": "Rechercher une question",
+      "effacer": "Effacer la recherche",
+      "toutes": "Toutes",
+      "aucune": "Aucune question ne contient « {q} ».",
+      "resultats": "{n} question(s)",
+      "categories": {
+        "general": "Généralités",
+        "compte": "Compte et alertes",
+        "credits": "Crédits et abonnements"
+      },
+      "qLangues": "Le site existe-t-il dans ma langue ?",
+      "rLangues": "Oui, en {n} langues, à choisir dans le menu Langue. Le résumé de chaque offre est rédigé par l'IA dans la langue que vous lisez, quelle que soit la langue de l'annonce.",
+      "qEmail": "Comment recevoir les nouvelles offres par email ?",
+      "rEmail": "Dans votre profil, activez les alertes et choisissez vos jours d'envoi. Vers 7 h (heure de Madagascar), un email rassemble les nouvelles offres qui correspondent à votre profil et les dates limites des annonces que vous avez ouvertes. Le nombre de jours dépend de votre formule.",
+      "qCredit": "Combien coûte l'ouverture d'une annonce officielle ?",
+      "rCredit": "Un crédit, décompté au clic sur « Consulter l'annonce officielle ». Rouvrir la même offre le même jour ne coûte rien, et rien n'est décompté pendant les 14 jours d'essai. Chercher, filtrer et lire les fiches reste gratuit.",
+      "qJour": "Crédits du jour ou lot de crédits : quelle différence ?",
+      "rJour": "Les formules au jour redonnent leurs crédits chaque jour, pendant leur durée ; les crédits non utilisés ne se reportent pas au lendemain. Un lot se garde sans date limite, jusqu'à épuisement. Si vous avez les deux, les crédits du jour servent en premier.",
+      "qPayer": "Comment activer un abonnement ?",
+      "rPayerEnLigne": "Sur la page Abonnement, choisissez un plan et payez en ligne (MVola, Orange Money, Airtel Money ou carte Visa), ou demandez-le puis réglez par virement ou en espèces. Les crédits sont activés dès que le paiement est validé.",
+      "rPayerHorsLigne": "Sur la page Abonnement, demandez un plan, puis réglez le montant à Label Technology par virement ou en espèces. Les crédits sont activés dès que le paiement est validé.",
+      "bulleR": "Un crédit. Rouvrir la même offre le même jour ne coûte rien.",
+      "enLigne": "Équipe en ligne",
+      "aide": "Centre d'aide",
+      "encore": "Vous avez encore des questions ?",
+      "equipe": "Notre équipe est là pour vous accompagner.",
+      "ecrire": "Écrire à l'équipe"
+    },
+    "tarifs": {
+      "titre": "Choisissez la formule qui accompagne vos ambitions.",
+      "texte": "Des crédits flexibles et des abonnements adaptés à votre rythme de recherche et à vos besoins.",
+      "comparer": "Comparer les formules",
+      "critere": "Formule",
+      "prix": "Prix",
+      "credits": "Crédits",
+      "duree": "Durée",
+      "prixCredit": "Prix du crédit",
+      "alertes": "Emails d'alertes",
+      "sim": {
+        "titre": "Votre solde",
+        "aria": "Simulation du décompte des crédits",
+        "credits": "crédits",
+        "consulter": "Consulter l'annonce officielle",
+        "cout": "1 crédit",
+        "rouvrir": "Rouvrir",
+        "debit": "−1 crédit",
+        "deja": "Déjà ouverte aujourd'hui : 0 crédit.",
+        "ouverte": "Annonce ouverte : −1 crédit.",
+        "vide": "Plus de crédits : passez au lendemain ou choisissez un lot.",
+        "lendemain": "Passer au lendemain",
+        "jour": "Jour {n}",
+        "recharge": "Les {n} crédits du jour sont revenus.",
+        "garde": "Le lot ne se recharge pas : il se garde jusqu'à épuisement.",
+        "recommencer": "Recommencer",
+        "modeJour": "{plan} : {n} par jour",
+        "modeLot": "{plan} : lot de {n}",
+        "note": "Simulation : votre vrai solde n'est jamais modifié."
+      }
     }
   },
   "promo": {
