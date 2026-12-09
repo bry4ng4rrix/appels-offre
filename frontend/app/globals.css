@@ -332,3 +332,29 @@ body::before {
 [data-scene="joue"] .pr-n { animation-name: pr-compte; animation-duration: 1.4s; }
 [data-scene="joue"] .pr-bascule { animation-name: pr-bascule; animation-duration: .35s; }
 [data-scene="joue"] .pr-defile { animation-name: pr-defile; animation-duration: 4.2s; animation-delay: 0s; }
+
+/* Illustration de connexion (components/vitrine/illustration-connexion.tsx) : un cycle de 7 s.
+   L'etat de repos de chaque element est la connexion reussie (dessin complet). */
+@keyframes cx-ecrit { 0%, 9% { transform: scaleX(0); opacity: 1; } 21%, 92% { transform: scaleX(1); opacity: 1; } 97%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes cx-point { 0%, 29% { transform: scale(0); opacity: 0; } 31%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes cx-curseur {
+  0% { transform: translate(160px, 78px); opacity: 0; }
+  5% { transform: translate(160px, 78px); opacity: 1; }
+  10%, 22% { transform: translate(138px, 66px); }
+  28%, 41% { transform: translate(140px, 87px); }
+  47%, 92% { transform: translate(112px, 109px); opacity: 1; }
+  97%, 100% { transform: translate(112px, 109px); opacity: 0; }
+}
+@keyframes cx-clic { 0%, 48%, 54%, 100% { transform: none; } 51% { transform: scale(.94); } }
+@keyframes cx-succes { 0%, 54% { transform: scale(0); } 58% { transform: scale(1.15); } 61%, 92% { transform: scale(1); } 97%, 100% { transform: scale(0); } }
+@keyframes cx-cadenas { 0%, 55% { transform: none; } 59%, 92% { transform: translateY(-3px); } 97%, 100% { transform: none; } }
+@keyframes cx-carte { 0%, 61% { transform: translateY(8px); opacity: 0; } 66%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes cx-pointe { 0%, 44%, 56%, 100% { transform: none; } 50% { transform: rotate(-7deg); } }
+.cx-ecrit { transform-box: fill-box; transform-origin: left; animation: cx-ecrit 7s ease-in-out infinite; }
+.cx-point { transform-box: fill-box; transform-origin: center; animation: cx-point 7s ease-out infinite; }
+.cx-curseur { transform: translate(112px, 109px); animation: cx-curseur 7s ease-in-out infinite; }
+.cx-clic { transform-box: fill-box; transform-origin: center; animation: cx-clic 7s ease-in-out infinite; }
+.cx-succes { transform-box: fill-box; transform-origin: center; animation: cx-succes 7s ease-out infinite; }
+.cx-cadenas { transform: translateY(-3px); animation: cx-cadenas 7s ease-in-out infinite; }
+.cx-carte { animation: cx-carte 7s ease-out infinite; }
+.cx-pointe { transform-origin: 208px 110px; animation: cx-pointe 7s ease-in-out infinite; }

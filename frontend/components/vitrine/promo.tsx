@@ -27,6 +27,7 @@ import {
 
 import { BoutonLien } from "@/components/app/bouton-lien"
 import { IconeSecteur } from "@/components/offres/icone-secteur"
+import { IllustrationConnexion } from "@/components/vitrine/illustration-connexion"
 import { Scene } from "@/components/vitrine/scene"
 import { f, type Dico } from "@/lib/i18n"
 
@@ -786,37 +787,40 @@ function Donnees({ t, d }: { t: T; d: Dico }) {
 
 function AppelFinal({ t, d, ouvertes, entier }: { t: T; d: Dico; ouvertes: number; entier: (n: number) => string }) {
   return (
-    <div className="relative isolate mt-2 overflow-hidden rounded-[26px] bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-14 lg:px-14">
+    <div className="relative isolate mt-2 grid items-center gap-8 overflow-hidden rounded-[26px] bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:px-14">
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(45%_70%_at_100%_0%,color-mix(in_oklab,var(--ambre)_32%,transparent),transparent),radial-gradient(40%_80%_at_0%_100%,color-mix(in_oklab,var(--marque)_30%,transparent),transparent)]"
       />
-      <h3 className="max-w-2xl text-3xl leading-tight font-light tracking-tight text-balance sm:text-4xl">{t.cta.titre}</h3>
-      <p className="mt-4 max-w-xl leading-relaxed opacity-80">{t.cta.texte}</p>
-      <div className="mt-8 flex flex-wrap gap-3 max-sm:*:grow">
-        <BoutonLien
-          href="/inscription"
-          size="lg"
-          className="h-auto min-h-12 max-w-full bg-ambre px-6 py-3 text-base whitespace-normal text-ambre-foreground hover:bg-ambre/90"
-        >
-          {t.cta.creer}
-        </BoutonLien>
-        <BoutonLien
-          href="/carte"
-          variant="ghost"
-          size="lg"
-          className="h-auto min-h-12 max-w-full px-6 py-3 text-base whitespace-normal text-primary-foreground ring-1 ring-current/30 hover:bg-current/10 hover:text-primary-foreground"
-        >
-          {t.cta.decouvrir}
-        </BoutonLien>
+      <div className="min-w-0">
+        <h3 className="max-w-2xl text-3xl leading-tight font-light tracking-tight text-balance sm:text-4xl">{t.cta.titre}</h3>
+        <p className="mt-4 max-w-xl leading-relaxed opacity-80">{t.cta.texte}</p>
+        <div className="mt-8 flex flex-wrap gap-3 max-sm:*:grow">
+          <BoutonLien
+            href="/inscription"
+            size="lg"
+            className="h-auto min-h-12 max-w-full bg-ambre px-6 py-3 text-base whitespace-normal text-ambre-foreground hover:bg-ambre/90"
+          >
+            {t.cta.creer}
+          </BoutonLien>
+          <BoutonLien
+            href="/carte"
+            variant="ghost"
+            size="lg"
+            className="h-auto min-h-12 max-w-full px-6 py-3 text-base whitespace-normal text-primary-foreground ring-1 ring-current/30 hover:bg-current/10 hover:text-primary-foreground"
+          >
+            {t.cta.decouvrir}
+          </BoutonLien>
+        </div>
+        <div className="mt-6 grid gap-1 text-sm opacity-80">
+          <p className="flex gap-2">
+            <GiftIcon className="mt-0.5 size-4 shrink-0 text-ambre" aria-hidden />
+            {d.vitrine.c1Titre}. {d.vitrine.c1Texte}
+          </p>
+          {ouvertes > 0 && <p className="pl-6">{f(t.cta.ouvertes, { n: entier(ouvertes) })}</p>}
+        </div>
       </div>
-      <div className="mt-6 grid gap-1 text-sm opacity-80">
-        <p className="flex gap-2">
-          <GiftIcon className="mt-0.5 size-4 shrink-0 text-ambre" aria-hidden />
-          {d.vitrine.c1Titre}. {d.vitrine.c1Texte}
-        </p>
-        {ouvertes > 0 && <p className="pl-6">{f(t.cta.ouvertes, { n: entier(ouvertes) })}</p>}
-      </div>
+      <IllustrationConnexion className="hidden h-auto w-full md:block" />
     </div>
   )
 }
