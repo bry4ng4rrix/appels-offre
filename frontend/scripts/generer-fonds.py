@@ -251,6 +251,8 @@ if __name__ == "__main__":
             source = Path(dossier) / f"{nom}.svg"
             source.write_text(motif())
             cible = SORTIE / f"{nom}-bg.webp"
-            subprocess.run(["magick", str(source), "-resize", "1280x800", "-quality", "68",
+            subprocess.run(["magick", str(source), "-resize", "1280x800",
+                            # Un peu flou et assombri : le fond reste derriere le contenu.
+                            "-blur", "0x3", "-evaluate", "multiply", "0.75", "-quality", "68",
                             "-alpha", "off", "-define", "webp:use-sharp-yuv=true", "-define", "webp:method=6", str(cible)], check=True)
             print(f"{cible.name}: {cible.stat().st_size // 1024} Ko")
