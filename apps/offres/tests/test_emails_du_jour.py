@@ -76,9 +76,10 @@ class EmailDuJour(TestCase):
         Abonnement.objects.filter(pk=abo.pk).update(fin=self.lundi + timedelta(days=1))
         self.assertEqual(alertes.envoyer_du_jour(a(self.lundi))["emails"], 1)
         corps = mail.outbox[0].body
-        self.assertIn("ferme(nt) bientôt", corps)
-        self.assertIn("Votre plan « Court » se termine", corps)
-        self.assertNotIn("correspondent à votre profil", corps)
+        self.assertIn("annonce que vous avez consultée arrive à échéance", corps)
+        self.assertIn("Votre abonnement « Court » arrive à échéance", corps)
+        self.assertNotIn("OFFRES SÉLECTIONNÉES", corps)
+        self.assertEqual(mail.outbox[0].subject, "[Label Collectes] Une annonce que vous avez consultée sera bientôt clôturée")
         self.assertEqual(Notification.objects.get().statut, Notification.EN_ATTENTE)
         # Rappels faits une fois : le lendemain, rien de neuf.
         self.assertEqual(alertes.envoyer_du_jour(a(self.mardi))["emails"], 0)

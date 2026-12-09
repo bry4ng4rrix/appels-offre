@@ -9,6 +9,7 @@ from functools import wraps
 
 from allauth.account.adapter import DefaultAccountAdapter
 from allauth.core import context
+from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
 from django.core.exceptions import PermissionDenied
 
@@ -38,7 +39,7 @@ class CompteAdapter(DefaultAccountAdapter):
         requete = context.request
         msg = self.render_mail(template_prefix, email, {
             "request": requete, "email": email,
-            "current_site": get_current_site(requete), **ctx})
+            "current_site": get_current_site(requete), "site_url": settings.FRONTEND_URL, **ctx})
         mailer, expediteur, _ = NotificationService.configuration()
         msg.from_email = expediteur
         mailer.send_messages([msg])

@@ -1,0 +1,13 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}{% autoescape off %}Nous vous remercions de votre inscription sur Label Collectes, la plateforme de veille des appels d'offres et des offres d'emploi.
+
+Afin d'activer votre compte, nous vous prions de bien vouloir confirmer votre adresse email ({{ email }}) en cliquant sur le lien ci-dessous :
+
+{{ activate_url }}
+
+Ce lien reste valable pendant 3 jours. Une fois votre adresse confirmée, vous pourrez :
+- consulter les appels d'offres et les offres d'emploi publiés dans le monde entier ;
+- recevoir par email les offres qui correspondent à votre profil ;
+- être prévenu(e) avant la clôture des annonces qui vous intéressent.
+
+Si vous n'êtes pas à l'origine de cette inscription, il vous suffit d'ignorer ce message : aucun compte ne sera activé sans votre confirmation.{% endautoescape %}{% endblock content %}

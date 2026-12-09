@@ -1,0 +1,10 @@
+{% autoescape off %}{% if user.first_name %}Bonjour {{ user.first_name }},{% else %}Bonjour,{% endif %}
+
+{% block content %}{% endblock content %}
+
+Nous restons à votre disposition pour toute question.
+
+Bien cordialement,
+L'équipe Label Collectes
+{{ site_url }}
+{% endautoescape %}

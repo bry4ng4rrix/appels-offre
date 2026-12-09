@@ -1,0 +1,8 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}{% autoescape off %}Une demande de réinitialisation du mot de passe a été effectuée sur Label Collectes pour l'adresse {{ email }}. Cependant, aucun compte n'est enregistré avec cette adresse.
+
+Si vous êtes à l'origine de cette demande, il est possible que vous vous soyez inscrit(e) avec une autre adresse email. Vous pouvez également créer un compte en suivant ce lien :
+
+{{ signup_url }}
+
+Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer ce message en toute sécurité.{% endautoescape %}{% endblock content %}

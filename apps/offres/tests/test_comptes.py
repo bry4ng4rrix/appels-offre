@@ -50,6 +50,8 @@ class Inscription(TestCase):
         self.assertFalse(User.objects.get(email="direct@exemple.org").is_staff)
         connexion = {"email": "direct@exemple.org", "password": MDP}
         self.assertEqual(poster_json(self.client, f"{APP}/auth/login", connexion).status_code, 401)
+        self.assertEqual(mail.outbox[0].subject, "[Label Collectes] Confirmez votre adresse email")
+        self.assertIn("Nous vous remercions de votre inscription", mail.outbox[0].body)
         adresse = lien(mail.outbox[0])
         self.assertTrue(adresse.startswith(f"{settings.FRONTEND_URL}/verifier-email?cle="), adresse)
         cle = parse_qs(urlparse(adresse).query)["cle"][0]
@@ -96,6 +98,7 @@ class Connexion(TestCase):
         poster_json(self.client, f"{APP}/auth/password/request", {"email": "membre@exemple.org"})
         self.assertEqual(len(mail.outbox), 1)
         # Le lien de l'email mene a la page du frontend, qui renvoie la cle a l'API.
+        self.assertEqual(mail.outbox[0].subject, "[Label Collectes] Réinitialisation de votre mot de passe")
         adresse = lien(mail.outbox[0])
         self.assertTrue(adresse.startswith(f"{settings.FRONTEND_URL}/mot-de-passe-oublie/nouveau?cle="), adresse)
         cle = parse_qs(urlparse(adresse).query)["cle"][0]

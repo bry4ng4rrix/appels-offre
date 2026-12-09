@@ -92,10 +92,20 @@ def _lien(chemin: str) -> str:
     return f"{settings.FRONTEND_URL}{chemin}"
 
 
-def _offre(o) -> list[str]:
+def _nombre(n: int, singulier: str, pluriel: str) -> str:
+    return f"{n} {singulier if n == 1 else pluriel}"
+
+
+def _offre(o, rang: int, score=None) -> list[str]:
     echeance = o.date_limite.strftime("%d/%m/%Y") if o.date_limite else "non précisée"
-    return [o.titre, f"{o.organisation or '-'} — {o.pays or '-'} — clôture : {echeance}",
-            _lien(f"/offres/{quote(o.pk, safe='/')}")]
+    lignes = [f"{rang}. {o.titre}",
+              f"   Organisme : {o.organisation or 'non précisé'}",
+              f"   Pays : {o.pays or 'non précisé'}",
+              f"   Date de clôture : {echeance}"]
+    if score is not None:
+        lignes.append(f"   Correspondance avec votre profil : {score} %")
+    lien = _lien(f"/offres/{quote(o.pk, safe='/')}")
+    return lignes + [f"   Consulter l'offre : {lien}", ""]
 
 
 def contenu(user, prefs, jour):
@@ -108,10 +118,11 @@ def contenu(user, prefs, jour):
                               user=user)
                       .select_related("offre").order_by("-score")[:OFFRES_PAR_EMAIL])
         if notifs:
-            lignes = [f"{len(notifs)} nouvelle(s) offre(s) correspondent à votre profil :", ""]
-            for n in notifs:
-                titre, detail, lien = _offre(n.offre)
-                lignes += [f"[{n.score} %] {titre}", detail, lien, ""]
+            lignes = ["OFFRES SÉLECTIONNÉES POUR VOUS", "",
+                      f"Nous avons trouvé {_nombre(len(notifs), 'nouvelle offre qui correspond', 'nouvelles offres qui correspondent')} "
+                      f"à votre profil{', de la plus pertinente à la moins pertinente' if len(notifs) > 1 else ''} :", ""]
+            for rang, n in enumerate(notifs, 1):
+                lignes += _offre(n.offre, rang, n.score)
             sections.append(lignes)
             marques["notifications"] = [n.pk for n in notifs]
     if "echeances" in prefs.alertes:
@@ -120,9 +131,12 @@ def contenu(user, prefs, jour):
                .select_related("offre").order_by("offre__date_limite"))
         offres = list({c.offre_id: c.offre for c in lot}.values())
         if offres:
-            lignes = [f"{len(offres)} annonce(s) que vous avez ouverte(s) ferme(nt) bientôt :", ""]
-            for o in offres:
-                lignes += [*_offre(o), ""]
+            lignes = ["ANNONCES BIENTÔT CLÔTURÉES", "",
+                      f"{_nombre(len(offres), 'annonce que vous avez consultée arrive', 'annonces que vous avez consultées arrivent')} "
+                      f"à échéance dans les {RAPPEL_JOURS} prochains jours. Nous vous invitons à finaliser "
+                      "votre dossier avant la date de clôture :", ""]
+            for rang, o in enumerate(offres, 1):
+                lignes += _offre(o, rang)
             sections.append(lignes)
             marques["consultations"] = [o.pk for o in offres]
     if "abonnement" in prefs.alertes:
@@ -132,28 +146,40 @@ def contenu(user, prefs, jour):
             # Deja renouvele : un autre abonnement actif va plus loin.
             relaye = any(b.pk != a.pk and (b.fin is None or b.fin > a.fin) for b in actifs)
             if fin_proche and not relaye:
-                sections.append([f"Votre plan « {a.plan.nom} » se termine le {a.fin:%d/%m/%Y}.",
-                                 f"Pour garder vos crédits, renouvelez-le : {_lien('/abonnement')}", ""])
+                sections.append(["VOTRE ABONNEMENT", "",
+                                 f"Votre abonnement « {a.plan.nom} » arrive à échéance le {a.fin:%d/%m/%Y}.",
+                                 "Pour continuer à profiter de vos crédits et de vos alertes sans interruption, "
+                                 "nous vous invitons à le renouveler dès maintenant :",
+                                 _lien("/abonnement"), ""])
                 marques["abonnement"] = a.pk
                 break
     return sections, marques
 
 
 def corps(user, sections) -> str:
-    lignes = [f"Bonjour {user.first_name or ''},".replace(" ,", ","), ""]
+    lignes = [f"Bonjour {user.first_name}," if user.first_name else "Bonjour,", "",
+              "Voici votre récapitulatif Label Collectes du jour.", ""]
     for s in sections:
         lignes += s
-    lignes.append(f"Jours d'envoi, contenu et désinscription : {_lien('/profil')}")
+    lignes += ["Nous vous souhaitons pleine réussite dans vos démarches.", "",
+               "Bien cordialement,", "L'équipe Label Collectes", "", "",
+               "Vous recevez cet email car vous avez activé les alertes par email sur Label Collectes.",
+               "Vous pouvez à tout moment choisir les jours d'envoi, le contenu de ces emails "
+               f"ou vous désinscrire depuis votre profil : {_lien('/profil')}"]
     return "\n".join(lignes)
 
 
 def sujet(marques) -> str:
     n = len(marques.get("notifications", []))
     if n:
-        return f"{n} nouvelle(s) offre(s) pour vous"
-    if marques.get("consultations"):
-        return "Des annonces que vous suivez ferment bientôt"
-    return "Votre abonnement se termine bientôt"
+        texte = _nombre(n, "nouvelle offre correspond", "nouvelles offres correspondent") + " à votre profil"
+    elif len(marques.get("consultations", [])) == 1:
+        texte = "Une annonce que vous avez consultée sera bientôt clôturée"
+    elif marques.get("consultations"):
+        texte = "Des annonces que vous avez consultées seront bientôt clôturées"
+    else:
+        texte = "Votre abonnement arrive bientôt à échéance"
+    return settings.ACCOUNT_EMAIL_SUBJECT_PREFIX + texte
 
 
 def envoyer_du_jour(maintenant=None) -> dict:

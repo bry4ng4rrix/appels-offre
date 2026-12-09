@@ -1,0 +1,12 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}{% autoescape off %}Une demande d'inscription a été effectuée sur Label Collectes avec votre adresse email ({{ email }}). Or, un compte existe déjà avec cette adresse : il n'est donc pas possible d'en créer un second.
+
+Si vous vous souvenez de votre mot de passe, vous pouvez vous connecter directement ici :
+
+{{ site_url }}/connexion
+
+Si vous l'avez oublié, vous pouvez en choisir un nouveau grâce au lien suivant :
+
+{{ password_reset_url }}
+
+Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer ce message : votre compte et votre mot de passe restent inchangés.{% endautoescape %}{% endblock content %}
