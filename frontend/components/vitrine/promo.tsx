@@ -488,7 +488,7 @@ function Correspondance({ t }: { t: T }) {
           </div>
           <p className="mt-4 text-xs text-muted-foreground">{m.competences}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {["Python", "Django", "API REST", "PostgreSQL"].map((c) => (
+            {m.listeCompetences.split(", ").map((c) => (
               <span key={c} className="rounded-full bg-accent px-2.5 py-1 text-xs text-accent-foreground">
                 {c}
               </span>
@@ -632,7 +632,7 @@ function Decouverte({ t, d }: { t: T; d: Dico }) {
         <span className="grid justify-items-center gap-0.5 rounded-[22px] bg-primary px-6 py-4 text-primary-foreground shadow-xl">
           <SparklesIcon className="mb-1 size-5 text-ambre" />
           <span className="text-xs opacity-75">{o.votre}</span>
-          <span className="text-lg font-medium">Python</span>
+          <span className="text-lg font-medium">{o.competence}</span>
         </span>
       </div>
       {DECOUVERTES.map(({ cle, secteur, place }, i) => (
