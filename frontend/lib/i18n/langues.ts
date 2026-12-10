@@ -8,6 +8,13 @@ export const COOKIE_LANGUE = "lc_langue"
 
 export const estLangue = (v: unknown): v is Langue => LANGUES.includes(v as Langue)
 
+/** L'adresse d'une page dans une langue, puis dans toutes (hreflang ; x-default : le francais). */
+export const adresse = (l: Langue, chemin: string) => `/${l}${chemin === "/" ? "" : chemin}`
+export const adresses = (chemin: string): Record<string, string> => ({
+  ...Object.fromEntries(LANGUES.map((l) => [l, adresse(l, chemin)])),
+  "x-default": adresse(LANGUE_DEFAUT, chemin),
+})
+
 /** Le nom de chaque langue, ecrit dans cette langue (selecteur de langue). */
 export const NOMS: Record<Langue, string> = {
   fr: "Français",

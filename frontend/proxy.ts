@@ -59,5 +59,5 @@ export function proxy(requete: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|bff/|sortie|favicon|.*\\.(?:svg|png|jpg|ico|webp)$).*)"],
+  matcher: ["/((?!_next/|bff/|sortie|favicon|.*\\.(?:svg|png|jpg|ico|webp|txt|xml)$).*)"],
 }

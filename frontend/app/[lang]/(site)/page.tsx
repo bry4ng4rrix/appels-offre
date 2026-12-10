@@ -36,21 +36,32 @@ import { ScenesSecteurs } from "@/components/vitrine/scenes-secteurs"
 import { Skeleton } from "@/components/ui/skeleton"
 import { formateurs } from "@/lib/format"
 import { f } from "@/lib/i18n"
-import { dico } from "@/lib/i18n/serveur"
+import { dico, versions } from "@/lib/i18n/serveur"
 import { pointsPublics, vitrine } from "@/lib/public"
 import { moiOuRien, plans, reference } from "@/lib/session"
 import type { Plan } from "@/lib/api/types"
 import { LANGUES } from "@/lib/i18n/langues"
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: { absolute: (await dico()).titres.accueilComplet } }
+  return { title: { absolute: (await dico()).titres.accueilComplet }, alternates: await versions("/") }
 }
+
+const SITE = process.env.SITE_URL ?? "http://localhost:3000"
+// Donnees structurees (schema.org) : le nom, le logo et le contact du site pour les moteurs de recherche.
+const DONNEES = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE}/#organisation`, name: "Label Collectes", url: SITE, logo: `${SITE}/logo-label-encre.png`, email: "contact@labeltechnology.mg" },
+    { "@type": "WebSite", name: "Label Collectes", url: SITE, inLanguage: LANGUES, publisher: { "@id": `${SITE}/#organisation` } },
+  ],
+}).replace(/</g, "\\u003c")
 
 const apres = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties
 
 export default function Accueil() {
   return (
     <div className="relative isolate grid gap-4">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: DONNEES }} />
       {/* Halos derriere les panneaux de verre : la lumiere passe d'une section a l'autre. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
         <span className="halo top-[4%] -left-[12%] size-[26rem] sm:size-[44rem] [--halo:color-mix(in_oklab,var(--ambre)_22%,transparent)]" />

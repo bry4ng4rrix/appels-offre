@@ -13,7 +13,7 @@ import { pointsPublics } from "@/lib/public"
 import { moiOuRien, reference } from "@/lib/session"
 import { dico, titre } from "@/lib/i18n/serveur"
 
-export const generateMetadata = titre("carte")
+export const generateMetadata = titre("carte", "/carte")
 
 const FILTRES = ["etat", "q", "secteur", "pays", "nature", "region", "date_de", "date_a"] as const
 

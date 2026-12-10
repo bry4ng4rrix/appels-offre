@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: d.titres.site, template: "%s · Label Collectes" },
     description: d.titres.description,
     icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
-    openGraph: { images: "/og.png", locale: d.locale.split("-u-")[0].replace("-", "_"), siteName: "Label Collectes" },
+    openGraph: { type: "website", images: "/og.png", locale: d.locale.split("-u-")[0].replace("-", "_"), siteName: "Label Collectes" },
   }
 }
 
