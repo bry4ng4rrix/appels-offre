@@ -294,7 +294,7 @@ body::before {
 @keyframes pr-anneau { from { stroke-dasharray: 0 100; } }
 @keyframes pr-compte { from { --pr-n: 0; } }
 @keyframes pr-bascule { from { translate: 0 0; } }
-/* Compteur de resultats : six valeurs, une par critere coche (pastilles a .5s, 1.3s... 3.7s). */
+/* Compteur de resultats : six valeurs, une par critere coche (pastilles a .3s, .78s... 2.22s). */
 @keyframes pr-defile {
   0%, 11.9% { translate: 0 0; }
   16.7%, 31% { translate: 0 -16.667%; }
@@ -331,7 +331,7 @@ body::before {
 [data-scene="joue"] .pr-anneau { animation-name: pr-anneau; animation-duration: 1.4s; }
 [data-scene="joue"] .pr-n { animation-name: pr-compte; animation-duration: 1.4s; }
 [data-scene="joue"] .pr-bascule { animation-name: pr-bascule; animation-duration: .35s; }
-[data-scene="joue"] .pr-defile { animation-name: pr-defile; animation-duration: 4.2s; animation-delay: 0s; }
+[data-scene="joue"] .pr-defile { animation-name: pr-defile; animation-duration: 2.52s; animation-delay: 0s; }
 
 /* Illustration de connexion (components/vitrine/illustration-connexion.tsx) : un cycle de 7 s.
    L'etat de repos de chaque element est la connexion reussie (dessin complet). */

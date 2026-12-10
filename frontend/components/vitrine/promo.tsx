@@ -572,8 +572,8 @@ function Criteres({ t, d, entier }: { t: T; d: Dico; entier: (n: number) => stri
               <li key={libelle} className="flex min-w-0 items-center justify-between gap-3 rounded-2xl bg-muted px-4 py-2.5">
                 <span className="shrink-0 text-sm text-muted-foreground">{libelle}</span>
                 <span className="relative isolate inline-flex min-w-0 items-center gap-1.5 rounded-full px-3 py-1 text-sm ring-1 ring-border">
-                  <span aria-hidden className="pr-fond absolute inset-0 -z-10 rounded-full bg-accent" style={apres(0.5 + i * 0.8)} />
-                  <CheckIcon className="pr-pop size-3.5 shrink-0 text-lointaine" style={apres(0.5 + i * 0.8)} />
+                  <span aria-hidden className="pr-fond absolute inset-0 -z-10 rounded-full bg-accent" style={apres(0.3 + i * 0.48)} />
+                  <CheckIcon className="pr-pop size-3.5 shrink-0 text-lointaine" style={apres(0.3 + i * 0.48)} />
                   <span className="truncate">{valeur}</span>
                 </span>
               </li>
@@ -600,7 +600,7 @@ function Criteres({ t, d, entier }: { t: T; d: Dico; entier: (n: number) => stri
                 jours={r.jours}
                 prefixe={d.echeance.prefixe}
                 className="pr-monte"
-                style={apres(4 + i * 0.15)}
+                style={apres(2.4 + i * 0.15)}
               />
             ))}
           </div>
