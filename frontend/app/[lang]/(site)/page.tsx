@@ -379,7 +379,7 @@ async function Credits() {
           <Scene className="relative isolate mt-6 grid gap-4 md:grid-cols-3">
             {/* Lumiere derriere la formule mise en avant */}
             <span className="halo top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 sm:size-[36rem] [--halo:color-mix(in_oklab,var(--ambre)_30%,transparent)]" />
-            {liste.map((x) => (
+            {liste.map((x, i) => (
               <CartePlan
                 key={x.id}
                 plan={x}
