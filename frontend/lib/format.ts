@@ -13,9 +13,9 @@ export function formateurs(locale: string) {
     timeZone: "Indian/Antananarivo",
   })
   const nombre = new Intl.NumberFormat(locale)
-  const euros = new Intl.NumberFormat(locale, {
+  const dollars = new Intl.NumberFormat(locale, {
     style: "currency",
-    currency: "EUR",
+    currency: "USD",
     maximumFractionDigits: 4,
     trailingZeroDisplay: "stripIfInteger",
   })
@@ -25,7 +25,7 @@ export function formateurs(locale: string) {
     dateCourte: (iso?: string | null) => (iso ? jourMois.format(new Date(iso)) : "—"),
     dateEtHeure: (iso?: string | null) => (iso ? dateHeure.format(new Date(iso)) : "—"),
     entier: (n?: number | null) => nombre.format(n ?? 0),
-    euro: (n: number) => euros.format(n),
+    dollar: (n: number) => dollars.format(n),
     ariary: (n: number) => ariaryFmt.format(n),
   }
 }

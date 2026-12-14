@@ -816,7 +816,7 @@
     "nouveauPlan": "New plan",
     "planAide": "A daily plan adds credits every day; otherwise it is a pack to use whenever.",
     "nom": "Name",
-    "prix": "Price (€)",
+    "prix": "Price ($)",
     "credits": "Credits",
     "parJour": "Credits every day",
     "duree": "Duration (days)",

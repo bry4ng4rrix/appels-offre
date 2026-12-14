@@ -816,7 +816,7 @@
     "nouveauPlan": "Nouveau plan",
     "planAide": "Un plan par jour ajoute des crédits chaque jour ; sinon, c'est un lot à utiliser quand on veut.",
     "nom": "Nom",
-    "prix": "Prix (€)",
+    "prix": "Prix ($)",
     "credits": "Crédits",
     "parJour": "Crédits chaque jour",
     "duree": "Durée (jours)",

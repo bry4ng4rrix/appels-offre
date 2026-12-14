@@ -22,12 +22,12 @@ export async function CartePlan({
   style?: React.CSSProperties
 }) {
   const d = await dico()
-  const { euro } = formateurs(d.locale)
+  const { dollar } = formateurs(d.locale)
   const p = d.plan
   const inclus = [
     f(plan.par_jour ? p.parJour : p.enReserve, { n: plan.credits }),
     plan.duree_jours ? f(p.pendant, { j: plan.duree_jours }) : p.sansLimite,
-    f(p.prixCredit, { prix: euro(plan.prix_credit) }),
+    f(p.prixCredit, { prix: dollar(plan.prix_credit) }),
     ...(plan.alertes_par_semaine ? [plan.alertes_par_semaine === 7 ? p.emailsTous : f(p.emails, { n: plan.alertes_par_semaine })] : []),
   ]
   return (
@@ -53,7 +53,7 @@ export async function CartePlan({
           : p.descLot}
       </p>
       <p className="mt-6 flex items-baseline gap-2">
-        <span className="font-chiffres text-5xl leading-none font-light">{euro(plan.prix)}</span>
+        <span className="font-chiffres text-5xl leading-none font-light">{dollar(plan.prix)}</span>
         <span className="text-sm text-muted-foreground">{plan.par_jour && plan.duree_jours ? f(p.parDuree, { j: plan.duree_jours }) : p.uneFois}</span>
       </p>
       <div className="mt-6">{action}</div>

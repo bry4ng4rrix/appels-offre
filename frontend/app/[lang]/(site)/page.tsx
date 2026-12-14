@@ -295,7 +295,7 @@ async function Questions() {
 
 async function Credits() {
   const [liste, ref, d] = await Promise.all([plans(), reference().catch(() => null), dico()])
-  const { euro } = formateurs(d.locale)
+  const { dollar } = formateurs(d.locale)
   const tt = d.vitrine.tarifs
   const etapes = [
     { icone: BookOpenCheckIcon, titre: d.vitrine.c1Titre, texte: d.vitrine.c1Texte },
@@ -316,10 +316,10 @@ async function Credits() {
   })
   const p = d.plan
   const lignes: { icone: LucideIcon; nom: string; valeur: (x: Plan) => string }[] = [
-    { icone: TagIcon, nom: tt.prix, valeur: (x) => `${euro(x.prix)} ${x.par_jour && x.duree_jours ? f(p.parDuree, { j: x.duree_jours }) : p.uneFois}` },
+    { icone: TagIcon, nom: tt.prix, valeur: (x) => `${dollar(x.prix)} ${x.par_jour && x.duree_jours ? f(p.parDuree, { j: x.duree_jours }) : p.uneFois}` },
     { icone: TicketIcon, nom: tt.credits, valeur: (x) => f(x.par_jour ? p.parJour : p.enReserve, { n: x.credits }) },
     { icone: CalendarRangeIcon, nom: tt.duree, valeur: (x) => (x.duree_jours ? f(p.pendant, { j: x.duree_jours }) : p.sansLimite) },
-    { icone: ReceiptIcon, nom: tt.prixCredit, valeur: (x) => euro(x.prix_credit) },
+    { icone: ReceiptIcon, nom: tt.prixCredit, valeur: (x) => dollar(x.prix_credit) },
     {
       icone: MailIcon,
       nom: tt.alertes,
