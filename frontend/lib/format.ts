@@ -32,6 +32,11 @@ export function formateurs(locale: string) {
 
 export type Formateurs = ReturnType<typeof formateurs>
 
+/** Estimation mensuelle a partir du nombre maximal d'emails autorises par semaine. */
+export function emailsParMois(parSemaine: number): number {
+  return Math.round((parSemaine * 365.2425) / (12 * 7))
+}
+
 /** Tonalite de l'echelle d'echeance : rouge sous 7 j, orange sous 3 semaines, vert au-dela. */
 export type Ton = "urgent" | "proche" | "lointaine" | "neutre"
 

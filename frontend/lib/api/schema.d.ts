@@ -1321,7 +1321,7 @@ export interface components {
         PatchedPlanRequest: {
             nom?: string;
             /**
-             * Prix (€)
+             * Prix ($)
              * Format: double
              */
             prix?: number;
@@ -1398,7 +1398,7 @@ export interface components {
             readonly id: number;
             nom: string;
             /**
-             * Prix (€)
+             * Prix ($)
              * Format: double
              */
             prix: number;
@@ -1418,7 +1418,7 @@ export interface components {
             actif?: boolean;
             /**
              * Format: double
-             * @description Prix d'un credit en euros, pour comparer les plans.
+             * @description Prix d'un credit en dollars, pour comparer les plans.
              */
             readonly prix_credit: number;
             /** @description Montant payé en ligne (Papi : ariary seulement). */
@@ -1434,14 +1434,14 @@ export interface components {
             nom: string;
             /**
              * Format: double
-             * @description En euros.
+             * @description En dollars.
              */
             prix: number;
         };
         PlanRequest: {
             nom: string;
             /**
-             * Prix (€)
+             * Prix ($)
              * Format: double
              */
             prix: number;

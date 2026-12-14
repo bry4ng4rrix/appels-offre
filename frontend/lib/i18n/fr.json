@@ -360,6 +360,9 @@
     "descJour": "Plus de crédits chaque jour.",
     "descJourDuree": "Plus de crédits chaque jour, pendant {j} jours.",
     "descLot": "Un lot de crédits, à utiliser quand vous voulez.",
+    "unAn": "1 an",
+    "pendantUnAn": "Pendant 1 an",
+    "parAn": "/ an",
     "parDuree": "/ {j} jours",
     "uneFois": "une fois",
     "inclus": "Inclus",
@@ -368,6 +371,7 @@
     "choisirCe": "Choisir ce plan",
     "emails": "Email d'alertes {n} jour(s) par semaine",
     "emailsTous": "Email d'alertes chaque jour",
+    "emailsMensuels": "Jusqu'à {n} emails d'alertes par mois (estimation)",
     "nonReportes": "Les crédits du jour non utilisés ne se reportent pas."
   },
   "carteMonde": {

@@ -360,6 +360,9 @@
     "descJour": "More credits every day.",
     "descJourDuree": "More credits every day, for {j} days.",
     "descLot": "A pack of credits, to use whenever you want.",
+    "unAn": "1 year",
+    "pendantUnAn": "For 1 year",
+    "parAn": "/ year",
     "parDuree": "/ {j} days",
     "uneFois": "one-off",
     "inclus": "Included",
@@ -368,6 +371,7 @@
     "choisirCe": "Choose this plan",
     "emails": "Alert email {n} day(s) a week",
     "emailsTous": "Alert email every day",
+    "emailsMensuels": "Up to {n} alert emails per month (estimated)",
     "nonReportes": "Unused daily credits do not carry over."
   },
   "carteMonde": {

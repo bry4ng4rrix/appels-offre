@@ -316,14 +316,16 @@ class Administration(Api):
         self.assertEqual(self.client.get("/api/statistiques/", HTTP_AUTHORIZATION=f"Bearer {jeton}").status_code, 401)
 
     def test_plans(self):
-        cree = self.appel("post", "/api/v1/admin/plans/", {"nom": "Annuel", "prix": 500000, "credits": 100,
+        annuel = Plan.objects.get(nom="Annuel")
+        self.assertEqual((annuel.prix, annuel.credits, annuel.duree_jours), (99, 100, 365))
+        cree = self.appel("post", "/api/v1/admin/plans/", {"nom": "Annuel test", "prix": 500000, "credits": 100,
                                                            "par_jour": True, "duree_jours": 365})
         self.assertEqual(cree.status_code, 201)
-        self.assertEqual((cree.json()["prix"], cree.json()["prix_credit"]), (500000, 13.6986))  # nombres, en euros
+        self.assertEqual((cree.json()["prix"], cree.json()["prix_credit"]), (500000, 13.6986))  # nombres, en dollars
         pk = cree.json()["id"]
         self.assertEqual(self.appel("patch", f"/api/v1/admin/plans/{pk}/", {"credits": 0}).status_code, 400)
         self.assertEqual(self.appel("patch", f"/api/v1/admin/plans/{pk}/", {"actif": False}).json()["actif"], False)
-        self.assertNotIn("Annuel", [p["nom"] for p in self.client.get("/api/v1/plans/").json()])
+        self.assertNotIn("Annuel test", [p["nom"] for p in self.client.get("/api/v1/plans/").json()])
 
     @override_settings(BASE_DIR=Path(tempfile.mkdtemp()))
     def test_lancer_suivre_et_suspendre_une_tache(self):

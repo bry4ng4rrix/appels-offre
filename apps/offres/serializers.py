@@ -333,7 +333,7 @@ class ProfilSerializer(S.Serializer):
 
 class PlanSerializer(S.ModelSerializer):
     prix_credit = S.DecimalField(max_digits=12, decimal_places=4, coerce_to_string=False, read_only=True,
-                                 help_text="Prix d'un credit en euros, pour comparer les plans.")
+                                 help_text="Prix d'un credit en dollars, pour comparer les plans.")
     prix_ariary = S.IntegerField(read_only=True, help_text="Montant payé en ligne (Papi : ariary seulement).")
 
     class Meta:
@@ -346,7 +346,7 @@ class PlanSerializer(S.ModelSerializer):
 class PlanCourtSerializer(S.Serializer):
     id = S.IntegerField()
     nom = S.CharField()
-    prix = S.DecimalField(max_digits=8, decimal_places=2, coerce_to_string=False, help_text="En euros.")
+    prix = S.DecimalField(max_digits=8, decimal_places=2, coerce_to_string=False, help_text="En dollars.")
 
 
 class AbonnementSerializer(S.Serializer):

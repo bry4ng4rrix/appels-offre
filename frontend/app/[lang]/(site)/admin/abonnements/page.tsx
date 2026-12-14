@@ -111,7 +111,7 @@ async function Abonnements({ searchParams }: Pick<PageProps<"/[lang]/admin/abonn
               <p className="text-3xl font-light">{dollar(plan.prix)}</p>
               <p className="text-sm text-muted-foreground">
                 {plan.par_jour ? f(a.parJourN, { n: plan.credits }) : f(a.lotN, { n: plan.credits })}
-                {plan.duree_jours ? f(a.jours, { j: plan.duree_jours }) : a.sansLimite}. {f(a.leCredit, { prix: dollar(plan.prix_credit) })}
+                {plan.duree_jours ? (plan.duree_jours === 365 ? d.plan.unAn : f(a.jours, { j: plan.duree_jours })) : a.sansLimite}. {f(a.leCredit, { prix: dollar(plan.prix_credit) })}
               </p>
               <div className="mt-auto">
                 <DialoguePlan plan={plan} />

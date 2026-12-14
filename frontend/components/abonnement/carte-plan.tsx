@@ -1,7 +1,7 @@
 import { CheckIcon, InfoIcon } from "lucide-react"
 
 import type { Plan } from "@/lib/api/types"
-import { formateurs } from "@/lib/format"
+import { emailsParMois, formateurs } from "@/lib/format"
 import { f } from "@/lib/i18n"
 import { dico } from "@/lib/i18n/serveur"
 import { cn } from "@/lib/utils"
@@ -26,9 +26,9 @@ export async function CartePlan({
   const p = d.plan
   const inclus = [
     f(plan.par_jour ? p.parJour : p.enReserve, { n: plan.credits }),
-    plan.duree_jours ? f(p.pendant, { j: plan.duree_jours }) : p.sansLimite,
+    plan.duree_jours ? (plan.duree_jours === 365 ? p.pendantUnAn : f(p.pendant, { j: plan.duree_jours })) : p.sansLimite,
     f(p.prixCredit, { prix: dollar(plan.prix_credit) }),
-    ...(plan.alertes_par_semaine ? [plan.alertes_par_semaine === 7 ? p.emailsTous : f(p.emails, { n: plan.alertes_par_semaine })] : []),
+    ...(plan.alertes_par_semaine ? [f(p.emailsMensuels, { n: emailsParMois(plan.alertes_par_semaine) })] : []),
   ]
   return (
     <div
@@ -49,12 +49,12 @@ export async function CartePlan({
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
         {plan.par_jour
-          ? plan.duree_jours ? f(p.descJourDuree, { j: plan.duree_jours }) : p.descJour
+          ? plan.duree_jours ? f(p.descJourDuree, { j: plan.duree_jours === 365 ? p.unAn : plan.duree_jours }) : p.descJour
           : p.descLot}
       </p>
       <p className="mt-6 flex items-baseline gap-2">
         <span className="font-chiffres text-5xl leading-none font-light">{dollar(plan.prix)}</span>
-        <span className="text-sm text-muted-foreground">{plan.par_jour && plan.duree_jours ? f(p.parDuree, { j: plan.duree_jours }) : p.uneFois}</span>
+        <span className="text-sm text-muted-foreground">{plan.par_jour && plan.duree_jours ? (plan.duree_jours === 365 ? p.parAn : f(p.parDuree, { j: plan.duree_jours })) : p.uneFois}</span>
       </p>
       <div className="mt-6">{action}</div>
       <ul className="mt-6 grid gap-2.5 text-sm" aria-label={p.inclus}>

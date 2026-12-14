@@ -277,8 +277,8 @@ HEADLESS_FRONTEND_URLS = {
     "account_signup": f"{FRONTEND_URL}/inscription",
     "socialaccount_login_error": f"{FRONTEND_URL}/connexion?erreur=google",
 }
-# Papi n'encaisse qu'en ariary : prix du plan (EUR) x ce taux, arrondi a la centaine.
-ARIARY_PAR_EURO = int(os.environ.get("ARIARY_PAR_EURO", "5000"))
+# Papi n'encaisse qu'en ariary : prix du plan (USD) x ce taux, arrondi a la centaine.
+ARIARY_PAR_DOLLAR = int(os.environ.get("ARIARY_PAR_DOLLAR", "4500"))
 
 
 # --- Securite derriere un proxy TLS (production) ---

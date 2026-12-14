@@ -34,7 +34,7 @@ import { SimulateurCredits } from "@/components/vitrine/simulateur-credits"
 import { SectionPromo } from "@/components/vitrine/promo"
 import { ScenesSecteurs } from "@/components/vitrine/scenes-secteurs"
 import { Skeleton } from "@/components/ui/skeleton"
-import { formateurs } from "@/lib/format"
+import { emailsParMois, formateurs } from "@/lib/format"
 import { f } from "@/lib/i18n"
 import { dico, versions } from "@/lib/i18n/serveur"
 import { pointsPublics, vitrine } from "@/lib/public"
@@ -86,10 +86,10 @@ export default function Accueil() {
         <Urgentes />
       </Suspense>
       <Suspense fallback={null}>
-        <Questions />
+        <Credits />
       </Suspense>
       <Suspense fallback={null}>
-        <Credits />
+        <Questions />
       </Suspense>
       <Suspense fallback={null}>
         <Appel />
@@ -315,15 +315,16 @@ async function Credits() {
     return { titre: s[cle], secteur, libelle: d.vitrine.secteurs[secteur] }
   })
   const p = d.plan
+  const vedetteId = liste.find((x) => x.duree_jours === 365)?.id ?? liste[1]?.id
   const lignes: { icone: LucideIcon; nom: string; valeur: (x: Plan) => string }[] = [
-    { icone: TagIcon, nom: tt.prix, valeur: (x) => `${dollar(x.prix)} ${x.par_jour && x.duree_jours ? f(p.parDuree, { j: x.duree_jours }) : p.uneFois}` },
+    { icone: TagIcon, nom: tt.prix, valeur: (x) => `${dollar(x.prix)} ${x.par_jour && x.duree_jours ? (x.duree_jours === 365 ? p.parAn : f(p.parDuree, { j: x.duree_jours })) : p.uneFois}` },
     { icone: TicketIcon, nom: tt.credits, valeur: (x) => f(x.par_jour ? p.parJour : p.enReserve, { n: x.credits }) },
-    { icone: CalendarRangeIcon, nom: tt.duree, valeur: (x) => (x.duree_jours ? f(p.pendant, { j: x.duree_jours }) : p.sansLimite) },
+    { icone: CalendarRangeIcon, nom: tt.duree, valeur: (x) => (x.duree_jours ? (x.duree_jours === 365 ? p.pendantUnAn : f(p.pendant, { j: x.duree_jours })) : p.sansLimite) },
     { icone: ReceiptIcon, nom: tt.prixCredit, valeur: (x) => dollar(x.prix_credit) },
     {
       icone: MailIcon,
       nom: tt.alertes,
-      valeur: (x) => (x.alertes_par_semaine ? (x.alertes_par_semaine === 7 ? p.emailsTous : f(p.emails, { n: x.alertes_par_semaine })) : "—"),
+      valeur: (x) => (x.alertes_par_semaine ? f(p.emailsMensuels, { n: emailsParMois(x.alertes_par_semaine) }) : "—"),
     },
   ]
   return (
@@ -376,19 +377,19 @@ async function Credits() {
             )}
           </p>
           <Scene className="relative isolate mt-6 grid gap-4 md:grid-cols-3">
-            {/* Lumiere derriere la formule mise en avant (la deuxieme) */}
+            {/* Lumiere derriere la formule mise en avant */}
             <span className="halo top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 sm:size-[36rem] [--halo:color-mix(in_oklab,var(--ambre)_30%,transparent)]" />
-            {liste.map((x, i) => (
+            {liste.map((x) => (
               <CartePlan
                 key={x.id}
                 plan={x}
-                vedette={i === 1}
+                vedette={x.id === vedetteId}
                 className="pr-monte"
                 style={apres(0.1 + i * 0.12)}
                 action={
                   <BoutonLien
                     href="/abonnement"
-                    variant={i === 1 ? "default" : "secondary"}
+                    variant={x.id === vedetteId ? "default" : "secondary"}
                     size="lg"
                     className="h-11 w-full transition-[background-color,scale] active:scale-[0.98]"
                   >
@@ -411,10 +412,10 @@ async function Credits() {
                       {nom}
                     </p>
                     <dl className="mt-3 grid gap-2 text-sm">
-                      {liste.map((x, i) => (
+                      {liste.map((x) => (
                         <div key={x.id} className="flex items-baseline justify-between gap-3">
                           <dt className="flex items-center gap-1.5 text-muted-foreground">
-                            {i === 1 && <span className="size-1.5 shrink-0 rounded-full bg-ambre" aria-hidden />}
+                            {x.id === vedetteId && <span className="size-1.5 shrink-0 rounded-full bg-ambre" aria-hidden />}
                             {x.nom}
                           </dt>
                           <dd className="text-end">{valeur(x)}</dd>
@@ -431,11 +432,11 @@ async function Credits() {
                       <th scope="col" className="sticky start-0 bg-popover/95 px-4 py-3 text-start font-medium text-muted-foreground">
                         {tt.critere}
                       </th>
-                      {liste.map((x, i) => (
-                        <th key={x.id} scope="col" className={`px-4 py-3 text-start font-medium ${i === 1 ? "bg-ambre/10" : ""}`}>
+                      {liste.map((x) => (
+                        <th key={x.id} scope="col" className={`px-4 py-3 text-start font-medium ${x.id === vedetteId ? "bg-ambre/10" : ""}`}>
                           <span className="flex flex-wrap items-center gap-2">
                             {x.nom}
-                            {i === 1 && <span className="rounded-full bg-ambre px-2 py-0.5 text-[0.7rem] text-ambre-foreground">{p.recommande}</span>}
+                            {x.id === vedetteId && <span className="rounded-full bg-ambre px-2 py-0.5 text-[0.7rem] text-ambre-foreground">{p.recommande}</span>}
                           </span>
                         </th>
                       ))}
@@ -450,8 +451,8 @@ async function Credits() {
                             {nom}
                           </span>
                         </th>
-                        {liste.map((x, i) => (
-                          <td key={x.id} className={`px-4 py-3 ${i === 1 ? "bg-ambre/10" : ""}`}>
+                        {liste.map((x) => (
+                          <td key={x.id} className={`px-4 py-3 ${x.id === vedetteId ? "bg-ambre/10" : ""}`}>
                             {valeur(x)}
                           </td>
                         ))}

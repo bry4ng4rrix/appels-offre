@@ -687,7 +687,7 @@ class Plan(models.Model):
     l'utilisateur demande, un admin valide à la main."""
 
     nom = models.CharField(max_length=60)
-    prix = models.DecimalField("prix (€)", max_digits=8, decimal_places=2,
+    prix = models.DecimalField("prix ($)", max_digits=8, decimal_places=2,
                                validators=[MinValueValidator(0)])
     credits = models.PositiveIntegerField("crédits")
     par_jour = models.BooleanField(
@@ -707,16 +707,16 @@ class Plan(models.Model):
         ordering = ["prix"]
 
     def __str__(self):
-        return f"{self.nom} ({self.prix} €)"
+        return f"{self.nom} ({self.prix} $)"
 
     @property
     def prix_ariary(self) -> int:
-        """Montant encaisse par Papi (ariary seulement) : prix en EUR x taux, arrondi a la centaine."""
-        return int((Decimal(self.prix) * settings.ARIARY_PAR_EURO / 100).quantize(Decimal(1), ROUND_HALF_UP)) * 100
+        """Montant encaisse par Papi (ariary seulement) : prix en USD x taux, arrondi a la centaine."""
+        return int((Decimal(self.prix) * settings.ARIARY_PAR_DOLLAR / 100).quantize(Decimal(1), ROUND_HALF_UP)) * 100
 
     @property
     def prix_credit(self) -> Decimal:
-        """Coût d'un crédit, pour comparer les plans (€, 4 décimales : souvent moins d'un centime)."""
+        """Coût d'un crédit, pour comparer les plans ($, 4 décimales : souvent moins d'un centime)."""
         total = self.credits * ((self.duree_jours or 1) if self.par_jour else 1)
         return (Decimal(self.prix) / total).quantize(Decimal("0.0001")) if total else Decimal(0)
 

@@ -32,7 +32,7 @@ def reponse_papi(code=200, data=None):
 LIEN = {"paymentLink": "https://payment-form.papi.mg/boutique/payments/jwt", "notificationToken": "jeton-123"}
 
 
-@override_settings(PAPI_TOKEN="cle-test", PAPI_SECRET=SECRET, ARIARY_PAR_EURO=5000,
+@override_settings(PAPI_TOKEN="cle-test", PAPI_SECRET=SECRET, ARIARY_PAR_DOLLAR=4500,
                    FRONTEND_URL="https://app.exemple.org", PAPI_NOTIFICATION_URL="https://api.exemple.org/n/")
 class Paiements(Api):
 
@@ -65,11 +65,14 @@ class Paiements(Api):
             self.assertFalse(papi.signature_valide(entete, corps, maintenant=1757750400 + 301))  # rejeu
 
     def test_lien_en_ariary_puis_repris(self):
-        self.assertEqual(self.plan.prix_ariary, 65000)
+        self.assertEqual(self.plan.prix_ariary, 58500)
+        annuel = Plan.objects.create(nom="Annuel test", prix=Decimal("99"), credits=100,
+                                     par_jour=True, duree_jours=365)
+        self.assertEqual(annuel.prix_ariary, 445500)
         r, appel = self.payer()
         self.assertEqual(r.status_code, 201, r.content)
         corps = appel.call_args.kwargs["json"]
-        self.assertEqual((corps["amount"], corps["validDuration"]), (65000, 24))
+        self.assertEqual((corps["amount"], corps["validDuration"]), (58500, 24))
         self.assertEqual(corps["notificationUrl"], "https://api.exemple.org/n/")
         self.assertTrue(corps["successUrl"].startswith("https://app.exemple.org/abonnement/paiement?ref=LC"))
         self.assertEqual(appel.call_args.kwargs["headers"], {"Token": "cle-test"})
@@ -86,7 +89,7 @@ class Paiements(Api):
         """Notification perdue : le lien paye n'est pas re-propose (double paiement)."""
         self.payer()
         premier = Paiement.objects.get()
-        paye = reponse_papi(data={"linkStatus": "PAID", "paymentStatus": "SUCCESS", "amount": 65000})
+        paye = reponse_papi(data={"linkStatus": "PAID", "paymentStatus": "SUCCESS", "amount": 58500})
         with mock.patch("requests.request", side_effect=[paye, reponse_papi(data={**LIEN, "paymentLink": "https://p/2"})]):
             r = self.appel("post", "/api/v1/paiements/", {"plan": self.plan.pk})
         self.assertNotEqual(r.json()["reference"], premier.reference)
@@ -128,7 +131,7 @@ class Paiements(Api):
         with mock.patch("requests.request", return_value=actif):
             r = self.appel("get", f"/api/v1/paiements/{p.reference}/").json()
         self.assertEqual((r["statut"], r["detail"]), ("attente", "Solde insuffisant"))
-        paye = reponse_papi(data={"linkStatus": "PAID", "paymentStatus": "SUCCESS", "amount": 65000.0,
+        paye = reponse_papi(data={"linkStatus": "PAID", "paymentStatus": "SUCCESS", "amount": 58500.0,
                                   "paymentMethod": "ORANGE_MONEY", "papiPaymentReference": "uuid-2"})
         with mock.patch("requests.request", return_value=paye):
             self.assertEqual(papi.verifier_en_attente(), 1)
@@ -159,4 +162,4 @@ class Paiements(Api):
             self.assertEqual(self.appel("post", "/api/v1/paiements/", {"plan": self.plan.pk}).status_code, 502)
         self.assertTrue(self.appel("get", "/api/v1/reference/").json()["paiement_en_ligne"])
         plans = {p["id"]: p for p in self.appel("get", "/api/v1/plans/").json()}
-        self.assertEqual(plans[self.plan.pk]["prix_ariary"], 65000)
+        self.assertEqual(plans[self.plan.pk]["prix_ariary"], 58500)
