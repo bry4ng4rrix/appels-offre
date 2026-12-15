@@ -11,10 +11,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description GET|POST /api/v1/abonnements/ — mes demandes et crédits ; demander un plan. */
+        /** @description GET|POST /api/v1/abonnements/ — mes demandes et mes emails restants ; demander un plan. */
         get: operations["abonnements_retrieve"];
         put?: never;
-        /** @description GET|POST /api/v1/abonnements/ — mes demandes et crédits ; demander un plan. */
+        /** @description GET|POST /api/v1/abonnements/ — mes demandes et mes emails restants ; demander un plan. */
         post: operations["abonnements_create"];
         delete?: never;
         options?: never;
@@ -118,7 +118,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description POST /api/v1/admin/abonnements/<id>/valider/ — paiement reçu : les crédits sont actifs. */
+        /** @description POST /api/v1/admin/abonnements/<id>/valider/ — paiement reçu : l'abonnement est actif. */
         post: operations["admin_abonnements_valider_create"];
         delete?: never;
         options?: never;
@@ -339,15 +339,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs crédits). */
+        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs emails). */
         get: operations["admin_plans_retrieve"];
-        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs crédits). */
+        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs emails). */
         put: operations["admin_plans_update"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs crédits). */
+        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs emails). */
         patch: operations["admin_plans_partial_update"];
         trace?: never;
     };
@@ -487,6 +487,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/utilisateurs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /api/v1/admin/utilisateurs/ — les comptes inscrits, les plus récents d'abord. */
+        get: operations["admin_utilisateurs_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/utilisateurs/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description DELETE /api/v1/admin/utilisateurs/<id>/ — supprime le compte et tout ce qui lui appartient. */
+        delete: operations["admin_utilisateurs_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/utilisateurs/{user_id}/suspendre/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /api/v1/admin/utilisateurs/<id>/suspendre/ — suspend le compte, ou le réactive s'il l'était.
+         *     Suspendu : plus de connexion ni d'email ; ses données restent.
+         */
+        post: operations["admin_utilisateurs_suspendre_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/carte/points/": {
         parameters: {
             query?: never;
@@ -511,7 +565,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description GET /api/v1/moi/ — le compte connecté, son rôle et ses crédits. */
+        /** @description GET /api/v1/moi/ — le compte connecté et son rôle. */
         get: operations["moi_retrieve"];
         put?: never;
         post?: never;
@@ -581,7 +635,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description POST /api/v1/offres/<id>/consulter/ — le lien officiel, contre un crédit (gratuit si déjà ouverte aujourd'hui). */
+        /** @description POST /api/v1/offres/<id>/consulter/ — le lien officiel ; l'ouverture est notée pour le rappel « ferme bientôt ». */
         post: operations["offres_consulter_create"];
         delete?: never;
         options?: never;
@@ -855,8 +909,8 @@ export interface components {
              * @description Dernier jour inclus ; null : sans fin.
              */
             fin: string | null;
-            credits_jour: number;
-            credits_restants: number;
+            /** @description Lot : emails restants ; 0 pour un abonnement au jour. */
+            emails_restants: number;
         };
         AbonnementAdmin: {
             id: number;
@@ -874,8 +928,8 @@ export interface components {
              * @description Dernier jour inclus ; null : sans fin.
              */
             fin: string | null;
-            credits_jour: number;
-            credits_restants: number;
+            /** @description Lot : emails restants ; 0 pour un abonnement au jour. */
+            emails_restants: number;
             utilisateur: components["schemas"]["UtilisateurCourt"];
             readonly valide_par: string | null;
             /** @description Moyen du paiement en ligne (MVOLA...) ; null : validé à la main. */
@@ -923,11 +977,6 @@ export interface components {
             /** @description Montré une seule fois : seule son empreinte est gardée. */
             jeton: string;
         };
-        /**
-         * @description * `credits_epuises` - credits_epuises
-         * @enum {string}
-         */
-        CodeEnum: "credits_epuises";
         CollecteRequest: {
             intervalle_collecte: number;
             /** @description HH:MM */
@@ -938,7 +987,6 @@ export interface components {
         Consulter: {
             /** Format: uri */
             lien: string;
-            credits: components["schemas"]["Credits"];
         };
         ContenuResume: {
             /** @description En bref : 2 phrases. */
@@ -948,25 +996,6 @@ export interface components {
             conditions: string[];
             /** @description Lieu, dates, date limite, candidature. */
             pratique: string[];
-        };
-        Credits: {
-            /** @description Admin, ou essai gratuit en cours : aucune limite. */
-            illimites: boolean;
-            /**
-             * Format: date
-             * @description Dernier jour de l'essai gratuit en cours ; absent pour un admin.
-             */
-            essai_jusqu_au?: string | null;
-            /** @description Credits du jour (abonnements par jour). */
-            du_jour?: number;
-            /** @description Credits de lots d'abonnement en reserve. */
-            lots?: number;
-            total?: number;
-        };
-        CreditsEpuises: {
-            erreur: string;
-            code: components["schemas"]["CodeEnum"];
-            credits: components["schemas"]["Credits"];
         };
         Cv: {
             nom: string;
@@ -1048,12 +1077,25 @@ export interface components {
             destinataires?: string[];
             /** @description HH:MM, email du jour des utilisateurs. */
             heure_alertes?: string;
-            /** @description Jours d'emails par semaine sans abonnement. */
-            alertes_sans_abonnement?: number;
+            /** @description Emails d'essai offerts à chaque compte. */
+            emails_gratuits?: number;
         };
         EmailTest: {
             message: string;
             niveau: components["schemas"]["NiveauEnum"];
+        };
+        Emails: {
+            /** @description Admin : aucune limite. */
+            illimites: boolean;
+            /**
+             * Format: date
+             * @description Abonnement au jour : un email par jour jusqu'à cette date.
+             */
+            par_jour_jusqu_au: string | null;
+            /** @description Emails de lots en réserve. */
+            lots: number;
+            /** @description Emails d'essai restants. */
+            gratuits: number;
         };
         Erreur: {
             erreur: string;
@@ -1084,7 +1126,7 @@ export interface components {
             nom: string;
         };
         MesAbonnements: {
-            credits: components["schemas"]["Credits"];
+            emails: components["schemas"]["Emails"];
             abonnements: components["schemas"]["Abonnement"][];
         };
         Message: {
@@ -1107,7 +1149,6 @@ export interface components {
             avatar: string | null;
             /** @description Profil rempli, en %. */
             completion: number;
-            credits: components["schemas"]["Credits"];
         };
         /**
          * @description * `succes` - succes
@@ -1213,8 +1254,6 @@ export interface components {
             date_ajout: string;
             /** Format: date-time */
             lien_verifie_le: string | null;
-            /** @description Ouverte aujourd'hui : la rouvrir est gratuit. */
-            deja_consultee: boolean;
             voisines: components["schemas"]["Voisine"][];
             /** @description Admins seulement. */
             suivi?: components["schemas"]["Suivi"] | null;
@@ -1259,6 +1298,13 @@ export interface components {
             pages: number;
             par_page: number;
             resultats: components["schemas"]["SuiviLigne"][];
+        };
+        PageUtilisateurs: {
+            total: number;
+            page: number;
+            pages: number;
+            par_page: number;
+            resultats: components["schemas"]["UtilisateurAdmin"][];
         };
         Paiement: {
             reference: string;
@@ -1312,8 +1358,8 @@ export interface components {
             securites: components["schemas"]["Choix"][];
             /** @description HH:MM, email du jour des utilisateurs. */
             heure_alertes: string;
-            /** @description Jours d'emails par semaine sans abonnement. */
-            alertes_sans_abonnement: number;
+            /** @description Emails d'essai offerts à chaque compte. */
+            emails_gratuits: number;
         };
         PatchedNomRequest: {
             nom?: string;
@@ -1325,25 +1371,23 @@ export interface components {
              * Format: double
              */
             prix?: number;
-            /** Crédits */
-            credits?: number;
             /**
-             * Crédits chaque jour
-             * @description Coché : les crédits sont disponibles chaque jour de la période. Décoché : un lot unique, utilisé une fois les crédits du jour épuisés.
+             * Emails du lot
+             * @description Lot seulement : ignoré pour un plan par jour.
+             */
+            emails?: number;
+            /**
+             * Un email par jour
+             * @description Coché : un email par jour pendant la durée. Décoché : un lot d'emails, sans date limite.
              */
             par_jour?: boolean;
             /**
              * Durée (jours)
-             * @description Vide : sans fin (lot utilisable jusqu'à épuisement).
+             * @description 30 : un mois calendaire (28 à 31 jours). Vide : sans fin (lot utilisé jusqu'à épuisement).
              */
             duree_jours?: number | null;
             /** Proposé */
             actif?: boolean;
-            /**
-             * Jours d'emails par semaine
-             * @description Jours où l'abonné peut recevoir son email du jour (0 à 7).
-             */
-            alertes_par_semaine?: number;
         };
         /**
          * @description Une section du profil. Les champs typent la saisie (schema) ; la regle
@@ -1402,32 +1446,30 @@ export interface components {
              * Format: double
              */
             prix: number;
-            /** Crédits */
-            credits: number;
             /**
-             * Crédits chaque jour
-             * @description Coché : les crédits sont disponibles chaque jour de la période. Décoché : un lot unique, utilisé une fois les crédits du jour épuisés.
+             * Emails du lot
+             * @description Lot seulement : ignoré pour un plan par jour.
+             */
+            emails?: number;
+            /**
+             * Un email par jour
+             * @description Coché : un email par jour pendant la durée. Décoché : un lot d'emails, sans date limite.
              */
             par_jour?: boolean;
             /**
              * Durée (jours)
-             * @description Vide : sans fin (lot utilisable jusqu'à épuisement).
+             * @description 30 : un mois calendaire (28 à 31 jours). Vide : sans fin (lot utilisé jusqu'à épuisement).
              */
             duree_jours?: number | null;
             /** Proposé */
             actif?: boolean;
             /**
              * Format: double
-             * @description Prix d'un credit en dollars, pour comparer les plans.
+             * @description Prix d'un email en dollars, pour comparer les plans.
              */
-            readonly prix_credit: number;
+            readonly prix_email: number;
             /** @description Montant payé en ligne (Papi : ariary seulement). */
             readonly prix_ariary: number;
-            /**
-             * Jours d'emails par semaine
-             * @description Jours où l'abonné peut recevoir son email du jour (0 à 7).
-             */
-            alertes_par_semaine?: number;
         };
         PlanCourt: {
             id: number;
@@ -1445,25 +1487,23 @@ export interface components {
              * Format: double
              */
             prix: number;
-            /** Crédits */
-            credits: number;
             /**
-             * Crédits chaque jour
-             * @description Coché : les crédits sont disponibles chaque jour de la période. Décoché : un lot unique, utilisé une fois les crédits du jour épuisés.
+             * Emails du lot
+             * @description Lot seulement : ignoré pour un plan par jour.
+             */
+            emails?: number;
+            /**
+             * Un email par jour
+             * @description Coché : un email par jour pendant la durée. Décoché : un lot d'emails, sans date limite.
              */
             par_jour?: boolean;
             /**
              * Durée (jours)
-             * @description Vide : sans fin (lot utilisable jusqu'à épuisement).
+             * @description 30 : un mois calendaire (28 à 31 jours). Vide : sans fin (lot utilisé jusqu'à épuisement).
              */
             duree_jours?: number | null;
             /** Proposé */
             actif?: boolean;
-            /**
-             * Jours d'emails par semaine
-             * @description Jours où l'abonné peut recevoir son email du jour (0 à 7).
-             */
-            alertes_par_semaine?: number;
         };
         PoidsRequest: {
             /** @description Compétences */
@@ -1506,10 +1546,8 @@ export interface components {
             notifications?: boolean;
             /** @description Contenu de l'email du jour. */
             alertes?: components["schemas"]["AlertesEnum"][];
-            /** @description Jours d'envoi, lundi = 0. Pas plus que alertes_quota. */
+            /** @description Jours d'envoi, lundi = 0. */
             jours_alertes?: number[];
-            /** @description Jours d'envoi par semaine permis par l'abonnement. */
-            readonly alertes_quota: number;
             /** @description Heure d'envoi (HH:MM, Madagascar). */
             readonly heure_alertes: string;
         };
@@ -1529,7 +1567,7 @@ export interface components {
             notifications?: boolean;
             /** @description Contenu de l'email du jour. */
             alertes?: components["schemas"]["AlertesEnum"][];
-            /** @description Jours d'envoi, lundi = 0. Pas plus que alertes_quota. */
+            /** @description Jours d'envoi, lundi = 0. */
             jours_alertes?: number[];
         };
         /**
@@ -1585,8 +1623,8 @@ export interface components {
             statuts_suivi: components["schemas"]["Choix"][];
             /** @description Choix du profil, designes par id. */
             profil: components["schemas"]["ReferenceProfil"];
-            /** @description Durée de l'essai gratuit des nouveaux comptes. */
-            essai_jours: number;
+            /** @description Emails d'essai offerts à chaque nouveau compte. */
+            emails_gratuits: number;
             /** @description Papi.mg configuré : les plans se paient en ligne. */
             paiement_en_ligne: boolean;
         };
@@ -1849,6 +1887,23 @@ export interface components {
          * @enum {string}
          */
         TypesOffresEnum: "marche" | "emploi";
+        /** @description Un compte pour la page admin Utilisateurs : `statut` et `emails` viennent de services.alertes.solde. */
+        UtilisateurAdmin: {
+            id: number;
+            /** Format: email */
+            email: string;
+            nom: string;
+            /** Format: date-time */
+            inscrit_le: string;
+            /** Format: date-time */
+            derniere_connexion: string | null;
+            /** @description Faux : compte suspendu. */
+            actif: boolean;
+            readonly admin: boolean;
+            /** @description Plan actif qui finit le plus tard ; null : aucun. */
+            readonly abonnement: components["schemas"]["Abonnement"] | null;
+            readonly emails: components["schemas"]["Emails"];
+        };
         UtilisateurCourt: {
             id: number;
             /** Format: email */
@@ -3623,6 +3678,153 @@ export interface operations {
             };
         };
     };
+    admin_utilisateurs_retrieve: {
+        parameters: {
+            query?: {
+                page?: number;
+                /** @description 100 au plus. */
+                par_page?: number;
+                /** @description Email ou nom. */
+                q?: string;
+                statut?: "actifs" | "suspendus";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageUtilisateurs"];
+                };
+            };
+        };
+    };
+    admin_utilisateurs_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+        };
+    };
+    admin_utilisateurs_suspendre_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UtilisateurAdmin"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+        };
+    };
     carte_points_retrieve: {
         parameters: {
             query?: {
@@ -3874,15 +4076,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Erreur"];
-                };
-            };
-            /** @description Plus de crédits : proposer un plan. */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CreditsEpuises"];
                 };
             };
             403: {

@@ -164,8 +164,6 @@ async function Fiche({ params }: Pick<PageProps<"/[lang]/offres/[...id]">, "para
             <div className="mt-6 border-t pt-6">
               <Consulter
                 id={id}
-                dejaConsultee={offre.deja_consultee}
-                credits={m.credits}
                 lienAdmin={m.admin ? offre.lien : null}
                 aUnLien={offre.a_un_lien}
               />

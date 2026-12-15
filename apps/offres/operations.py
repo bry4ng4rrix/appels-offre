@@ -157,7 +157,7 @@ def regler_email(reglages, donnees) -> tuple[str, bool]:
             invalides.append(adresse)
     if invalides:
         erreurs.append("adresse invalide : " + ", ".join(invalides))
-    # Email du jour des utilisateurs : heure d'envoi et quota sans abonnement (absents : inchanges).
+    # Email du jour des utilisateurs : heure d'envoi et emails d'essai (absents : inchanges).
     champs_jour = []
     if donnees.get("heure_alertes"):
         try:
@@ -165,15 +165,15 @@ def regler_email(reglages, donnees) -> tuple[str, bool]:
             champs_jour.append("heure_alertes")
         except ValueError:
             erreurs.append("heure de l'email du jour illisible (HH:MM)")
-    if donnees.get("alertes_sans_abonnement") not in (None, ""):
+    if donnees.get("emails_gratuits") not in (None, ""):
         try:
-            sans = int(donnees["alertes_sans_abonnement"])
-            if not 0 <= sans <= 7:
+            gratuits = int(donnees["emails_gratuits"])
+            if not 0 <= gratuits <= 1000:
                 raise ValueError
-            reglages.alertes_sans_abonnement = sans
-            champs_jour.append("alertes_sans_abonnement")
+            reglages.emails_gratuits = gratuits
+            champs_jour.append("emails_gratuits")
         except (TypeError, ValueError):
-            erreurs.append("jours d'emails sans abonnement : de 0 à 7")
+            erreurs.append("emails d'essai : de 0 à 1000")
     if erreurs:
         raise ValueError("Email non enregistré : " + " ; ".join(erreurs) + ".")
 

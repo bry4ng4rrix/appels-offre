@@ -1,31 +1,25 @@
 "use server"
 
-import { refresh } from "next/cache"
-
 import { ErreurApi, api } from "@/lib/api/serveur"
-import type { Consulter, CreditsEpuises, Credits, ResumeIA, StatutSuivi } from "@/lib/api/types"
+import type { Consulter, ResumeIA, StatutSuivi } from "@/lib/api/types"
 import { executer } from "@/lib/actions/outils"
 import { dicoAction } from "@/lib/i18n/serveur"
 
 const chemin = (id: string) => `/api/v1/offres/${id.split("/").map(encodeURIComponent).join("/")}`
 const admin = (id: string) => `/api/v1/admin/offres/${id.split("/").map(encodeURIComponent).join("/")}`
 
-export type ResultatConsulter =
-  | { ok: true; lien: string; credits: Credits }
-  | { ok: false; erreur: string; epuises?: boolean; credits?: Credits }
+export type ResultatConsulter = { ok: true; lien: string } | { ok: false; erreur: string }
 
-/** Le lien officiel, contre un credit (gratuit si l'offre a deja ete ouverte aujourd'hui). */
+/** Le lien officiel ; le serveur note l'ouverture pour le rappel « ferme bientot ». */
 export async function consulter(id: string): Promise<ResultatConsulter> {
   try {
     const r = await api<Consulter>(`${chemin(id)}/consulter/`, { methode: "POST" })
-    refresh()
-    return { ok: true, lien: r.lien, credits: r.credits }
+    return { ok: true, lien: r.lien }
   } catch (e) {
     if (!(e instanceof ErreurApi)) throw e
-    const corps = e.corps as CreditsEpuises | undefined
     const d = await dicoAction()
     const erreur = e.statut === 503 ? d.erreurs.serveur : e.statut === 429 ? d.erreurs.tropAppels : e.message
-    return { ok: false, erreur, epuises: e.statut === 402, credits: corps?.credits }
+    return { ok: false, erreur }
   }
 }
 

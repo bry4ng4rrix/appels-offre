@@ -10,10 +10,11 @@ export type EtatEcheance = S["EtatEcheanceEnum"]
 export type StatutSuivi = S["StatutSuiviEnum"]
 export type Suivi = S["Suivi"]
 export type Moi = S["Moi"]
-export type Credits = S["Credits"]
+export type Emails = S["Emails"]
 export type Reference = S["Reference"]
 export type Choix = S["Choix"]
-export type Plan = S["Plan"]
+// emails est toujours renvoye ; le schema le dit optionnel (valeur par defaut a la saisie).
+export type Plan = S["Plan"] & { emails: number }
 export type Profil = S["Profil"]
 export type Abonnement = S["Abonnement"]
 export type MesAbonnements = S["MesAbonnements"]
@@ -24,7 +25,6 @@ export type PageOffres = S["PageOffres"]
 export type PageSuggestions = S["PageSuggestions"]
 export type PageNotifications = S["PageNotifications"]
 export type Consulter = S["Consulter"]
-export type CreditsEpuises = S["CreditsEpuises"]
 
 // Administration
 export type Tache = S["Tache"]
@@ -40,6 +40,8 @@ export type AbonnementAdmin = S["AbonnementAdmin"]
 export type Paiement = S["Paiement"]
 export type ResumeIA = S["ResumeIA"]
 export type PageAbonnementsAdmin = S["PageAbonnementsAdmin"]
+export type UtilisateurAdmin = S["UtilisateurAdmin"]
+export type PageUtilisateurs = S["PageUtilisateurs"]
 export type TacheReponse = S["TacheReponse"]
 
 /** Ce que renvoie chaque Server Action : un message a afficher, ou l'erreur et ses champs. */

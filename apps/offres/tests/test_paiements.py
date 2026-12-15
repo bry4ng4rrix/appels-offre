@@ -37,7 +37,7 @@ LIEN = {"paymentLink": "https://payment-form.papi.mg/boutique/payments/jwt", "no
 class Paiements(Api):
 
     def setUp(self):
-        self.plan = Plan.objects.create(nom="Mensuel", prix=Decimal("13"), credits=50, par_jour=True,
+        self.plan = Plan.objects.create(nom="Mensuel", prix=Decimal("13"), par_jour=True,
                                         duree_jours=30)
         self.connecter_appli("client@exemple.org")
         self.user = get_user_model().objects.get(email="client@exemple.org")
@@ -66,7 +66,7 @@ class Paiements(Api):
 
     def test_lien_en_ariary_puis_repris(self):
         self.assertEqual(self.plan.prix_ariary, 58500)
-        annuel = Plan.objects.create(nom="Annuel test", prix=Decimal("99"), credits=100,
+        annuel = Plan.objects.create(nom="Annuel test", prix=Decimal("99"),
                                      par_jour=True, duree_jours=365)
         self.assertEqual(annuel.prix_ariary, 445500)
         r, appel = self.payer()
@@ -105,10 +105,10 @@ class Paiements(Api):
         p.refresh_from_db()
         self.assertEqual((p.statut, p.methode, p.frais, p.papi_reference), (Paiement.PAYE, "MVOLA", 2470, "uuid-papi"))
         a = Abonnement.objects.get()
-        self.assertEqual((a.statut, a.credits_jour, a.valide_par, a.user), (Abonnement.VALIDE, 50, None, self.user))
+        self.assertEqual((a.statut, a.valide_par, a.user), (Abonnement.VALIDE, None, self.user))
         self.assertEqual(p.abonnement, a)
-        credits = self.appel("get", "/api/v1/abonnements/").json()["credits"]
-        self.assertEqual(credits["du_jour"], 50)
+        emails = self.appel("get", "/api/v1/abonnements/").json()["emails"]
+        self.assertEqual(emails["par_jour_jusqu_au"], str(a.fin))
 
     def test_notification_refusee(self):
         self.payer()

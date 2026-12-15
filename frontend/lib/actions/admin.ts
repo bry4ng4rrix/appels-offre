@@ -21,11 +21,10 @@ export async function enregistrerPlan(id: number | null, _: Resultat | null, f: 
   const corps = {
     nom: texte(f, "nom"),
     prix: Number(texte(f, "prix") || 0),
-    credits: Number(texte(f, "credits") || 0),
+    emails: Number(texte(f, "emails") || 1),
     par_jour: f.get("par_jour") === "on",
     duree_jours: duree ? Number(duree) : null,
     actif: f.get("actif") === "on",
-    alertes_par_semaine: Number(texte(f, "alertes_par_semaine") || 0),
   }
   const d = await dicoAction()
   const r = await executer(
@@ -34,6 +33,17 @@ export async function enregistrerPlan(id: number | null, _: Resultat | null, f: 
   )
   if (r.ok) updateTag("plans")
   return r
+}
+
+// Utilisateurs
+export async function suspendreUtilisateur(id: number) {
+  const d = await dicoAction()
+  return executer(() => api(`${A}/utilisateurs/${id}/suspendre/`, { methode: "POST" }), d.messages.compteModifie)
+}
+
+export async function supprimerUtilisateur(id: number) {
+  const d = await dicoAction()
+  return executer(() => api(`${A}/utilisateurs/${id}/`, { methode: "DELETE" }), d.messages.compteSupprime)
 }
 
 // Taches de fond
@@ -69,7 +79,7 @@ export async function reglerEmail(_: Resultat | null, f: FormData): Promise<Resu
     smtp_mot_de_passe: String(f.get("smtp_mot_de_passe") ?? ""),
     destinataires: texte(f, "destinataires").split(/[\s,;]+/).filter(Boolean),
     heure_alertes: texte(f, "heure_alertes"),
-    alertes_sans_abonnement: Number(texte(f, "alertes_sans_abonnement") || 0),
+    emails_gratuits: Number(texte(f, "emails_gratuits") || 0),
   }
   return executer(() => api<Message>(`${A}/parametres/email/`, { methode: "POST", corps }), (d) => d?.message)
 }

@@ -292,8 +292,8 @@ class NotificationAdmin(admin.ModelAdmin):
 
 @admin.register(Plan)
 class PlanAdmin(admin.ModelAdmin):
-    list_display = ("nom", "prix", "credits", "par_jour", "duree_jours", "actif")
-    list_editable = ("prix", "credits", "par_jour", "duree_jours", "actif")
+    list_display = ("nom", "prix", "emails", "par_jour", "duree_jours", "actif")
+    list_editable = ("prix", "emails", "par_jour", "duree_jours", "actif")
 
 
 @admin.register(Abonnement)
@@ -301,7 +301,7 @@ class AbonnementAdmin(admin.ModelAdmin):
     """Paiement hors ligne : l'admin valide la demande une fois l'argent reçu."""
 
     list_display = ("user", "plan", "statut", "demande_le", "debut", "fin",
-                    "credits_jour", "credits_restants")
+                    "emails_restants")
     list_filter = ("statut", "plan")
     search_fields = ("user__email", "user__username")
     readonly_fields = ("demande_le", "valide_par")

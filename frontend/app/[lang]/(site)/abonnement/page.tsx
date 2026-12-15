@@ -40,26 +40,22 @@ function Compteur({ valeur, libelle }: { valeur: number; libelle: string }) {
 async function Abonnement() {
   const [mes, liste, ref, d] = await Promise.all([api<MesAbonnements>("/api/v1/abonnements/"), plans(), reference(), dico()])
   const { date, dateEtHeure } = formateurs(d.locale)
-  const c = mes.credits
+  const c = mes.emails
 
   return (
     <Panneau>
       <EnTetePage titre={d.abonnement.vosCredits}>{d.abonnement.intro}</EnTetePage>
 
-      {c.essai_jusqu_au ? (
-        <div className="mt-8 flex items-center gap-5 rounded-[22px] verre-carte p-5">
-          <p className="font-chiffres text-5xl leading-none font-light text-marque" aria-hidden>
-            ∞
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <Compteur valeur={c.gratuits} libelle={d.abonnement.restantes} />
+        <Compteur valeur={c.lots} libelle={d.abonnement.reserve} />
+        <div className="rounded-[22px] verre-carte p-5">
+          <p className="font-chiffres text-5xl leading-none font-light">{c.par_jour_jusqu_au ? "1" : "0"}</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {c.par_jour_jusqu_au ? f(d.abonnement.duJourJusquAu, { date: date(c.par_jour_jusqu_au) }) : d.abonnement.duJour}
           </p>
-          <p className="text-sm">{f(d.abonnement.essai, { date: date(c.essai_jusqu_au) })}</p>
         </div>
-      ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Compteur valeur={c.du_jour ?? 0} libelle={d.abonnement.duJour} />
-          <Compteur valeur={c.lots ?? 0} libelle={d.abonnement.reserve} />
-          <Compteur valeur={c.total ?? 0} libelle={d.abonnement.restantes} />
-        </div>
-      )}
+      </div>
 
       <section className="mt-16" aria-labelledby="t-plans">
         <h2 id="t-plans" className="text-xl font-medium sm:text-[1.4rem]">
@@ -125,7 +121,7 @@ async function Abonnement() {
                     <TableCell className="text-muted-foreground">
                       {a.debut ? f(d.abonnement.du_au, { debut: date(a.debut), fin: a.fin ? date(a.fin) : d.abonnement.epuisement }) : "—"}
                     </TableCell>
-                    <TableCell className="tabular-nums">{a.credits_restants}</TableCell>
+                    <TableCell className="tabular-nums">{a.emails_restants || "—"}</TableCell>
                     <TableCell className="pe-5 text-muted-foreground">{dateEtHeure(a.demande_le)}</TableCell>
                   </TableRow>
                 ))}

@@ -3,7 +3,6 @@ import {
   CalendarRangeIcon,
   CheckIcon,
   CircleCheckIcon,
-  TicketIcon,
   FlagIcon,
   GlobeIcon,
   LayersIcon,
@@ -18,7 +17,7 @@ import {
 import type { Metadata } from "next"
 import { Suspense } from "react"
 
-import { CartePlan } from "@/components/abonnement/carte-plan"
+import { CartePlan, dureePlan } from "@/components/abonnement/carte-plan"
 import { BoutonLien } from "@/components/app/bouton-lien"
 import { Panneau } from "@/components/app/coque"
 import { NombreAnime } from "@/components/app/nombre-anime"
@@ -30,11 +29,10 @@ import { Fond } from "@/components/vitrine/fond"
 import { Faq, type Question } from "@/components/vitrine/faq"
 import { IllustrationAide } from "@/components/vitrine/illustration-aide"
 import { Scene } from "@/components/vitrine/scene"
-import { SimulateurCredits } from "@/components/vitrine/simulateur-credits"
 import { SectionPromo } from "@/components/vitrine/promo"
 import { ScenesSecteurs } from "@/components/vitrine/scenes-secteurs"
 import { Skeleton } from "@/components/ui/skeleton"
-import { emailsParMois, formateurs } from "@/lib/format"
+import { formateurs } from "@/lib/format"
 import { f } from "@/lib/i18n"
 import { dico, versions } from "@/lib/i18n/serveur"
 import { pointsPublics, vitrine } from "@/lib/public"
@@ -86,7 +84,7 @@ export default function Accueil() {
         <Urgentes />
       </Suspense>
       <Suspense fallback={null}>
-        <Credits />
+        <Tarifs />
       </Suspense>
       <Suspense fallback={null}>
         <Questions />
@@ -293,59 +291,36 @@ async function Questions() {
   )
 }
 
-async function Credits() {
+async function Tarifs() {
   const [liste, ref, d] = await Promise.all([plans(), reference().catch(() => null), dico()])
   const { dollar } = formateurs(d.locale)
   const tt = d.vitrine.tarifs
   const etapes = [
-    { icone: BookOpenCheckIcon, titre: d.vitrine.c1Titre, texte: d.vitrine.c1Texte },
+    { icone: BookOpenCheckIcon, titre: d.vitrine.c1Titre, texte: f(d.vitrine.c1Texte, { n: ref?.emails_gratuits ?? 3 }) },
     { icone: CircleCheckIcon, titre: d.vitrine.c2Titre, texte: d.vitrine.c2Texte },
     { icone: RotateCcwIcon, titre: d.vitrine.c3Titre, texte: d.vitrine.c3Texte },
   ]
-  // Le simulateur reprend les vraies formules : la premiere au jour et le premier lot.
-  const auJour = liste.find((p) => p.par_jour)
-  const lot = liste.find((p) => !p.par_jour)
-  const formules = {
-    ...(auJour && { jour: { plan: auJour.nom, n: auJour.credits } }),
-    ...(lot && { lot: { plan: lot.nom, n: lot.credits } }),
-  }
-  const s = d.promo.sources
-  const offres = (["o1", "o2", "o3"] as const).map((cle, i) => {
-    const secteur = (["construction", "energie", "informatique"] as const)[i]
-    return { titre: s[cle], secteur, libelle: d.vitrine.secteurs[secteur] }
-  })
   const p = d.plan
   const vedetteId = liste.find((x) => x.duree_jours === 365)?.id ?? liste[1]?.id
   const lignes: { icone: LucideIcon; nom: string; valeur: (x: Plan) => string }[] = [
-    { icone: TagIcon, nom: tt.prix, valeur: (x) => `${dollar(x.prix)} ${x.par_jour && x.duree_jours ? (x.duree_jours === 365 ? p.parAn : f(p.parDuree, { j: x.duree_jours })) : p.uneFois}` },
-    { icone: TicketIcon, nom: tt.credits, valeur: (x) => f(x.par_jour ? p.parJour : p.enReserve, { n: x.credits }) },
-    { icone: CalendarRangeIcon, nom: tt.duree, valeur: (x) => (x.duree_jours ? (x.duree_jours === 365 ? p.pendantUnAn : f(p.pendant, { j: x.duree_jours })) : p.sansLimite) },
-    { icone: ReceiptIcon, nom: tt.prixCredit, valeur: (x) => dollar(x.prix_credit) },
-    {
-      icone: MailIcon,
-      nom: tt.alertes,
-      valeur: (x) => (x.alertes_par_semaine ? f(p.emailsMensuels, { n: emailsParMois(x.alertes_par_semaine) }) : "—"),
-    },
+    { icone: TagIcon, nom: tt.prix, valeur: (x) => `${dollar(x.prix)} ${x.par_jour && x.duree_jours ? f(p.parDuree, { j: dureePlan(x.duree_jours, p) }) : p.uneFois}` },
+    { icone: MailIcon, nom: tt.credits, valeur: (x) => (x.par_jour ? p.parJour : f(p.enReserve, { n: x.emails })) },
+    { icone: CalendarRangeIcon, nom: tt.duree, valeur: (x) => (x.duree_jours ? f(p.pendant, { j: dureePlan(x.duree_jours, p) }) : p.sansLimite) },
+    { icone: ReceiptIcon, nom: tt.prixCredit, valeur: (x) => dollar(x.prix_email) },
   ]
   return (
     <Panneau className="relative isolate overflow-clip">
       <Fond image="pricing" />
       <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
-        <TicketIcon className="size-3.5" aria-hidden /> {d.vitrine.creditsTitre}
+        <MailIcon className="size-3.5" aria-hidden /> {d.vitrine.creditsTitre}
       </span>
       <h2 className="mt-4 max-w-2xl text-2xl leading-tight font-light tracking-tight text-balance sm:text-3xl">{tt.titre}</h2>
       <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
         {tt.texte} {d.vitrine.creditsTexte}
       </p>
 
-      <Scene className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-10">
-        {Object.keys(formules).length > 0 && (
-          <div className="pr-monte relative isolate min-w-0" style={apres(0.1)}>
-            <span className="halo top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 sm:size-[34rem] [--halo:color-mix(in_oklab,var(--marque)_28%,transparent)]" />
-            <SimulateurCredits t={tt.sim} exemple={d.promo.exemple} offres={offres} formules={formules} />
-          </div>
-        )}
-        <ol className="grid gap-3">
+      <Scene className="mt-8">
+        <ol className="grid gap-3 md:grid-cols-3">
           {etapes.map(({ icone: Icone, titre, texte }, i) => (
             <li key={titre} className="pr-glisse flex gap-4 rounded-[22px] verre-carte p-4" style={apres(0.3 + i * 0.12)}>
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ambre text-ambre-foreground">

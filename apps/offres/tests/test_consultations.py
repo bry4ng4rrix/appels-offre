@@ -1,14 +1,13 @@
-"""Credits : essai gratuit illimite de 14 jours, puis seuls les abonnements ouvrent les annonces."""
+"""Annonces officielles en libre accès ; les abonnements vendent des emails d'alertes."""
 
 import json
-from datetime import timedelta
+from datetime import date
 from decimal import Decimal
 
 from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
 
-from apps.offres.models import Consultation, Inscription, Offre
+from apps.offres.models import Consultation, Offre
 from apps.offres.tests.outils import connecter, poster_json
 
 
@@ -17,44 +16,19 @@ def offres(n):
                                  lien=f"https://exemple.org/{i}") for i in range(n)]
 
 
-class Limite(TestCase):
+class Ouverture(TestCase):
 
-    def consulter(self, offre):
-        return self.client.post(reverse("api-v1-consulter", args=[offre.pk]))
-
-    def test_essai_illimite_puis_refus_une_fois_fini(self):
+    def test_libre_et_notee_une_fois_par_jour(self):
         user = connecter(self.client, admin=False)
-        essai = Inscription.objects.create(user=user, essai_jusqu_au=timezone.localdate())
         lot = offres(15)
-        for o in lot[:-1]:
-            self.assertEqual(self.consulter(o).json()["lien"], o.lien)
-        essai.essai_jusqu_au = timezone.localdate() - timedelta(days=1)
-        essai.save()
-        self.assertEqual(self.consulter(lot[0]).json()["lien"], lot[0].lien)  # deja ouverte aujourd'hui : gratuite
-        refus = self.consulter(lot[-1])
-        self.assertEqual(refus.status_code, 402)
-        self.assertEqual(refus.json()["code"], "credits_epuises")
-        self.assertEqual(Consultation.objects.filter(user=user).count(), 14)
-
-    def test_sans_essai_ni_plan_aucun_credit(self):
-        user = connecter(self.client, admin=False)
-        self.assertEqual(Consultation.restantes(user), 0)
-        self.assertFalse(Consultation.debiter(user, offres(1)[0]))
-
-    def test_credits_illimites_pendant_l_essai(self):
-        user = connecter(self.client, admin=False)
-        Inscription.objects.create(user=user, essai_jusqu_au=timezone.localdate() + timedelta(days=13))
-        self.assertTrue(self.consulter(offres(1)[0]).json()["credits"]["illimites"])
-
-    def test_admin_sans_limite(self):
-        connecter(self.client)
-        for o in offres(11):
-            self.assertEqual(self.consulter(o).json()["lien"], o.lien)
-        self.assertFalse(Consultation.objects.exists())
+        for o in lot + lot[:1]:
+            r = self.client.post(reverse("api-v1-consulter", args=[o.pk]))
+            self.assertEqual(r.json(), {"lien": o.lien})
+        self.assertEqual(Consultation.objects.filter(user=user).count(), 15)
 
 
 class Abonnements(TestCase):
-    """Plans de la migration 0022 : Standard (lot de 20), Mensuel (+50/jour, 30 j)."""
+    """Plans de la migration 0029 : Standard (lot de 10 emails), Mensuel (un email par jour, un mois)."""
 
     def setUp(self):
         from apps.offres.models import Plan
@@ -65,28 +39,27 @@ class Abonnements(TestCase):
     def demander(self, plan):
         return poster_json(self.client, reverse("api-v1-abonnements"), {"plan": plan.pk})
 
+    def emails(self):
+        return self.client.get(reverse("api-v1-abonnements")).json()["emails"]
+
     def demander_et_valider(self, plan):
         from apps.offres.models import Abonnement
         self.assertEqual(self.demander(plan).status_code, 201)
         demande = Abonnement.objects.get(user=self.user, plan=plan)
-        self.assertEqual(demande.statut, Abonnement.EN_ATTENTE)
-        self.assertEqual(Consultation.restantes(self.user), 0)  # rien avant validation
+        self.assertEqual(self.emails()["lots"], 0)  # rien avant validation
         demande.valider(self.user)
         return demande
 
-    def test_lot_decompte_une_annonce_a_la_fois(self):
-        lot = self.demander_et_valider(self.standard)
-        self.assertEqual(Consultation.restantes(self.user), 20)
-        for o in offres(3):
-            self.assertTrue(Consultation.debiter(self.user, o))
-        lot.refresh_from_db()
-        self.assertEqual(lot.credits_restants, 17)
-        self.assertEqual(Consultation.restantes(self.user), 17)
+    def test_lot_de_10_emails(self):
+        self.demander_et_valider(self.standard)
+        self.assertEqual((self.emails()["lots"], self.emails()["gratuits"]), (10, 3))
 
-    def test_plan_par_jour_donne_le_quota(self):
+    def test_mensuel_un_mois_calendaire(self):
         demande = self.demander_et_valider(self.mensuel)
-        self.assertEqual(Consultation.restantes(self.user), 50)
-        self.assertEqual((demande.fin - demande.debut).days, 29)
+        self.assertIsNotNone(self.emails()["par_jour_jusqu_au"])
+        for debut, jours in ((date(2026, 1, 15), 31), (date(2026, 4, 1), 30), (date(2026, 2, 3), 28)):
+            self.assertEqual((self.mensuel.fin_depuis(debut) - debut).days + 1, jours)
+        self.assertEqual(demande.emails_restants, 0)
 
     def test_une_seule_demande_en_attente(self):
         from apps.offres.models import Abonnement
@@ -122,7 +95,7 @@ class GestionAbonnements(TestCase):
         self.assertEqual(self.decider(self.demande, "valider").status_code, 200)
         self.demande.refresh_from_db()
         self.assertEqual((self.demande.statut, self.demande.valide_par), (Abonnement.VALIDE, admin))
-        self.assertEqual(Consultation.restantes(self.membre), 50)
+        self.assertIsNotNone(self.demande.fin)
         # Deja traitee : ni revalidee ni refusee.
         self.assertEqual(self.decider(self.demande, "refuser").status_code, 404)
         autre = Abonnement.objects.create(user=self.membre, plan=self.mensuel)
@@ -136,16 +109,45 @@ class GestionAbonnements(TestCase):
         from apps.offres.models import Plan
         connecter(self.client)
         cree = poster_json(self.client, "/api/v1/admin/plans/", {
-            "nom": "Annuel", "prix": 100, "credits": 100, "par_jour": True, "duree_jours": 365, "actif": True})
+            "nom": "Annuel", "prix": 100, "emails": 1, "par_jour": True, "duree_jours": 365, "actif": True})
         self.assertEqual(cree.status_code, 201, cree.content)
         self.assertTrue(Plan.objects.filter(nom="Annuel", duree_jours=365, actif=True).exists())
         url = f"/api/v1/admin/plans/{self.mensuel.pk}/"
-        corps = {"nom": "Mensuel", "prix": 14, "credits": 0, "par_jour": True, "duree_jours": 30, "actif": False}
+        corps = {"nom": "Mensuel", "prix": 14, "emails": 0, "par_jour": True, "duree_jours": 30, "actif": False}
         refus = self.client.put(url, json.dumps(corps), content_type="application/json")
         self.assertEqual(refus.status_code, 400)
         self.mensuel.refresh_from_db()
-        self.assertEqual(self.mensuel.prix, Decimal("13.00"))  # 0 credit refuse : rien n'est enregistre
-        ok = self.client.put(url, json.dumps(corps | {"credits": 50}), content_type="application/json")
+        self.assertEqual(self.mensuel.prix, Decimal("13.00"))  # 0 email refuse : rien n'est enregistre
+        ok = self.client.put(url, json.dumps(corps | {"emails": 1}), content_type="application/json")
         self.assertEqual(ok.status_code, 200, ok.content)
         self.mensuel.refresh_from_db()
         self.assertEqual((self.mensuel.prix, self.mensuel.actif), (Decimal(14), False))
+
+
+class Utilisateurs(TestCase):
+    """Page admin Utilisateurs : statut des comptes, suspendre, supprimer."""
+
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        self.membre = get_user_model().objects.create_user("client", email="client@exemple.org")
+
+    def test_reservee_aux_admins(self):
+        connecter(self.client, admin=False)
+        self.assertEqual(self.client.get("/api/v1/admin/utilisateurs/").status_code, 403)
+        self.assertEqual(self.client.post(f"/api/v1/admin/utilisateurs/{self.membre.pk}/suspendre/").status_code, 403)
+
+    def test_lister_suspendre_supprimer(self):
+        from django.contrib.auth import get_user_model
+        admin = connecter(self.client)
+        ligne = self.client.get("/api/v1/admin/utilisateurs/?q=client").json()["resultats"]
+        self.assertEqual([(u["email"], u["actif"], u["emails"]["gratuits"], u["abonnement"]) for u in ligne],
+                         [("client@exemple.org", True, 3, None)])
+        url = f"/api/v1/admin/utilisateurs/{self.membre.pk}/"
+        self.assertFalse(self.client.post(url + "suspendre/").json()["actif"])
+        self.assertEqual(self.client.get("/api/v1/admin/utilisateurs/?statut=suspendus").json()["resultats"][0]["id"],
+                         self.membre.pk)
+        self.assertTrue(self.client.post(url + "suspendre/").json()["actif"])  # reactive
+        # Ni soi-meme ni un autre admin.
+        self.assertEqual(self.client.delete(f"/api/v1/admin/utilisateurs/{admin.pk}/").status_code, 403)
+        self.assertEqual(self.client.delete(url).status_code, 204)
+        self.assertFalse(get_user_model().objects.filter(pk=self.membre.pk).exists())

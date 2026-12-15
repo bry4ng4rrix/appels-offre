@@ -1,10 +1,25 @@
 import { CheckIcon, InfoIcon } from "lucide-react"
 
 import type { Plan } from "@/lib/api/types"
-import { emailsParMois, formateurs } from "@/lib/format"
+import { formateurs } from "@/lib/format"
 import { f } from "@/lib/i18n"
 import { dico } from "@/lib/i18n/serveur"
 import { cn } from "@/lib/utils"
+
+type DicoPlan = Awaited<ReturnType<typeof dico>>["plan"]
+
+/** « 1 an », « 1 mois » (30 jours = un mois calendaire, cote serveur) ou « N jours ». */
+export function dureePlan(jours: number, p: DicoPlan) {
+  return jours === 365 ? p.unAn : jours === 30 ? p.unMois : f(p.nJours, { j: jours })
+}
+
+/** Les lignes « inclus » d'un plan, en emails d'alertes. */
+export function lignesPlan(plan: Plan, p: DicoPlan, dollar: (n: number) => string) {
+  const total = plan.duree_jours === 30 ? p.totalMois : plan.duree_jours ? f(p.total, { n: plan.duree_jours }) : null
+  return plan.par_jour
+    ? [p.parJour, plan.duree_jours ? f(p.pendant, { j: dureePlan(plan.duree_jours, p) }) : p.sansLimite, ...(total ? [total] : []), f(p.prixEmail, { prix: dollar(plan.prix_email) })]
+    : [f(p.enReserve, { n: plan.emails }), p.sansLimite, f(p.prixEmail, { prix: dollar(plan.prix_email) })]
+}
 
 /** Un plan en carte de tarif. Le texte vient des champs du plan (administration).
  *  Les classes pr-* n'animent qu'a l'interieur d'une Scene (accueil) ; ailleurs, la carte est fixe. */
@@ -24,12 +39,7 @@ export async function CartePlan({
   const d = await dico()
   const { dollar } = formateurs(d.locale)
   const p = d.plan
-  const inclus = [
-    f(plan.par_jour ? p.parJour : p.enReserve, { n: plan.credits }),
-    plan.duree_jours ? (plan.duree_jours === 365 ? p.pendantUnAn : f(p.pendant, { j: plan.duree_jours })) : p.sansLimite,
-    f(p.prixCredit, { prix: dollar(plan.prix_credit) }),
-    ...(plan.alertes_par_semaine ? [f(p.emailsMensuels, { n: emailsParMois(plan.alertes_par_semaine) })] : []),
-  ]
+  const inclus = lignesPlan(plan, p, dollar)
   return (
     <div
       style={style}
@@ -49,12 +59,12 @@ export async function CartePlan({
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
         {plan.par_jour
-          ? plan.duree_jours ? f(p.descJourDuree, { j: plan.duree_jours === 365 ? p.unAn : plan.duree_jours }) : p.descJour
+          ? plan.duree_jours ? f(p.descJourDuree, { j: dureePlan(plan.duree_jours, p) }) : p.descJour
           : p.descLot}
       </p>
       <p className="mt-6 flex items-baseline gap-2">
         <span className="font-chiffres text-5xl leading-none font-light">{dollar(plan.prix)}</span>
-        <span className="text-sm text-muted-foreground">{plan.par_jour && plan.duree_jours ? (plan.duree_jours === 365 ? p.parAn : f(p.parDuree, { j: plan.duree_jours })) : p.uneFois}</span>
+        <span className="text-sm text-muted-foreground">{plan.par_jour && plan.duree_jours ? f(p.parDuree, { j: dureePlan(plan.duree_jours, p) }) : p.uneFois}</span>
       </p>
       <div className="mt-6">{action}</div>
       <ul className="mt-6 grid gap-2.5 text-sm" aria-label={p.inclus}>

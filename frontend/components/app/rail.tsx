@@ -9,6 +9,7 @@ import {
   MapIcon,
   SettingsIcon,
   SparklesIcon,
+  UserRoundCogIcon,
   UsersRoundIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -30,6 +31,7 @@ export const ICONES = {
   carte: MapIcon,
   taches: ListChecksIcon,
   abonnements: UsersRoundIcon,
+  utilisateurs: UserRoundCogIcon,
   abonnement: CoinsIcon,
   notifications: BellIcon,
   parametres: SettingsIcon,
@@ -151,6 +153,7 @@ const TITRES: [RegExp, keyof Dico["titres"]][] = [
   [/^\/compte/, "motDePasse"],
   [/^\/admin\/taches/, "taches"],
   [/^\/admin\/abonnements/, "abonnements"],
+  [/^\/admin\/utilisateurs/, "utilisateurs"],
   [/^\/admin\/parametres/, "parametres"],
 ]
 

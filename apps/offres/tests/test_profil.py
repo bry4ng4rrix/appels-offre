@@ -212,11 +212,11 @@ class Alertes(TestCase):
         fiche = Profil.de(self.user)
         fiche.secteurs.add(Secteur.objects.get_or_create(code="informatique", defaults={"nom": "Informatique"})[0])
         fiche.competences.add(Competence.objects.create(nom="Python"))
-        # Tous les jours d'envoi, sans plafond : ces tests ne dependent pas du jour de la semaine.
+        # Tous les jours d'envoi, assez d'emails d'essai : ces tests ne dependent pas du jour de la semaine.
         Preferences.objects.update_or_create(user=self.user, defaults={"jours_alertes": list(range(7))})
         # Repere : seules les offres creees apres comptent.
         Parametres.objects.update_or_create(pk=1, defaults={"alertes_depuis": timezone.now() - timedelta(seconds=1),
-                                                            "alertes_sans_abonnement": 7})
+                                                            "emails_gratuits": 100})
 
     def offre(self, id, **champs):
         return Offre.objects.create(**({"id": id, "source": "test", "titre": f"Developpeur Python {id}",

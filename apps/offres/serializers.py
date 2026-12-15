@@ -7,12 +7,13 @@ formulaires du site (forms.py), l'administration par operations.py. Ici, les
 types et les bornes, rien de plus.
 """
 
+from django.db.models import F
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from .comptes import est_admin
 from .forms import CVForm, DomainesForm, InfosPersonnellesForm, InfosProForm, PreferencesForm
-from .models import (Abonnement, CleApi, Consultation, Inscription, Paiement, Parametres, Plan, Preferences, ResumeIA,
+from .models import (Abonnement, CleApi, Paiement, Parametres, Plan, Preferences, ResumeIA,
                      Profil, Suivi)
 from .operations import CRITERES_SCORE, NOTE_MAX
 from .services import geo
@@ -74,28 +75,17 @@ class ReferenceSerializer(S.Serializer):
     regions = ChoixSerializer(many=True, help_text="Valeurs de ?region=.")
     statuts_suivi = ChoixSerializer(many=True)
     profil = ReferenceProfilSerializer(help_text="Choix du profil, designes par id.")
-    essai_jours = S.IntegerField(help_text="Durée de l'essai gratuit des nouveaux comptes.")
+    emails_gratuits = S.IntegerField(help_text="Emails d'essai offerts à chaque nouveau compte.")
     paiement_en_ligne = S.BooleanField(help_text="Papi.mg configuré : les plans se paient en ligne.")
 
 
 # ------------------------------------------------------------------ compte
 
-def credits(user) -> dict:
-    if est_admin(user):
-        return {"illimites": True}
-    du_jour, lots = Consultation.du_jour(user)
-    essai = Inscription.essai(user)
-    return {"illimites": bool(essai), "essai_jusqu_au": essai, "du_jour": du_jour, "lots": lots,
-            "total": du_jour + lots}
-
-
-class CreditsSerializer(S.Serializer):
-    illimites = S.BooleanField(help_text="Admin, ou essai gratuit en cours : aucune limite.")
-    essai_jusqu_au = S.DateField(required=False, allow_null=True,
-                                 help_text="Dernier jour de l'essai gratuit en cours ; absent pour un admin.")
-    du_jour = S.IntegerField(required=False, help_text="Credits du jour (abonnements par jour).")
-    lots = S.IntegerField(required=False, help_text="Credits de lots d'abonnement en reserve.")
-    total = S.IntegerField(required=False)
+class EmailsSerializer(S.Serializer):
+    illimites = S.BooleanField(help_text="Admin : aucune limite.")
+    par_jour_jusqu_au = S.DateField(allow_null=True, help_text="Abonnement au jour : un email par jour jusqu'à cette date.")
+    lots = S.IntegerField(help_text="Emails de lots en réserve.")
+    gratuits = S.IntegerField(help_text="Emails d'essai restants.")
 
 
 class MoiSerializer(S.Serializer):
@@ -106,7 +96,6 @@ class MoiSerializer(S.Serializer):
     admin = S.BooleanField()
     avatar = S.CharField(allow_null=True)
     completion = S.IntegerField(help_text="Profil rempli, en %.")
-    credits = CreditsSerializer()
 
 
 # ------------------------------------------------------------------ offres
@@ -186,7 +175,6 @@ class OffreDetailSerializer(OffreSerializer):
     raison = S.CharField(allow_null=True)
     date_ajout = S.DateTimeField()
     lien_verifie_le = S.DateTimeField(allow_null=True)
-    deja_consultee = S.BooleanField(help_text="Ouverte aujourd'hui : la rouvrir est gratuit.")
     voisines = VoisineSerializer(many=True)
     suivi = SuiviSerializer(source="suivi_api", allow_null=True, required=False,
                             help_text="Admins seulement.")
@@ -200,13 +188,6 @@ class OffreDetailSerializer(OffreSerializer):
 
 class ConsulterSerializer(S.Serializer):
     lien = S.URLField()
-    credits = CreditsSerializer()
-
-
-class CreditsEpuisesSerializer(S.Serializer):
-    erreur = S.CharField()
-    code = S.ChoiceField(choices=["credits_epuises"])
-    credits = CreditsSerializer()
 
 
 class PointCarteSerializer(S.Serializer):
@@ -295,8 +276,7 @@ class PreferencesSerializer(SectionSerializer):
     alertes = S.ListField(child=S.ChoiceField(choices=Preferences.ALERTES), required=False,
                           help_text="Contenu de l'email du jour.")
     jours_alertes = S.ListField(child=S.IntegerField(min_value=0, max_value=6), required=False,
-                                help_text="Jours d'envoi, lundi = 0. Pas plus que alertes_quota.")
-    alertes_quota = S.IntegerField(read_only=True, help_text="Jours d'envoi par semaine permis par l'abonnement.")
+                                help_text="Jours d'envoi, lundi = 0.")
     heure_alertes = S.CharField(read_only=True, help_text="Heure d'envoi (HH:MM, Madagascar).")
 
 
@@ -332,15 +312,14 @@ class ProfilSerializer(S.Serializer):
 # ------------------------------------------------------------- abonnements
 
 class PlanSerializer(S.ModelSerializer):
-    prix_credit = S.DecimalField(max_digits=12, decimal_places=4, coerce_to_string=False, read_only=True,
-                                 help_text="Prix d'un credit en dollars, pour comparer les plans.")
+    prix_email = S.DecimalField(max_digits=12, decimal_places=4, coerce_to_string=False, read_only=True,
+                                help_text="Prix d'un email en dollars, pour comparer les plans.")
     prix_ariary = S.IntegerField(read_only=True, help_text="Montant payé en ligne (Papi : ariary seulement).")
 
     class Meta:
         model = Plan
-        fields = ["id", "nom", "prix", "credits", "par_jour", "duree_jours", "actif", "prix_credit", "prix_ariary",
-                  "alertes_par_semaine"]
-        extra_kwargs = {"credits": {"min_value": 1}, "prix": {"coerce_to_string": False}}
+        fields = ["id", "nom", "prix", "emails", "par_jour", "duree_jours", "actif", "prix_email", "prix_ariary"]
+        extra_kwargs = {"emails": {"min_value": 1}, "prix": {"coerce_to_string": False}}
 
 
 class PlanCourtSerializer(S.Serializer):
@@ -358,8 +337,7 @@ class AbonnementSerializer(S.Serializer):
     demande_le = S.DateTimeField()
     debut = S.DateField(allow_null=True)
     fin = S.DateField(allow_null=True, help_text="Dernier jour inclus ; null : sans fin.")
-    credits_jour = S.IntegerField()
-    credits_restants = S.IntegerField()
+    emails_restants = S.IntegerField(help_text="Lot : emails restants ; 0 pour un abonnement au jour.")
 
     def get_etat(self, demande) -> str:
         """attente, refuse, actif ou termine."""
@@ -387,8 +365,35 @@ class AbonnementAdminSerializer(AbonnementSerializer):
         return (paiement.methode or "Papi") if paiement else None
 
 
+class UtilisateurAdminSerializer(S.Serializer):
+    """Un compte pour la page admin Utilisateurs : `statut` et `emails` viennent de services.alertes.solde."""
+
+    id = S.IntegerField()
+    email = S.EmailField()
+    nom = S.CharField(source="get_full_name", allow_blank=True)
+    inscrit_le = S.DateTimeField(source="date_joined")
+    derniere_connexion = S.DateTimeField(source="last_login", allow_null=True)
+    actif = S.BooleanField(source="is_active", help_text="Faux : compte suspendu.")
+    admin = S.SerializerMethodField()
+    abonnement = S.SerializerMethodField(help_text="Plan actif qui finit le plus tard ; null : aucun.")
+    emails = S.SerializerMethodField()
+
+    def get_admin(self, user) -> bool:
+        return est_admin(user)
+
+    @extend_schema_field(AbonnementSerializer(allow_null=True))
+    def get_abonnement(self, user):
+        actif = Abonnement.actifs(user).select_related("plan").order_by(F("fin").desc(nulls_first=True)).first()
+        return AbonnementSerializer(actif).data if actif else None
+
+    @extend_schema_field(EmailsSerializer)
+    def get_emails(self, user):
+        from .services.alertes import solde
+        return EmailsSerializer(solde(user)).data
+
+
 class MesAbonnementsSerializer(S.Serializer):
-    credits = CreditsSerializer()
+    emails = EmailsSerializer()
     abonnements = AbonnementSerializer(many=True)
 
 
@@ -549,8 +554,8 @@ class EmailSerializer(S.Serializer):
                                     help_text="Vide : inchangé.")
     destinataires = S.ListField(child=S.CharField(), required=False)
     heure_alertes = S.RegexField(r"^\d{2}:\d{2}$", required=False, help_text="HH:MM, email du jour des utilisateurs.")
-    alertes_sans_abonnement = S.IntegerField(min_value=0, max_value=7, required=False,
-                                             help_text="Jours d'emails par semaine sans abonnement.")
+    emails_gratuits = S.IntegerField(min_value=0, max_value=1000, required=False,
+                                     help_text="Emails d'essai offerts à chaque compte.")
 
 
 class EmailEnregistreSerializer(MessageSerializer):
@@ -600,7 +605,7 @@ class ParametresEmailSerializer(S.Serializer):
     destinataires = S.ListField(child=S.CharField())
     securites = ChoixSerializer(many=True)
     heure_alertes = S.CharField(help_text="HH:MM, email du jour des utilisateurs.")
-    alertes_sans_abonnement = S.IntegerField(help_text="Jours d'emails par semaine sans abonnement.")
+    emails_gratuits = S.IntegerField(help_text="Emails d'essai offerts à chaque compte.")
 
 
 class ParametresSerializer(S.Serializer):

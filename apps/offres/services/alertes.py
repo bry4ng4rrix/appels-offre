@@ -7,10 +7,11 @@
 2. Une fois par jour, a l'heure reglee par l'admin (Parametres.heure_alertes), le
    planificateur lance `envoyer_alertes` : `envoyer_du_jour` ecrit a chaque utilisateur
    dont c'est un jour d'envoi un seul email avec ce qu'il a choisi de recevoir.
-3. Jours d'envoi : choisis par l'utilisateur, plafonnes par son abonnement
-   (Plan.alertes_par_semaine ; sans abonnement : Parametres.alertes_sans_abonnement ;
-   essai gratuit et admins : 7). Echec d'envoi : retente le jour d'envoi suivant,
-   jusqu'a TENTATIVES_MAX pour les offres.
+3. Jours d'envoi : choisis par l'utilisateur. Chaque email est paye, dans cet ordre, par
+   un abonnement au jour (un email par jour), un lot (Abonnement.emails_restants) ou les
+   emails d'essai (Parametres.emails_gratuits) ; admins : sans limite. Plus rien : pas
+   d'email, les offres attendent. Echec d'envoi : rien n'est decompte, retente le jour
+   d'envoi suivant, jusqu'a TENTATIVES_MAX pour les offres.
 
 Seules les adresses verifiees recoivent des emails : sinon n'importe qui pourrait
 faire envoyer des emails a l'adresse d'un autre.
@@ -26,7 +27,7 @@ from django.db.models import F, Q
 from django.utils import timezone
 
 from apps.offres.comptes import est_admin
-from apps.offres.models import Abonnement, Consultation, Inscription, Notification, Parametres
+from apps.offres.models import Abonnement, Consultation, Notification, Parametres, Preferences
 from apps.offres.services.correspondance import criteres, ouvertes, score
 from apps.offres.services.notification import NotificationService
 
@@ -74,18 +75,29 @@ def preparer(maintenant=None) -> int:
     return len(a_creer)
 
 
-def jours_autorises(user) -> int:
-    """Jours d'email par semaine permis : le meilleur des abonnements actifs."""
-    if est_admin(user) or Inscription.essai(user):
-        return 7
-    plans = [a.plan.alertes_par_semaine for a in Abonnement.actifs(user).select_related("plan")]
-    return max(plans) if plans else Parametres.charger().alertes_sans_abonnement
+def payeur(user, prefs, gratuits: int, jour=None):
+    """Ce qui paie l'email du jour : "illimite", "jour", un Abonnement (lot) ou "gratuit" ; None : plus rien."""
+    if est_admin(user):
+        return "illimite"
+    actifs = Abonnement.actifs(user, jour).select_related("plan")
+    if any(a.plan.par_jour for a in actifs):
+        return "jour"
+    # Le lot qui expire le plus tot d'abord ; les lots sans fin en dernier.
+    lot = actifs.filter(emails_restants__gt=0).order_by(F("fin").asc(nulls_last=True), "pk").first()
+    if lot:
+        return lot
+    return "gratuit" if prefs.emails_gratuits_envoyes < gratuits else None
 
 
-def jours_effectifs(choisis, quota: int) -> list[int]:
-    """Les jours choisis, dans l'ordre de la semaine, dans la limite du quota
-    (le quota a pu baisser depuis le choix : fin d'essai, d'abonnement)."""
-    return sorted({int(j) for j in choisis if 0 <= int(j) <= 6})[:quota]
+def solde(user) -> dict:
+    """Emails que le compte peut encore recevoir, pour l'ecran Abonnement et l'admin."""
+    if est_admin(user):
+        return {"illimites": True, "par_jour_jusqu_au": None, "lots": 0, "gratuits": 0}
+    actifs = list(Abonnement.actifs(user).select_related("plan"))
+    fins = [a.fin for a in actifs if a.plan.par_jour and a.fin]
+    return {"illimites": False, "par_jour_jusqu_au": max(fins, default=None),
+            "lots": sum(a.emails_restants for a in actifs),
+            "gratuits": max(0, Parametres.charger().emails_gratuits - Preferences.de(user).emails_gratuits_envoyes)}
 
 
 def _lien(chemin: str) -> str:
@@ -148,7 +160,7 @@ def contenu(user, prefs, jour):
             if fin_proche and not relaye:
                 sections.append(["VOTRE ABONNEMENT", "",
                                  f"Votre abonnement « {a.plan.nom} » arrive à échéance le {a.fin:%d/%m/%Y}.",
-                                 "Pour continuer à profiter de vos crédits et de vos alertes sans interruption, "
+                                 "Pour continuer à recevoir vos alertes sans interruption, "
                                  "nous vous invitons à le renouveler dès maintenant :",
                                  _lien("/abonnement"), ""])
                 marques["abonnement"] = a.pk
@@ -187,11 +199,15 @@ def envoyer_du_jour(maintenant=None) -> dict:
     maintenant = maintenant or timezone.now()
     jour = timezone.localdate(maintenant)
     bilan = {"emails": 0, "offres": 0, "echecs": 0}
+    gratuits = Parametres.charger().emails_gratuits
     for user in destinataires().select_related("preferences"):
         prefs = user.preferences
         if prefs.alertes_envoyees_le == jour:
             continue
-        if jour.weekday() not in jours_effectifs(prefs.jours_alertes, jours_autorises(user)):
+        if jour.weekday() not in {int(j) for j in prefs.jours_alertes}:
+            continue
+        paye_par = payeur(user, prefs, gratuits, jour)
+        if paye_par is None:
             continue
         sections, marques = contenu(user, prefs, jour)
         if not sections:
@@ -211,6 +227,10 @@ def envoyer_du_jour(maintenant=None) -> dict:
         if "abonnement" in marques:
             Abonnement.objects.filter(pk=marques["abonnement"]).update(rappel_le=maintenant)
         type(prefs).objects.filter(pk=prefs.pk).update(alertes_envoyees_le=jour)
+        if isinstance(paye_par, Abonnement):
+            Abonnement.objects.filter(pk=paye_par.pk).update(emails_restants=F("emails_restants") - 1)
+        elif paye_par == "gratuit":
+            type(prefs).objects.filter(pk=prefs.pk).update(emails_gratuits_envoyes=F("emails_gratuits_envoyes") + 1)
         bilan["emails"] += 1
         bilan["offres"] += len(ids)
     return bilan

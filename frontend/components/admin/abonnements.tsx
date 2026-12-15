@@ -41,7 +41,7 @@ export function DeciderDemande({ id }: { id: number }) {
   )
 }
 
-/** Creer ou modifier un plan. Les regles (credits >= 1...) sont celles du serveur. */
+/** Creer ou modifier un plan. Les regles (emails >= 1...) sont celles du serveur. */
 export function DialoguePlan({ plan }: { plan?: Plan }) {
   const tx = useDico()
   const [ouvert, setOuvert] = useState(false)
@@ -81,8 +81,8 @@ export function DialoguePlan({ plan }: { plan?: Plan }) {
             <Champ nom="prix" libelle={tx.adminAbo.prix} erreurs={erreurs}>
               <Input id="prix" name="prix" type="number" min={0} step="0.01" defaultValue={plan?.prix} required />
             </Champ>
-            <Champ nom="credits" libelle={tx.adminAbo.credits} erreurs={erreurs}>
-              <Input id="credits" name="credits" type="number" min={1} defaultValue={plan?.credits} required />
+            <Champ nom="emails" libelle={tx.adminAbo.credits} erreurs={erreurs}>
+              <Input id="emails" name="emails" type="number" min={1} defaultValue={plan?.emails ?? 10} required disabled={parJour} />
             </Champ>
           </div>
           <div className="flex items-center justify-between rounded-2xl bg-muted p-3.5">
@@ -92,9 +92,6 @@ export function DialoguePlan({ plan }: { plan?: Plan }) {
           </div>
           <Champ nom="duree_jours" libelle={tx.adminAbo.duree} aide={tx.adminAbo.dureeAide} erreurs={erreurs}>
             <Input id="duree_jours" name="duree_jours" type="number" min={1} defaultValue={plan?.duree_jours ?? ""} />
-          </Champ>
-          <Champ nom="alertes_par_semaine" libelle={tx.adminAbo.emails} aide={tx.adminAbo.emailsAide} erreurs={erreurs}>
-            <Input id="alertes_par_semaine" name="alertes_par_semaine" type="number" min={0} max={7} defaultValue={plan?.alertes_par_semaine ?? 7} required />
           </Champ>
           <div className="flex items-center justify-between rounded-2xl bg-muted p-3.5">
             <Label htmlFor="actif">{tx.adminAbo.propose}</Label>

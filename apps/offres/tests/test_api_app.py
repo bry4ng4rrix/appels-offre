@@ -1,5 +1,5 @@
 """API applicative /api/v1/ (DRF) : connexion allauth headless (X-Session-Token), cookie + CSRF,
-debit, credits, profil, abonnements, routes d'administration et contrat OpenAPI."""
+consultations, profil, abonnements, routes d'administration et contrat OpenAPI."""
 
 import json
 import os
@@ -10,17 +10,15 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from unittest import mock
 
-from datetime import timedelta
 
 from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, TestCase, override_settings
-from django.utils import timezone
 from rest_framework.throttling import UserRateThrottle
 
-from apps.offres.models import (Abonnement, CleApi, Inscription, Offre, Parametres, Plan,
+from apps.offres.models import (Abonnement, CleApi, Consultation, Offre, Parametres, Plan,
                                 Profil, Secteur, Suivi, Tache)
 
 PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
@@ -69,8 +67,6 @@ class Connexion(Api):
         self.jeton = reponse.json()["meta"]["session_token"]
         moi = self.appel("get", "/api/v1/moi/").json()
         self.assertEqual((moi["email"], moi["admin"]), ("nouveau@exemple.org", False))
-        essai = (timezone.localdate() + timedelta(days=13)).isoformat()  # 14 jours, aujourd'hui compris
-        self.assertEqual((moi["credits"]["illimites"], moi["credits"]["essai_jusqu_au"]), (True, essai))
         self.appel("delete", "/_allauth/app/v1/auth/session")
         self.assertEqual(self.appel("get", "/api/v1/moi/").status_code, 401)
 
@@ -159,29 +155,21 @@ class Contrat(Api):
 
 class Offres(Api):
 
-    def test_le_lien_officiel_coute_un_credit_et_n_est_pas_dans_la_liste(self):
+    def test_le_lien_officiel_est_libre_et_n_est_pas_dans_la_liste(self):
         self.connecter_appli("membre@exemple.org")
-        # Sans essai : un lot de 10 credits.
-        Abonnement.objects.create(user=get_user_model().objects.get(email="membre@exemple.org"),
-                                  plan=Plan.objects.get(nom="Standard"), statut=Abonnement.VALIDE,
-                                  debut=timezone.localdate(), credits_restants=10)
         lot = offres(11)
         liste = self.appel("get", "/api/v1/offres/?par_page=5").json()
         self.assertEqual((liste["total"], len(liste["resultats"]), liste["pages"]), (11, 5, 3))
         self.assertNotIn("lien", liste["resultats"][0])
-        for o in lot[:-1]:
+        for o in lot:
             self.assertEqual(self.appel("post", f"/api/v1/offres/{o.pk}/consulter/").json()["lien"], o.lien)
-        epuise = self.appel("post", f"/api/v1/offres/{lot[-1].pk}/consulter/")
-        self.assertEqual((epuise.status_code, epuise.json()["code"]), (402, "credits_epuises"))
         fiche = self.appel("get", f"/api/v1/offres/{lot[0].pk}/").json()
-        self.assertTrue(fiche["deja_consultee"])
+        self.assertTrue(Consultation.objects.filter(offre_id=lot[0].pk).exists())
         self.assertNotIn("suivi", fiche)
         self.assertNotIn("lien", fiche)
 
     def test_ouvrir_en_rafale_est_freine(self):
         self.connecter_appli("membre@exemple.org")
-        Inscription.objects.create(user=get_user_model().objects.get(email="membre@exemple.org"),
-                                   essai_jusqu_au=timezone.localdate())
         o = offres(1)[0]
         with mock.patch.dict(UserRateThrottle.THROTTLE_RATES, {"consulter": "2/min"}):
             codes = [self.appel("post", f"/api/v1/offres/{o.pk}/consulter/").status_code for _ in range(3)]
@@ -261,8 +249,7 @@ class ProfilEtAbonnement(Api):
         self.assertEqual(self.appel("post", f"/api/v1/admin/abonnements/{pk}/valider/").json()["etat"], "actif")
         self.assertEqual(self.appel("post", f"/api/v1/admin/abonnements/{pk}/refuser/").status_code, 404)
         self.jeton = membre
-        self.assertEqual(self.appel("get", "/api/v1/abonnements/").json()["credits"]["du_jour"],
-                         50)
+        self.assertIsNotNone(self.appel("get", "/api/v1/abonnements/").json()["emails"]["par_jour_jusqu_au"])
 
 
 class Administration(Api):
@@ -317,13 +304,13 @@ class Administration(Api):
 
     def test_plans(self):
         annuel = Plan.objects.get(nom="Annuel")
-        self.assertEqual((annuel.prix, annuel.credits, annuel.duree_jours), (99, 100, 365))
-        cree = self.appel("post", "/api/v1/admin/plans/", {"nom": "Annuel test", "prix": 500000, "credits": 100,
+        self.assertEqual((annuel.prix, annuel.par_jour, annuel.duree_jours), (99, True, 365))
+        cree = self.appel("post", "/api/v1/admin/plans/", {"nom": "Annuel test", "prix": 500000,
                                                            "par_jour": True, "duree_jours": 365})
         self.assertEqual(cree.status_code, 201)
-        self.assertEqual((cree.json()["prix"], cree.json()["prix_credit"]), (500000, 13.6986))  # nombres, en dollars
+        self.assertEqual((cree.json()["prix"], cree.json()["prix_email"]), (500000, 1369.8630))  # nombres, en dollars
         pk = cree.json()["id"]
-        self.assertEqual(self.appel("patch", f"/api/v1/admin/plans/{pk}/", {"credits": 0}).status_code, 400)
+        self.assertEqual(self.appel("patch", f"/api/v1/admin/plans/{pk}/", {"emails": 0}).status_code, 400)
         self.assertEqual(self.appel("patch", f"/api/v1/admin/plans/{pk}/", {"actif": False}).json()["actif"], False)
         self.assertNotIn("Annuel test", [p["nom"] for p in self.client.get("/api/v1/plans/").json()])
 

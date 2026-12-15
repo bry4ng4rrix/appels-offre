@@ -53,9 +53,6 @@ def pays_disponibles():
 #: en utilite : on vient ici pour reperer, pas pour tout lire.
 PAR_PAGE = 27  # multiple de 3 : la grille de cartes tombe juste
 
-CREDITS_EPUISES = ("Plus de crédits aujourd'hui. Revenez demain, "
-                   "ou prenez un abonnement depuis le compteur de crédits.")
-
 #: Seuils d'urgence, en jours, pour colorer une echeance.
 URGENT = 7
 PROCHE = 21

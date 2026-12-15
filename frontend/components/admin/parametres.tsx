@@ -137,8 +137,8 @@ export function FormEmail({ email }: { email: Parametres["email"] }) {
           <Champ nom="heure_alertes" libelle={tx.params.heureAlertes} aide={tx.params.heureAlertesAide} erreurs={erreurs}>
             <Input id="heure_alertes" name="heure_alertes" type="time" defaultValue={email.heure_alertes} required />
           </Champ>
-          <Champ nom="alertes_sans_abonnement" libelle={tx.params.sansAbonnement} aide={tx.params.sansAbonnementAide} erreurs={erreurs}>
-            <Input id="alertes_sans_abonnement" name="alertes_sans_abonnement" type="number" min={0} max={7} defaultValue={email.alertes_sans_abonnement} required />
+          <Champ nom="emails_gratuits" libelle={tx.params.sansAbonnement} aide={tx.params.sansAbonnementAide} erreurs={erreurs}>
+            <Input id="emails_gratuits" name="emails_gratuits" type="number" min={0} max={1000} defaultValue={email.emails_gratuits} required />
           </Champ>
         </div>
         <div className="flex flex-wrap gap-2">

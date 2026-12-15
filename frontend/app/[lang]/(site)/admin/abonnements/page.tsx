@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 
+import { dureePlan } from "@/components/abonnement/carte-plan"
 import { DeciderDemande, DialoguePlan } from "@/components/admin/abonnements"
 import { Panneau } from "@/components/app/coque"
 import { EnTetePage, Pagination, Vide, aplatir, avecParams } from "@/components/app/page"
@@ -82,7 +83,7 @@ async function Abonnements({ searchParams }: Pick<PageProps<"/[lang]/admin/abonn
                     {ab.valide_par && <span>{f(a.par, { qui: ab.valide_par })}</span>}
                     {ab.paye_via && <span>{f(a.payeVia, { moyen: ab.paye_via })}</span>}
                   </div>
-                  {ab.statut === "attente" ? <DeciderDemande id={ab.id} /> : <span className="text-sm text-muted-foreground tabular-nums">{f(a.restants, { n: ab.credits_restants })}</span>}
+                  {ab.statut === "attente" ? <DeciderDemande id={ab.id} /> : <span className="text-sm text-muted-foreground tabular-nums">{ab.emails_restants > 0 && f(a.restants, { n: ab.emails_restants })}</span>}
                 </li>
               ))}
             </ul>
@@ -110,8 +111,8 @@ async function Abonnements({ searchParams }: Pick<PageProps<"/[lang]/admin/abonn
               </div>
               <p className="text-3xl font-light">{dollar(plan.prix)}</p>
               <p className="text-sm text-muted-foreground">
-                {plan.par_jour ? f(a.parJourN, { n: plan.credits }) : f(a.lotN, { n: plan.credits })}
-                {plan.duree_jours ? (plan.duree_jours === 365 ? d.plan.unAn : f(a.jours, { j: plan.duree_jours })) : a.sansLimite}. {f(a.leCredit, { prix: dollar(plan.prix_credit) })}
+                {plan.par_jour ? a.parJourN : f(a.lotN, { n: plan.emails })}
+                {plan.duree_jours ? f(a.jours, { j: dureePlan(plan.duree_jours, d.plan) }) : a.sansLimite}. {f(a.leCredit, { prix: dollar(plan.prix_email) })}
               </p>
               <div className="mt-auto">
                 <DialoguePlan plan={plan} />

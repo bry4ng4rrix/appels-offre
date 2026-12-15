@@ -1,4 +1,5 @@
 import os
+from calendar import monthrange
 import re
 from datetime import time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
@@ -418,8 +419,9 @@ class Parametres(models.Model):
     alertes_depuis = models.DateTimeField(null=True, blank=True, editable=False)
     #: Email du jour des utilisateurs (offres pour vous, echeances, fin d'abonnement).
     heure_alertes = models.TimeField("heure de l'email du jour", default=time(7, 0))
-    alertes_sans_abonnement = models.PositiveSmallIntegerField(
-        "jours d'emails par semaine sans abonnement", default=1, validators=[MaxValueValidator(7)])
+    emails_gratuits = models.PositiveSmallIntegerField(
+        "emails d'essai offerts", default=3,
+        help_text="Emails du jour offerts à chaque compte, avant tout abonnement.")
 
     #: Au-dela, le planificateur est tenu pour arrete.
     SILENCE_MAX = timedelta(minutes=3)
@@ -637,6 +639,8 @@ class Preferences(models.Model):
     alertes = models.JSONField("contenu des emails", default=toutes_alertes, blank=True)
     #: Un email par jour au plus : jour du dernier envoi.
     alertes_envoyees_le = models.DateField(null=True, blank=True, editable=False)
+    #: Emails d'essai deja recus (plafond : Parametres.emails_gratuits).
+    emails_gratuits_envoyes = models.PositiveSmallIntegerField(default=0, editable=False)
     #: Score minimal (0-100) d'une offre pour etre suggeree ou notifiee.
     seuil = models.PositiveSmallIntegerField("seuil de pertinence", default=40,
                                              validators=[MaxValueValidator(100)])
@@ -689,18 +693,15 @@ class Plan(models.Model):
     nom = models.CharField(max_length=60)
     prix = models.DecimalField("prix ($)", max_digits=8, decimal_places=2,
                                validators=[MinValueValidator(0)])
-    credits = models.PositiveIntegerField("crédits")
+    emails = models.PositiveIntegerField("emails du lot", default=1,
+                                         help_text="Lot seulement : ignoré pour un plan par jour.")
     par_jour = models.BooleanField(
-        "crédits chaque jour", default=False,
-        help_text="Coché : les crédits sont disponibles chaque jour de la période. "
-                  "Décoché : un lot unique, utilisé une fois les crédits du jour épuisés.")
+        "un email par jour", default=False,
+        help_text="Coché : un email par jour pendant la durée. Décoché : un lot d'emails, sans date limite.")
     duree_jours = models.PositiveSmallIntegerField(
         "durée (jours)", null=True, blank=True,
-        help_text="Vide : sans fin (lot utilisable jusqu'à épuisement).")
+        help_text="30 : un mois calendaire (28 à 31 jours). Vide : sans fin (lot utilisé jusqu'à épuisement).")
     actif = models.BooleanField("proposé", default=True)
-    alertes_par_semaine = models.PositiveSmallIntegerField(
-        "jours d'emails par semaine", default=7, validators=[MaxValueValidator(7)],
-        help_text="Jours où l'abonné peut recevoir son email du jour (0 à 7).")
 
     class Meta:
         db_table = "plans"
@@ -715,14 +716,22 @@ class Plan(models.Model):
         return int((Decimal(self.prix) * settings.ARIARY_PAR_DOLLAR / 100).quantize(Decimal(1), ROUND_HALF_UP)) * 100
 
     @property
-    def prix_credit(self) -> Decimal:
-        """Coût d'un crédit, pour comparer les plans ($, 4 décimales : souvent moins d'un centime)."""
-        total = self.credits * ((self.duree_jours or 1) if self.par_jour else 1)
+    def prix_email(self) -> Decimal:
+        """Coût d'un email, pour comparer les plans ($, 4 décimales)."""
+        total = (self.duree_jours or 1) if self.par_jour else self.emails
         return (Decimal(self.prix) / total).quantize(Decimal("0.0001")) if total else Decimal(0)
+
+    def fin_depuis(self, debut):
+        """Dernier jour inclus d'un abonnement qui commence `debut` ; None : sans fin."""
+        if not self.duree_jours:
+            return None
+        # 30 jours = un mois calendaire : autant d'emails que de jours dans le mois de debut.
+        jours = monthrange(debut.year, debut.month)[1] if self.duree_jours == 30 else self.duree_jours
+        return debut + timedelta(days=jours - 1)
 
 
 class Abonnement(models.Model):
-    """Demande d'un plan par un utilisateur. Les crédits sont copiés du plan à la
+    """Demande d'un plan par un utilisateur. Les emails d'un lot sont copiés du plan à la
     validation : modifier un plan ne change pas les abonnements déjà validés."""
 
     EN_ATTENTE, VALIDE, REFUSE = "attente", "valide", "refuse"
@@ -735,8 +744,7 @@ class Abonnement(models.Model):
     demande_le = models.DateTimeField(auto_now_add=True)
     debut = models.DateField(null=True, blank=True)
     fin = models.DateField(null=True, blank=True, help_text="Dernier jour inclus ; vide = sans fin.")
-    credits_jour = models.PositiveIntegerField("crédits par jour", default=0)
-    credits_restants = models.PositiveIntegerField("crédits du lot restants", default=0)
+    emails_restants = models.PositiveIntegerField("emails du lot restants", default=0)
     valide_par = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
                                    null=True, blank=True, related_name="+")
     #: Email « votre abonnement se termine » deja envoye.
@@ -752,11 +760,9 @@ class Abonnement(models.Model):
     def valider(self, par):
         jour = timezone.localdate()
         self.statut, self.debut, self.valide_par = self.VALIDE, jour, par
-        self.fin = jour + timedelta(days=self.plan.duree_jours - 1) if self.plan.duree_jours else None
-        if self.plan.par_jour:
-            self.credits_jour = self.plan.credits
-        else:
-            self.credits_restants = self.plan.credits
+        self.fin = self.plan.fin_depuis(jour)
+        if not self.plan.par_jour:
+            self.emails_restants = self.plan.emails
         self.save()
 
     def refuser(self):
@@ -831,7 +837,8 @@ class Inscription(models.Model):
     """Création d'un compte : fin de l'essai gratuit et empreintes anti-multicomptes.
     IP et appareil sont gardés en HMAC (voir inscription.py), jamais en clair."""
 
-    #: Durée de l'essai gratuit (consultations illimitées). Aussi écrite dans les textes du frontend.
+    #: shortcut: ancien essai de 14 jours, plus lu depuis que l'essai se compte en emails
+    #: (Parametres.emails_gratuits) ; supprimer ESSAI_JOURS et essai_jusqu_au avec inscription.py.
     ESSAI_JOURS = 14
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
@@ -848,17 +855,10 @@ class Inscription(models.Model):
     def __str__(self):
         return f"{self.user} · essai jusqu'au {self.essai_jusqu_au or '—'}"
 
-    @classmethod
-    def essai(cls, user):
-        """Dernier jour de l'essai gratuit s'il est en cours, sinon None."""
-        fin = cls.objects.filter(user=user).values_list("essai_jusqu_au", flat=True).first()
-        return fin if fin and fin >= timezone.localdate() else None
-
 
 class Consultation(models.Model):
     """Une annonce officielle ouverte par un utilisateur, un jour donné.
-    Unicité (user, offre, jour) : rouvrir la même offre le même jour ne coûte rien.
-    Pendant l'essai gratuit, rien n'est décompté ; ensuite, seuls les abonnements donnent des crédits."""
+    Sert aux rappels « ferme bientôt ». Unicité (user, offre, jour)."""
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                              related_name="consultations")
@@ -871,45 +871,3 @@ class Consultation(models.Model):
         db_table = "consultations"
         constraints = [models.UniqueConstraint(fields=["user", "offre", "jour"],
                                                name="consultation_unique_par_jour")]
-
-    @classmethod
-    def du_jour(cls, user) -> tuple[int, int]:
-        """(crédits du jour restants, crédits de lots restants)."""
-        actifs = Abonnement.actifs(user)
-        quota = actifs.aggregate(n=models.Sum("credits_jour"))["n"] or 0
-        lots = actifs.aggregate(n=models.Sum("credits_restants"))["n"] or 0
-        return max(0, quota - cls.objects.filter(user=user, jour=timezone.localdate()).count()), lots
-
-    @classmethod
-    def restantes(cls, user) -> int:
-        return sum(cls.du_jour(user))
-
-    @classmethod
-    def debiter_verrouille(cls, user, offre) -> bool:
-        """`debiter` dans une transaction, utilisateur verrouillé : deux clics
-        simultanés ne dépassent pas la limite."""
-        from django.contrib.auth import get_user_model
-        from django.db import transaction
-        with transaction.atomic():
-            return cls.debiter(get_user_model().objects.select_for_update().get(pk=user.pk), offre)
-
-    @classmethod
-    def debiter(cls, user, offre) -> bool:
-        """Enregistre l'ouverture de l'offre ; False si plus aucun crédit.
-        À appeler dans une transaction, utilisateur verrouillé."""
-        jour = timezone.localdate()
-        if cls.objects.filter(user=user, offre=offre, jour=jour).exists():
-            return True
-        if Inscription.essai(user):
-            cls.objects.create(user=user, offre=offre, jour=jour)
-            return True
-        du_jour, _ = cls.du_jour(user)
-        if not du_jour:
-            # Lot qui expire le plus tôt d'abord ; les lots sans fin en dernier.
-            lot = (Abonnement.actifs(user).filter(credits_restants__gt=0)
-                   .order_by(models.F("fin").asc(nulls_last=True), "pk").first())
-            if not lot:
-                return False
-            Abonnement.objects.filter(pk=lot.pk).update(credits_restants=models.F("credits_restants") - 1)
-        cls.objects.create(user=user, offre=offre, jour=jour)
-        return True

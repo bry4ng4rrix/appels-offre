@@ -9,14 +9,16 @@ Contrat exact : /api/v1/schema/ (OpenAPI 3). Les clients TypeScript et Dart
 s'en generent (voir docs/API.md). Socle commun
 (authentification, droits, debit, pagination, erreurs) : api_drf.py. Formes des
 donnees : serializers.py. Aucune regle metier ici : filtres et echeances
-(requetes), credits (models.Consultation), profil (forms), administration
+(requetes), consultations (models.Consultation), profil (forms), administration
 (operations). Cette couche traduit en HTTP, rien de plus.
 """
 
 import hmac
 import json
 
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_not_required
+from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -24,7 +26,7 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers as champs
 from rest_framework import status
 from rest_framework.decorators import (api_view, parser_classes, permission_classes,
@@ -39,14 +41,14 @@ from . import operations
 from . import serializers as s
 from .api_drf import Binaire, EstAdmin, Refus, appliquer, paginer
 from .comptes import est_admin
-from .models import (Abonnement, Categorie, CleApi, Consultation, Inscription, Notification, Offre,
+from .models import (Abonnement, Categorie, CleApi, Consultation, Notification, Offre,
                      Paiement, Parametres, Pays, Plan, Preferences, Profil, ResumeIA, Secteur, Suivi, Tache)
 from .scrapers import REGISTRE_SCRAPERS
 from .services import alertes, geo, papi, resume_ia
 from .services.correspondance import suggestions
 from .views_api import donnees_sources, donnees_statistiques
 from .views_profil import _resume, deposer_cv, demander_plan, supprimer_cv
-from .requetes import (CREDITS_EPUISES, _contexte_parametres, _contexte_pays,
+from .requetes import (_contexte_parametres, _contexte_pays,
                         _contexte_pertinence, _contexte_secteurs, _contexte_sources,
                         agreger_par_lieu, annoter, filtrer, libelles_secteurs, pays_disponibles,
                         secteurs_disponibles)
@@ -111,6 +113,7 @@ PageNotifications = s.page_de(s.NotificationSerializer, "PageNotifications",
                               alertes_actives=champs.BooleanField())
 PageAbonnements = s.page_de(s.AbonnementAdminSerializer, "PageAbonnementsAdmin",
                             en_attente=champs.IntegerField())
+PageUtilisateurs = s.page_de(s.UtilisateurAdminSerializer, "PageUtilisateurs")
 PageSuivi = s.page_de(s.SuiviLigneSerializer, "PageSuivi")
 
 
@@ -135,7 +138,7 @@ def reference(request):
             "types_contrat": s.choix(Profil.CONTRATS), "disponibilites": s.choix(Profil.DISPONIBILITES),
             "modes_travail": s.choix(Profil.MODES),
         },
-        "essai_jours": Inscription.ESSAI_JOURS,
+        "emails_gratuits": Parametres.charger().emails_gratuits,
         "paiement_en_ligne": papi.actif(),
     }).data)
 
@@ -160,12 +163,11 @@ def _avatar(user, fiche) -> str | None:
 @extend_schema(tags=["compte"], responses={200: s.MoiSerializer, **ERREURS})
 @api_view(["GET"])
 def moi(request):
-    """GET /api/v1/moi/ — le compte connecté, son rôle et ses crédits."""
+    """GET /api/v1/moi/ — le compte connecté et son rôle."""
     user, fiche = request.user, Profil.de(request.user)
     return Response(s.MoiSerializer({
         "id": user.pk, "email": user.email, "prenom": user.first_name, "nom": user.last_name,
-        "admin": est_admin(user), "avatar": _avatar(user, fiche), "completion": fiche.completion(),
-        "credits": s.credits(user)}).data)
+        "admin": est_admin(user), "avatar": _avatar(user, fiche), "completion": fiche.completion()}).data)
 
 
 # ------------------------------------------------------------------ offres
@@ -187,28 +189,21 @@ def offre(request, offre_id):
     fiche = annoter(get_object_or_404(Offre, pk=offre_id), libelles=libelles_secteurs())
     fiche.voisines = (Offre.objects.filter(source=fiche.source, pertinent=True)
                       .exclude(pk=fiche.pk).order_by("date_limite")[:5])
-    fiche.deja_consultee = Consultation.objects.filter(
-        user=request.user, offre=fiche, jour=timezone.localdate()).exists()
     fiche.suivi_api = Suivi.objects.filter(offre_id=fiche.pk).first()
     return Response(s.OffreDetailSerializer(fiche, context={"request": request}).data)
 
 
 @extend_schema(tags=["offres"], request=None, responses={
-    200: s.ConsulterSerializer,
-    402: OpenApiResponse(s.CreditsEpuisesSerializer, description="Plus de crédits : proposer un plan."),
-    **ERREURS})
+    200: s.ConsulterSerializer, **ERREURS})
 @api_view(["POST"])
 @throttle_classes([UserRateThrottle, ConsulterThrottle])
 def consulter(request, offre_id):
-    """POST /api/v1/offres/<id>/consulter/ — le lien officiel, contre un crédit (gratuit si déjà ouverte aujourd'hui)."""
+    """POST /api/v1/offres/<id>/consulter/ — le lien officiel ; l'ouverture est notée pour le rappel « ferme bientôt »."""
     fiche = get_object_or_404(Offre, pk=offre_id)
     if not fiche.lien:
         raise Refus("Cette offre n'a pas d'annonce officielle.", status.HTTP_404_NOT_FOUND)
-    user = request.user
-    if not est_admin(user) and not Consultation.debiter_verrouille(user, fiche):
-        return Response({"erreur": CREDITS_EPUISES, "code": "credits_epuises",
-                         "credits": s.credits(user)}, status=status.HTTP_402_PAYMENT_REQUIRED)
-    return Response({"lien": fiche.lien, "credits": s.credits(user)})
+    Consultation.objects.get_or_create(user=request.user, offre=fiche, jour=timezone.localdate())
+    return Response({"lien": fiche.lien})
 
 
 def _langue_resume(langue):
@@ -281,7 +276,7 @@ def profil_dict(user) -> dict:
                         "villes": prefs.villes, "types_offres": prefs.types_offres,
                         "teletravail": prefs.teletravail, "seuil": prefs.seuil,
                         "notifications": prefs.notifications, "alertes": prefs.alertes,
-                        "jours_alertes": prefs.jours_alertes, "alertes_quota": alertes.jours_autorises(user),
+                        "jours_alertes": prefs.jours_alertes,
                         "heure_alertes": f"{Parametres.charger().heure_alertes:%H:%M}"},
         "photo": _avatar(user, fiche),
         "cv": {"nom": fiche.cv_nom, "depose_le": fiche.cv_depose_le} if fiche.cv else None,
@@ -370,7 +365,7 @@ def notifications(request):
                responses={201: s.DemandeCreeeSerializer, 409: s.ErreurSerializer, **ERREURS})
 @api_view(["GET", "POST"])
 def abonnements(request):
-    """GET|POST /api/v1/abonnements/ — mes demandes et crédits ; demander un plan."""
+    """GET|POST /api/v1/abonnements/ — mes demandes et mes emails restants ; demander un plan."""
     user = request.user
     if request.method == "POST":
         plan = _saisie(s.DemandeSerializer, request)["plan"]
@@ -378,7 +373,7 @@ def abonnements(request):
         return Response({"message": f"Demande « {plan.nom} » envoyée. Elle sera activée à réception du paiement.",
                          "abonnement": s.AbonnementSerializer(demande).data}, status=status.HTTP_201_CREATED)
     return Response(s.MesAbonnementsSerializer({
-        "credits": s.credits(user), "abonnements": user.abonnements.select_related("plan")[:50]}).data)
+        "emails": alertes.solde(user), "abonnements": user.abonnements.select_related("plan")[:50]}).data)
 
 
 @extend_schema(tags=["abonnements"], request=s.DemandeSerializer,
@@ -505,6 +500,53 @@ def admin_exporter(request):
     return exporter(request._request)
 
 
+# ------------------------------------------------------- admin utilisateurs
+
+@extend_schema(tags=["admin"], responses=PageUtilisateurs, parameters=[
+    OpenApiParameter("q", str, description="Email ou nom."),
+    OpenApiParameter("statut", str, enum=["actifs", "suspendus"])] + PAGINATION)
+@api_view(["GET"])
+@permission_classes(ADMIN)
+def admin_utilisateurs(request):
+    """GET /api/v1/admin/utilisateurs/ — les comptes inscrits, les plus récents d'abord."""
+    lot = get_user_model().objects.order_by("-date_joined")
+    if q := request.GET.get("q", "").strip():
+        lot = lot.filter(Q(email__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q))
+    statut = request.GET.get("statut")
+    if statut in ("actifs", "suspendus"):
+        lot = lot.filter(is_active=statut == "actifs")
+    return paginer(request, lot, s.UtilisateurAdminSerializer, taille=30)
+
+
+def _compte_gere(request, user_id):
+    """Un compte que l'admin peut suspendre ou supprimer : ni le sien, ni celui d'un autre admin."""
+    user = get_object_or_404(get_user_model(), pk=user_id)
+    if user.pk == request.user.pk or est_admin(user):
+        raise Refus("Les comptes administrateurs se gèrent dans l'admin Django.", status.HTTP_403_FORBIDDEN)
+    return user
+
+
+@extend_schema(tags=["admin"], request=None, responses={200: s.UtilisateurAdminSerializer, **ERREURS})
+@api_view(["POST"])
+@permission_classes(ADMIN)
+def admin_utilisateur_suspendre(request, user_id):
+    """POST /api/v1/admin/utilisateurs/<id>/suspendre/ — suspend le compte, ou le réactive s'il l'était.
+    Suspendu : plus de connexion ni d'email ; ses données restent."""
+    user = _compte_gere(request, user_id)
+    user.is_active = not user.is_active
+    user.save(update_fields=["is_active"])
+    return Response(s.UtilisateurAdminSerializer(user).data)
+
+
+@extend_schema(tags=["admin"], request=None, responses={204: None, **ERREURS})
+@api_view(["DELETE"])
+@permission_classes(ADMIN)
+def admin_utilisateur(request, user_id):
+    """DELETE /api/v1/admin/utilisateurs/<id>/ — supprime le compte et tout ce qui lui appartient."""
+    _compte_gere(request, user_id).delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)
+
+
 # ------------------------------------------------------- admin abonnements
 
 @extend_schema(tags=["admin"], responses=PageAbonnements, parameters=[
@@ -530,7 +572,7 @@ def _demande_en_attente(abonnement_id):
 @api_view(["POST"])
 @permission_classes(ADMIN)
 def admin_abonnement_valider(request, abonnement_id):
-    """POST /api/v1/admin/abonnements/<id>/valider/ — paiement reçu : les crédits sont actifs."""
+    """POST /api/v1/admin/abonnements/<id>/valider/ — paiement reçu : l'abonnement est actif."""
     demande = _demande_en_attente(abonnement_id)
     demande.valider(request.user)
     return Response(s.AbonnementAdminSerializer(demande).data)
@@ -566,7 +608,7 @@ def admin_plans(request):
 @api_view(["GET", "PUT", "PATCH"])
 @permission_classes(ADMIN)
 def admin_plan(request, plan_id):
-    """GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs crédits)."""
+    """GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs emails)."""
     plan = get_object_or_404(Plan, pk=plan_id)
     if request.method == "GET":
         return Response(s.PlanSerializer(plan).data)
@@ -670,7 +712,7 @@ def admin_parametres(request):
                   "destinataires": reglages.liste_destinataires(),
                   "securites": s.choix(Parametres.SECURITES_SMTP),
                   "heure_alertes": f"{reglages.heure_alertes:%H:%M}",
-                  "alertes_sans_abonnement": reglages.alertes_sans_abonnement},
+                  "emails_gratuits": reglages.emails_gratuits},
         "pertinence": [{"code": c, "libelle": l, "poids": p}
                        for c, l, p in _contexte_pertinence(reglages)["criteres_score"]],
         "sources": [{"source": l["scraper"].source_key, "nom": l["scraper"].nom, "site": l["scraper"].site,

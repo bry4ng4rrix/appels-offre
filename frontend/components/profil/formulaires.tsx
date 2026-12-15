@@ -288,7 +288,7 @@ function Preferences({ profil, choix }: { profil: Profil; choix: Reference }) {
           <Champ
             nom="jours_alertes"
             libelle={tx.profil.joursEmail}
-            aide={f(p.alertes_quota === 7 ? tx.profil.joursTous : tx.profil.joursQuota, { n: p.alertes_quota, heure: p.heure_alertes })}
+            aide={f(tx.profil.joursTous, { heure: p.heure_alertes })}
             erreurs={erreurs}
           >
             <Puces
@@ -296,7 +296,6 @@ function Preferences({ profil, choix }: { profil: Profil; choix: Reference }) {
               etiquette={tx.profil.joursEmail}
               options={jours}
               valeurs={(p.jours_alertes ?? []).map(String)}
-              max={p.alertes_quota}
             />
           </Champ>
         </div>

@@ -155,17 +155,6 @@ class PreferencesForm(Habille, forms.ModelForm):
     def clean_villes(self):
         return ", ".join(liste(self.cleaned_data["villes"]))
 
-    def clean(self):
-        donnees = super().clean()
-        from .services.alertes import jours_autorises
-
-        jours = donnees.get("jours_alertes") or []
-        quota = jours_autorises(self.instance.user)
-        if donnees.get("notifications") and len(jours) > quota:
-            self.add_error("jours_alertes", f"Votre formule permet {quota} jour(s) d'envoi par semaine : "
-                                            f"décochez-en {len(jours) - quota}.")
-        return donnees
-
 
 class CVForm(forms.Form):
     fichier = forms.FileField(label="CV", validators=[verifier_cv], widget=forms.FileInput(

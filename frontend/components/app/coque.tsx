@@ -5,7 +5,6 @@ import { Suspense } from "react"
 import { BasculeTheme } from "@/components/app/bascule-theme"
 import { ChoixLangue } from "@/components/app/choix-langue"
 import { BoutonLien } from "@/components/app/bouton-lien"
-import { PastilleCredits } from "@/components/app/credits"
 import { LogoLabel, MarqueAO } from "@/components/app/marque"
 import { MenuCompte } from "@/components/app/menu-compte"
 import { BarreMobile, Rail, TitrePage, type LienNav } from "@/components/app/rail"
@@ -44,6 +43,7 @@ async function liensDe(m: Moi | null, d: Dico): Promise<{ liens: LienNav[]; regl
       { href: "/carte", libelle: d.nav.carte, icone: "carte" },
       { href: "/admin/taches", libelle: d.titres.taches, icone: "taches" },
       { href: "/admin/abonnements", libelle: d.titres.abonnements, icone: "abonnements", pastille: attente },
+      { href: "/admin/utilisateurs", libelle: d.titres.utilisateurs, icone: "utilisateurs" },
     ],
     reglages: { href: "/admin/parametres", libelle: d.titres.parametres, icone: "parametres" },
   }
@@ -74,7 +74,6 @@ async function Compte() {
   const nom = [m.prenom, m.nom].filter(Boolean).join(" ")
   return (
     <>
-      {!m.admin && <PastilleCredits credits={m.credits} />}
       <ChoixLangue />
       <BasculeTheme />
       <Link href="/#questions" aria-label={d.nav.aide} className={`${ROND} hidden sm:grid`}>
