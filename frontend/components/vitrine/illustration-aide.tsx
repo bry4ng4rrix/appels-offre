@@ -1,4 +1,6 @@
-import { BellIcon, BookOpenIcon, TicketIcon, LifeBuoyIcon } from "lucide-react"
+import { BellIcon, BookOpenIcon, TicketIcon } from "lucide-react"
+
+import { MarqueAO } from "@/components/app/marque"
 
 import { Scene } from "@/components/vitrine/scene"
 import type { Dico } from "@/lib/i18n"
@@ -14,9 +16,7 @@ export function IllustrationAide({ t, question }: { t: Dico["vitrine"]["faq"]; q
 
       <div className="pr-monte rounded-[22px] bg-popover text-popover-foreground shadow-[0_24px_60px_-34px_var(--ombre)] ring-1 ring-border" style={apres(0.1)}>
         <div className="flex items-center gap-3 border-b px-4 py-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ambre text-ambre-foreground">
-            <LifeBuoyIcon className="size-[18px]" />
-          </span>
+          <MarqueAO className="size-9 text-[0.8rem]" pastille="ring-popover" />
           <div className="min-w-0">
             <p className="truncate text-sm font-medium">{t.aide}</p>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -26,12 +26,15 @@ export function IllustrationAide({ t, question }: { t: Dico["vitrine"]["faq"]; q
           </div>
         </div>
         <div className="grid gap-3 p-4">
-          <p className="pr-arrive ms-8 justify-self-end rounded-2xl rounded-ee-md bg-ambre/20 px-3.5 py-2.5 text-sm" style={apres(0.5)}>
-            {question}
-          </p>
-          <p className="pr-arrive me-6 rounded-2xl rounded-es-md bg-muted px-3.5 py-2.5 text-sm" style={apres(1.3)}>
-            {t.bulleR}
-          </p>
+          <div className="pr-arrive ms-6 flex items-end justify-end gap-2" style={apres(0.5)}>
+            <p className="rounded-2xl rounded-ee-md bg-ambre/20 px-3.5 py-2.5 text-sm">{question}</p>
+            {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+            <img src="/images/avatars/comptabilite.webp" alt="" className="size-6 shrink-0 rounded-full object-cover" />
+          </div>
+          <div className="pr-arrive me-4 flex items-end gap-2" style={apres(1.3)}>
+            <MarqueAO className="size-6 text-[0.55rem]" pastille="ring-popover" />
+            <p className="rounded-2xl rounded-es-md bg-muted px-3.5 py-2.5 text-sm">{t.bulleR}</p>
+          </div>
           <div className="pr-fond flex gap-1.5 ps-1" style={apres(1.9)}>
             {[0, 1, 2].map((i) => (
               <span key={i} className="eq-carte size-1.5 rounded-full bg-muted-foreground/50" style={apres(i * 0.25)} />

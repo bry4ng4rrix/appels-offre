@@ -1,5 +1,4 @@
-import { MailIcon } from "lucide-react"
-
+import { MarqueAO } from "@/components/app/marque"
 import { IconeSecteur } from "@/components/offres/icone-secteur"
 
 const LIGNES = [
@@ -13,9 +12,7 @@ export function ApercuEmail({ libelle, sujet, prefixe }: { libelle: string; suje
   return (
     <div role="img" aria-label={libelle} className="rounded-[22px] bg-background/60 p-4 ring-1 ring-border sm:p-5">
       <div className="flex items-center gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ambre text-ambre-foreground">
-          <MailIcon className="size-4" />
-        </span>
+        <MarqueAO className="size-9 text-[0.8rem]" pastille="ring-background" />
         <div className="min-w-0 flex-1">
           <p className="flex justify-between text-sm font-medium">
             Label Collectes <span className="font-normal text-muted-foreground tabular-nums">07:00</span>

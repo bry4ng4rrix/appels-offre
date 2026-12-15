@@ -20,13 +20,13 @@ import {
   SlidersHorizontalIcon,
   SparklesIcon,
   SplitIcon,
-  UserRoundIcon,
   UserXIcon,
   XIcon,
   type LucideIcon,
 } from "lucide-react"
 
 import { BoutonLien } from "@/components/app/bouton-lien"
+import { MarqueAO } from "@/components/app/marque"
 import { IconeSecteur } from "@/components/offres/icone-secteur"
 import DriftWall from "@/components/vitrine/drift-wall"
 import { Fond, type ImageFond } from "@/components/vitrine/fond"
@@ -249,9 +249,7 @@ function LigneOffre({
 function EnTeteEmail({ sujet, className = "", style }: { sujet: string; className?: string; style?: Css }) {
   return (
     <div className={`flex min-w-0 items-center gap-3 ${className}`} style={style}>
-      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ambre text-ambre-foreground">
-        <MailIcon className="size-4" />
-      </span>
+      <MarqueAO className="size-9 text-[0.8rem]" pastille="ring-popover" />
       <span className="min-w-0 flex-1">
         <span className="flex justify-between gap-2 text-sm font-medium">
           Label Collectes <span className="font-normal text-muted-foreground tabular-nums">07:00</span>
@@ -356,6 +354,7 @@ function AvantApres({ t, d }: { t: T; d: Dico }) {
 
 function Courriel({
   de,
+  photo,
   sujet,
   quand,
   label = false,
@@ -364,6 +363,8 @@ function Courriel({
   style,
 }: {
   de: string
+  /** Visage de l'expediteur (les emails de Label Collectes portent la marque) */
+  photo?: string
   sujet: string
   quand: string
   label?: boolean
@@ -373,11 +374,12 @@ function Courriel({
 }) {
   return (
     <li className={`flex min-w-0 gap-3 px-4 py-3 ${label ? "" : "opacity-60"} ${nouveau ? "bg-ambre/10" : ""} ${className}`} style={style}>
-      <span
-        className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-xs font-medium ${label ? "bg-ambre text-ambre-foreground" : "bg-muted text-muted-foreground"}`}
-      >
-        {label ? <MailIcon className="size-3.5" /> : de[0]}
-      </span>
+      {label ? (
+        <MarqueAO className="mt-0.5 size-7 text-[0.62rem]" pastille="ring-popover" />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien
+        <img src={photo} alt="" className="mt-0.5 size-7 shrink-0 rounded-full object-cover" />
+      )}
       <span className="min-w-0 flex-1">
         <span className="flex items-center justify-between gap-2 text-xs">
           <span className={`truncate ${nouveau ? "font-semibold" : "font-medium"}`}>{de}</span>
@@ -403,9 +405,9 @@ function BoiteMail({ t, d }: { t: T; d: Dico }) {
           <ul className="grid grid-cols-1 content-start divide-y border-b md:border-r md:border-b-0">
             <Courriel label de="Label Collectes" sujet={d.vitrine.emailSujet} quand="07:00" nouveau={e.nouveau} className="pr-arrive" style={apres(1.1)} />
             <Courriel label de="Label Collectes" sujet={e.sujetHier} quand={e.hier} className="pr-arrive" style={apres(0.6)} />
-            <Courriel de={e.autre1} sujet={e.autre1Sujet} quand={e.hier} />
+            <Courriel de={e.autre1} photo="/images/avatars/equipe.webp" sujet={e.autre1Sujet} quand={e.hier} />
             <Courriel label de="Label Collectes" sujet={e.sujetLundi} quand={e.lundi} className="pr-arrive" style={apres(0.1)} />
-            <Courriel de={e.autre2} sujet={e.autre2Sujet} quand={e.lundi} />
+            <Courriel de={e.autre2} photo="/images/avatars/comptabilite.webp" sujet={e.autre2Sujet} quand={e.lundi} />
           </ul>
           <div className="pr-monte grid content-start gap-2.5 p-4 sm:p-5" style={apres(1.7)}>
             <EnTeteEmail sujet={d.vitrine.emailSujet} className="border-b pb-3" />
@@ -476,9 +478,8 @@ function Correspondance({ t }: { t: T }) {
       <Scene role="img" aria-label={m.aria} className="relative grid items-stretch gap-3 md:grid-cols-[minmax(0,15rem)_3.5rem_minmax(0,1fr)] md:gap-0">
         <div className={`pr-glisse self-center rounded-[22px] bg-popover p-4 ring-1 ring-border sm:p-5 ${OMBRE}`} style={apres(0.1)}>
           <div className="flex items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ambre text-ambre-foreground">
-              <UserRoundIcon className="size-5" />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+            <img src="/images/avatars/profil.webp" alt="" className="size-11 shrink-0 rounded-full object-cover ring-2 ring-ambre" />
             <span className="min-w-0">
               <span className="block text-xs text-muted-foreground">{m.profil}</span>
               <span className="block leading-snug font-medium">{m.metier}</span>
