@@ -283,7 +283,7 @@
   },
   "abonnement": { "vosCredits": "Uyarı e-postalarınız", "duJour": "günde e-posta (abonelik)", "duJourJusquAu": "günde e-posta, {date} tarihine kadar", "reserve": "yedekteki e-postalar (paketler)",
     "restantes": "kalan deneme e-postaları", "choisir": "Planınızı seçin", "ajoutent": "Bir plan uyarı e-postaları ekler: istediğiniz zaman alacağınız bir paket ya da bir ay veya bir yıl boyunca günde bir e-posta.",
-    "aucunPlan": "Şu anda sunulan plan yok.", "paiementAvant": "Çevrimiçi ödeme yok: talebinizden sonra tutarı Label Technology'ye ödeyin:", "paiementEnLigne": "Papi.mg ile güvenli çevrimiçi ödeme.",
+    "aucunPlan": "Şu anda sunulan plan yok.", "paiementEnLigne": "Papi.mg ile güvenli çevrimiçi ödeme.",
     "paiementApres": "Abonelik, ödeme onaylanır onaylanmaz etkinleştirilir.", "mesDemandes": "Taleplerim", "plan": "Plan", "etat": "Durum",
     "periode": "Dönem", "creditsRestants": "Kalan e-postalar", "demandeeLe": "Talep tarihi", "du_au": "{debut} – {fin}", "epuisement": "tükenene kadar",
     "intro": "Resmi ilanları aramak, filtrelemek ve açmak ücretsizdir. Planınız kaç uyarı e-postası alacağınızı belirler.",
@@ -292,12 +292,11 @@
   "paiement": { "attente": "Ödeme onaylanıyor…", "attenteTexte": "Aboneliğiniz, ödeme onaylanır onaylanmaz etkinleştirilir. Bu sayfa kendiliğinden güncellenir.", "paye": "Ödeme alındı: {plan} planı etkinleştirildi", "payeTexte": "{montant}, {date} tarihinde {moyen} ile ödendi. Aboneliğiniz etkin.", "expire": "Ödeme bağlantısının süresi doldu", "expireTexte": "Bu bağlantı artık geçerli değil. Ödemek için planınızı yeniden seçin.", "echec": "Ödeme onaylanmadı", "echecTexte": "Ödeme onaylanmadı. Hesabınızdan para çekildiyse, {ref} referansını belirterek contact@labeltechnology.mg adresine yazın.", "reprendre": "Ödemeye devam et", "retour": "Aboneliklere dön", "voirCredits": "Aboneliğimi gör", "reessayer": "Plan seç", "reference": "Referans {ref}", "carte": "banka kartı" },
   "resumeIa": { "titre": "Yapay zekâ özeti", "texte": "İlanın özü (görevler, koşullar, son tarih), yapay zekâ tarafından sizin dilinizde yazılır.", "bouton": "{langue} özetle", "enCours": "Özet yazılıyor… ilk seferde yaklaşık 20 saniye.", "echec": "Özet yazılamadı. Birazdan tekrar deneyin.", "reessayer": "Tekrar dene", "avertissement": "İlandan yapay zekâ tarafından otomatik yazıldı: ayrıntıları resmî ilandan kontrol edin.", "missions": "Görevler", "conditions": "Profil ve koşullar", "pratique": "Pratik bilgiler", "tropDemandes": "Çok fazla özet istendi: bir saat sonra tekrar deneyin." },
   "plan": {
-    "nonReportes": "Günde en fazla bir e-posta: gönderim olmayan gün devretmez.", "payer": "{montant} öde", "moyens": "MVola, Orange Money, Airtel Money veya Visa kart", "autreMoyen": "Havale veya nakit ile öde",
-    "parJour": "Günde bir uyarı e-postası", "prixEmail": "Yani e-posta başına {prix}", "unAn": "1 yıl", "unMois": "1 ay", "nJours": "{j} gün", "total": "Yani {n} e-posta", "totalMois": "Yani aya göre 30 veya 31 e-posta (şubatta 28)", "enReserve": "{n} uyarı e-postası",
+    "nonReportes": "Günde en fazla bir e-posta: gönderim olmayan gün devretmez.", "payer": "{montant} öde", "moyens": "MVola, Orange Money, Airtel Money veya Visa kart", "parJour": "Günde bir uyarı e-postası", "prixEmail": "Yani e-posta başına {prix}", "unAn": "1 yıl", "unMois": "1 ay", "nJours": "{j} gün", "total": "Yani {n} e-posta", "totalMois": "Yani aya göre 30 veya 31 e-posta (şubatta 28)", "enReserve": "{n} uyarı e-postası",
     "pendant": "{j} boyunca", "sansLimite": "Bitiş tarihi yok",
     "recommande": "Önerilen", "descJour": "Her gün bir uyarı e-postası.",
     "descJourDuree": "{j} boyunca her gün bir uyarı e-postası.", "descLot": "İstediğiniz zaman almak üzere bir paket uyarı e-postası.", "parDuree": "/ {j}",
-    "uneFois": "tek seferlik", "inclus": "Dahil", "demander": "Bu planı talep et", "demandeEnvoyee": "Talep gönderildi.", "choisirCe": "Bu planı seç"
+    "uneFois": "tek seferlik", "inclus": "Dahil", "choisirCe": "Bu planı seç"
   },
   "carteMonde": {
     "titre": "{lieux} yerde {n} açık ilan", "texte": "Her nokta bir ülkenin veya şehrin ilanlarını toplar.",
@@ -369,7 +368,6 @@
       "rJour": "Kayıtta birkaç deneme e-postası ücretsizdir. Sonra bir e-posta paketi, istediğiniz zaman ve süre sınırı olmadan alınır; aylık veya yıllık plan, süresi boyunca günde bir e-posta gönderir. Günde asla birden fazla e-posta yok.",
       "qPayer": "Bir planı nasıl etkinleştiririm?",
       "rPayerEnLigne": "Abonelik sayfasında bir plan seçip çevrimiçi ödeyin (MVola, Orange Money, Airtel Money veya Visa kart). Abonelik, ödeme onaylanır onaylanmaz etkinleşir.",
-      "rPayerHorsLigne": "Abonelik sayfasında bir plan talep edin, ardından Label Technology’ye havale veya nakit ödeyin. Abonelik, ödeme onaylanır onaylanmaz etkinleşir.",
       "bulleR": "Hiçbir şey: ücretsiz.",
       "enLigne": "Ekip çevrimiçi",
       "aide": "Yardım merkezi",
@@ -402,7 +400,6 @@
     "c2Texte": "Seçtiğiniz günlerde, size uygun yeni tekliflerle ve yaklaşan son tarihlerle.", "c3Titre": "Herkese açık ilanlar",
     "c3Texte": "Resmi ilanları aramak, filtrelemek ve açmak hiçbir şeye mal olmaz.", "creditsTitre": "Uyarı e-postaları ve abonelikler",
     "creditsTexte": "İlanları aramak, filtrelemek ve açmak ücretsizdir. Planınız uyarı e-postası sayısını belirler.", "plusCredits": "Daha fazla e-posta almak için",
-    "plusCreditsTexte": "Çevrimiçi ödeme yok: abonelik, ödemeniz alınır alınmaz etkinleştirilir.",
     "appel": "Resmî ilanlarıyla birlikte mevcut {n} ilanı görmek için giriş yapın.",
     "secteursTitre": "Sizin alanınız da burada", "secteursTexte": "Şu anda açık ilanlar, sektöre göre. İlanlarını görmek için sektörünüzü seçin.", "nOffres": "{n} açık ilan", "avantagesTitre": "Hiçbir son tarihi kaçırmayın", "avantagesTexte": "Ücretsiz bir hesap, bu sayfanın göstermediklerini size sunar.", "avantage1": "Filtreleriyle tüm ilan listesi: sektör, ülke, tür ve son tarih.", "avantage2": "Profilinize göre öneriler ve uyum oranları.", "avantage3": "Seçtiğiniz günlerde bir özet e-postası.", "avantage4": "Her ilanın kendi dilinizde özeti.", "avantage5": "Herkese açık resmi ilanlar ve hediye deneme uyarı e-postaları.", "emailSujet": "3 yeni ilan profilinize uyuyor", "emailExemple": "Özet e-postası örneği", "secteurs": {"construction": "İnşaat", "education": "Eğitim", "finance": "Finans", "energie": "Enerji", "sante": "Sağlık", "informatique": "Bilişim", "eau": "Su", "transport": "Ulaşım"}
   },

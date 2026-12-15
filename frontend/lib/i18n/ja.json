@@ -283,7 +283,7 @@
   },
   "abonnement": { "vosCredits": "あなたのアラートメール", "duJour": "通/日（サブスクリプション）", "duJourJusquAu": "通/日、{date}まで", "reserve": "通の予備メール（セット）",
     "restantes": "通の試用メールが残っています", "choisir": "プランを選択", "ajoutent": "プランでアラートメールが追加されます：好きなときに受け取れるセット、または1か月か1年間、毎日1通。",
-    "aucunPlan": "現在提供中のプランはありません。", "paiementAvant": "オンライン決済はありません。申し込み後、Label Technology に代金をお支払いください：", "paiementEnLigne": "オンライン決済は Papi.mg で安全に処理されます。",
+    "aucunPlan": "現在提供中のプランはありません。", "paiementEnLigne": "オンライン決済は Papi.mg で安全に処理されます。",
     "paiementApres": "お支払いが確認され次第、サブスクリプションが有効になります。", "mesDemandes": "申し込み履歴", "plan": "プラン", "etat": "状態",
     "periode": "期間", "creditsRestants": "残りのメール", "demandeeLe": "申込日", "du_au": "{debut}〜{fin}", "epuisement": "使い切るまで",
     "intro": "公式公告の検索・絞り込み・閲覧は無料です。受け取るアラートメールの数はプランで決まります。",
@@ -292,12 +292,11 @@
   "paiement": { "attente": "お支払いを確認しています…", "attenteTexte": "お支払いが確認され次第、サブスクリプションが有効になります。このページは自動で更新されます。", "paye": "お支払いを受け付けました：{plan} プランが有効になりました", "payeTexte": "{date}に{moyen}で{montant}をお支払いいただきました。サブスクリプションは有効です。", "expire": "支払いリンクの有効期限が切れました", "expireTexte": "このリンクは無効になりました。もう一度プランを選んでお支払いください。", "echec": "お支払いが確認できませんでした", "echecTexte": "お支払いが確認できませんでした。引き落とされた場合は、参照番号 {ref} を添えて contact@labeltechnology.mg までご連絡ください。", "reprendre": "支払いを再開する", "retour": "サブスクリプションに戻る", "voirCredits": "サブスクリプションを見る", "reessayer": "プランを選ぶ", "reference": "参照番号 {ref}", "carte": "銀行カード" },
   "resumeIa": { "titre": "AIによる要約", "texte": "公告の要点（業務内容、条件、締め切り）をAIがあなたの言語でまとめます。", "bouton": "{langue}で要約する", "enCours": "要約を作成しています…初回は約20秒かかります。", "echec": "要約を作成できませんでした。しばらくしてからもう一度お試しください。", "reessayer": "再試行", "avertissement": "AIが公告をもとに自動作成したものです。詳細は公式の公告でご確認ください。", "missions": "業務内容", "conditions": "応募資格と条件", "pratique": "実務情報", "tropDemandes": "要約のリクエストが多すぎます。1時間後にもう一度お試しください。" },
   "plan": {
-    "nonReportes": "メールは1日1通まで。送信のない日は繰り越されません。", "payer": "{montant} を支払う", "moyens": "MVola、Orange Money、Airtel Money、または Visa カード", "autreMoyen": "振込または現金で支払う",
-    "parJour": "1日1通のアラートメール", "prixEmail": "1通あたり {prix}", "unAn": "1年", "unMois": "1か月", "nJours": "{j}日", "total": "合計 {n} 通", "totalMois": "月により30通または31通（2月は28通）", "enReserve": "アラートメール {n} 通",
+    "nonReportes": "メールは1日1通まで。送信のない日は繰り越されません。", "payer": "{montant} を支払う", "moyens": "MVola、Orange Money、Airtel Money、または Visa カード", "parJour": "1日1通のアラートメール", "prixEmail": "1通あたり {prix}", "unAn": "1年", "unMois": "1か月", "nJours": "{j}日", "total": "合計 {n} 通", "totalMois": "月により30通または31通（2月は28通）", "enReserve": "アラートメール {n} 通",
     "pendant": "{j}間", "sansLimite": "期限なし",
     "recommande": "おすすめ", "descJour": "毎日1通のアラートメール。",
     "descJourDuree": "{j}間、毎日1通のアラートメール。", "descLot": "好きなときに受け取れるアラートメールのセット。", "parDuree": "/ {j}",
-    "uneFois": "1 回限り", "inclus": "含まれるもの", "demander": "このプランを申し込む", "demandeEnvoyee": "申し込みを送信しました。", "choisirCe": "このプランを選ぶ"
+    "uneFois": "1 回限り", "inclus": "含まれるもの", "choisirCe": "このプランを選ぶ"
   },
   "carteMonde": {
     "titre": "{lieux} か所で受付中の案件 {n} 件", "texte": "各ポイントは国または都市ごとの案件をまとめています。",
@@ -369,7 +368,6 @@
       "rJour": "登録時に数通の試用メールが無料です。その後、メールパックは期限なしで好きなときに受け取れます。月額または年額プランは、期間中1日1通のメールを送ります。1日に2通以上届くことはありません。",
       "qPayer": "プランを有効にするには？",
       "rPayerEnLigne": "プランページでプランを選び、オンラインで支払います（MVola、Orange Money、Airtel Money、Visa カード）。支払いが確認されるとすぐにプランが有効になります。",
-      "rPayerHorsLigne": "プランページでプランを申し込み、Label Technology に振込か現金で支払ってください。支払いが確認されるとすぐにプランが有効になります。",
       "bulleR": "無料です。",
       "enLigne": "チームはオンラインです",
       "aide": "ヘルプセンター",
@@ -402,7 +400,6 @@
     "c2Texte": "選んだ曜日に、あなた向けの新着案件と迫る締め切りをお届けします。", "c3Titre": "公告は誰でも閲覧可能",
     "c3Texte": "公式公告の検索・絞り込み・閲覧は無料です。", "creditsTitre": "アラートメールとサブスクリプション",
     "creditsTexte": "公告の検索・絞り込み・閲覧は無料。アラートメールの数はプランで決まります。", "plusCredits": "もっとメールを受け取るには",
-    "plusCreditsTexte": "オンライン決済はありません。お支払いを確認した時点でプランが有効になります。",
     "appel": "ログインすると、利用可能な {n} 件の案件と公式公告を確認できます。",
     "secteursTitre": "あなたの分野もあります", "secteursTexte": "現在募集中の案件を分野別に表示。分野を選ぶと案件を見られます。", "nOffres": "募集中 {n} 件", "avantagesTitre": "締切をもう見逃さない", "avantagesTexte": "無料アカウントなら、このページにない機能が使えます。", "avantage1": "全案件のリストと絞り込み：分野、国、種類、締切。", "avantage2": "プロフィールに合わせた提案と一致度。", "avantage3": "選んだ曜日に届くまとめメール。", "avantage4": "各案件の要約をあなたの言語で。", "avantage5": "公式公告は誰でも閲覧でき、試用アラートメールをプレゼント。", "emailSujet": "プロフィールに合う新着案件が3件あります", "emailExemple": "まとめメールの例", "secteurs": {"construction": "建設", "education": "教育", "finance": "金融", "energie": "エネルギー", "sante": "保健医療", "informatique": "IT", "eau": "水", "transport": "運輸"}
   },

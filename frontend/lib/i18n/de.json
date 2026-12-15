@@ -283,7 +283,7 @@
   },
   "abonnement": { "vosCredits": "Ihre Benachrichtigungs-E-Mails", "duJour": "E-Mail pro Tag (Abonnement)", "duJourJusquAu": "E-Mail pro Tag, bis zum {date}", "reserve": "E-Mails in Reserve (Pakete)",
     "restantes": "verbleibende Test-E-Mails", "choisir": "Wählen Sie Ihren Plan", "ajoutent": "Ein Plan fügt Benachrichtigungs-E-Mails hinzu: ein Paket, das Sie erhalten, wann Sie wollen, oder eine E-Mail pro Tag für einen Monat oder ein Jahr.",
-    "aucunPlan": "Derzeit kein Plan verfügbar.", "paiementAvant": "Keine Online-Zahlung: Zahlen Sie nach Ihrer Anfrage den Betrag an Label Technology:", "paiementEnLigne": "Sichere Online-Zahlung über Papi.mg.",
+    "aucunPlan": "Derzeit kein Plan verfügbar.", "paiementEnLigne": "Sichere Online-Zahlung über Papi.mg.",
     "paiementApres": "Das Abonnement wird aktiviert, sobald die Zahlung bestätigt ist.", "mesDemandes": "Meine Anfragen", "plan": "Plan", "etat": "Status",
     "periode": "Zeitraum", "creditsRestants": "Verbleibende E-Mails", "demandeeLe": "Angefragt am", "du_au": "{debut} bis {fin}", "epuisement": "Verbrauch",
     "intro": "Suchen, filtern und offizielle Ausschreibungen öffnen ist kostenlos. Ihr Plan legt fest, wie viele Benachrichtigungs-E-Mails Sie erhalten.",
@@ -292,12 +292,11 @@
   "paiement": { "attente": "Zahlung wird bestätigt …", "attenteTexte": "Ihr Abonnement wird aktiviert, sobald die Zahlung bestätigt ist. Diese Seite aktualisiert sich von selbst.", "paye": "Zahlung erhalten: Plan {plan} aktiviert", "payeTexte": "{montant} bezahlt per {moyen} am {date}. Ihr Abonnement ist aktiv.", "expire": "Zahlungslink abgelaufen", "expireTexte": "Dieser Link ist nicht mehr gültig. Wählen Sie Ihren Plan erneut, um zu bezahlen.", "echec": "Zahlung nicht bestätigt", "echecTexte": "Die Zahlung wurde nicht bestätigt. Falls Ihr Konto belastet wurde, schreiben Sie an contact@labeltechnology.mg mit der Referenz {ref}.", "reprendre": "Zahlung fortsetzen", "retour": "Zurück zu den Abonnements", "voirCredits": "Mein Abonnement ansehen", "reessayer": "Plan wählen", "reference": "Referenz {ref}", "carte": "Bankkarte" },
   "resumeIa": { "titre": "KI-Zusammenfassung", "texte": "Das Wichtigste der Anzeige (Aufgaben, Anforderungen, Frist), von der KI in Ihrer Sprache verfasst.", "bouton": "Auf {langue} zusammenfassen", "enCours": "Zusammenfassung wird erstellt … beim ersten Mal etwa 20 Sekunden.", "echec": "Die Zusammenfassung konnte nicht erstellt werden. Versuchen Sie es gleich noch einmal.", "reessayer": "Erneut versuchen", "avertissement": "Automatisch von der KI aus der Anzeige verfasst: Prüfen Sie die Details in der offiziellen Anzeige.", "missions": "Aufgaben", "conditions": "Profil und Anforderungen", "pratique": "Praktische Angaben", "tropDemandes": "Zu viele Zusammenfassungen angefordert: Versuchen Sie es in einer Stunde erneut." },
   "plan": {
-    "nonReportes": "Höchstens eine E-Mail pro Tag: Ein Tag ohne Versand wird nicht nachgeholt.", "payer": "{montant} bezahlen", "moyens": "MVola, Orange Money, Airtel Money oder Visa-Karte", "autreMoyen": "Per Überweisung oder bar bezahlen",
-    "parJour": "Eine Benachrichtigungs-E-Mail pro Tag", "prixEmail": "Also {prix} pro E-Mail", "unAn": "1 Jahr", "unMois": "1 Monat", "nJours": "{j} Tage", "total": "Also {n} E-Mails", "totalMois": "Also 30 oder 31 E-Mails je nach Monat (28 im Februar)", "enReserve": "{n} Benachrichtigungs-E-Mails",
+    "nonReportes": "Höchstens eine E-Mail pro Tag: Ein Tag ohne Versand wird nicht nachgeholt.", "payer": "{montant} bezahlen", "moyens": "MVola, Orange Money, Airtel Money oder Visa-Karte", "parJour": "Eine Benachrichtigungs-E-Mail pro Tag", "prixEmail": "Also {prix} pro E-Mail", "unAn": "1 Jahr", "unMois": "1 Monat", "nJours": "{j} Tage", "total": "Also {n} E-Mails", "totalMois": "Also 30 oder 31 E-Mails je nach Monat (28 im Februar)", "enReserve": "{n} Benachrichtigungs-E-Mails",
     "pendant": "Für {j}", "sansLimite": "Ohne Enddatum",
     "recommande": "Empfohlen", "descJour": "Jeden Tag eine Benachrichtigungs-E-Mail.",
     "descJourDuree": "Jeden Tag eine Benachrichtigungs-E-Mail, für {j}.", "descLot": "Ein Paket Benachrichtigungs-E-Mails, zu erhalten, wann Sie wollen.", "parDuree": "/ {j}",
-    "uneFois": "einmalig", "inclus": "Enthalten", "demander": "Diesen Plan anfragen", "demandeEnvoyee": "Anfrage gesendet.", "choisirCe": "Diesen Plan wählen"
+    "uneFois": "einmalig", "inclus": "Enthalten", "choisirCe": "Diesen Plan wählen"
   },
   "carteMonde": {
     "titre": "{n} offene Angebote an {lieux} Orten", "texte": "Jeder Punkt fasst die Angebote eines Landes oder einer Stadt zusammen.",
@@ -369,7 +368,6 @@
       "rJour": "Bei der Anmeldung sind einige Test-E-Mails kostenlos. Danach erhalten Sie ein E-Mail-Paket, wann Sie möchten, ohne Ablaufdatum; ein Monats- oder Jahrestarif sendet während seiner Laufzeit eine E-Mail pro Tag. Nie mehr als eine E-Mail pro Tag.",
       "qPayer": "Wie aktiviere ich einen Tarif?",
       "rPayerEnLigne": "Wählen Sie auf der Seite Abo einen Tarif und bezahlen Sie online (MVola, Orange Money, Airtel Money oder Visa-Karte). Das Abo wird aktiviert, sobald die Zahlung bestätigt ist.",
-      "rPayerHorsLigne": "Fordern Sie auf der Seite Abo einen Tarif an und bezahlen Sie Label Technology per Überweisung oder bar. Das Abo wird aktiviert, sobald die Zahlung bestätigt ist.",
       "bulleR": "Nichts: Es ist kostenlos.",
       "enLigne": "Team online",
       "aide": "Hilfe-Center",
@@ -402,7 +400,6 @@
     "c2Texte": "An den Tagen, die Sie wählen, mit neuen Angeboten für Sie und nahen Fristen.", "c3Titre": "Ausschreibungen frei zugänglich",
     "c3Texte": "Suchen, filtern und offizielle Ausschreibungen öffnen kostet nichts.", "creditsTitre": "Benachrichtigungs-E-Mails und Abonnements",
     "creditsTexte": "Suchen, filtern und Ausschreibungen öffnen ist kostenlos. Ihr Plan legt die Anzahl der Benachrichtigungs-E-Mails fest.", "plusCredits": "Um mehr E-Mails zu erhalten",
-    "plusCreditsTexte": "Keine Online-Zahlung: Das Abonnement wird aktiviert, sobald Ihre Zahlung eingegangen ist.",
     "appel": "Melden Sie sich an, um die {n} verfügbaren Angebote mit ihren offiziellen Bekanntmachungen zu sehen.",
     "secteursTitre": "Ihr Fachgebiet ist dabei", "secteursTexte": "Derzeit offene Angebote nach Sektor. Wählen Sie Ihren, um seine Angebote zu sehen.", "nOffres": "{n} offene Angebote", "avantagesTitre": "Verpassen Sie keine Frist mehr", "avantagesTexte": "Ein kostenloses Konto bietet Ihnen, was diese Seite nicht zeigt.", "avantage1": "Die vollständige Angebotsliste mit Filtern: Sektor, Land, Art und Frist.", "avantage2": "Vorschläge passend zu Ihrem Profil, mit Übereinstimmungsgrad.", "avantage3": "Eine Zusammenfassung per E-Mail, an den Tagen Ihrer Wahl.", "avantage4": "Eine Zusammenfassung jedes Angebots in Ihrer Sprache.", "avantage5": "Offizielle Ausschreibungen frei zugänglich und geschenkte Test-E-Mails.", "emailSujet": "3 neue Angebote passen zu Ihrem Profil", "emailExemple": "Beispiel einer Zusammenfassungs-E-Mail", "secteurs": {"construction": "Bauwesen", "education": "Bildung", "finance": "Finanzen", "energie": "Energie", "sante": "Gesundheit", "informatique": "IT", "eau": "Wasser", "transport": "Transport"}
   },

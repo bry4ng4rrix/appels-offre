@@ -283,7 +283,7 @@
   },
   "abonnement": { "vosCredits": "Uw meldingsmails", "duJour": "e-mail per dag (abonnement)", "duJourJusquAu": "e-mail per dag, tot {date}", "reserve": "e-mails in reserve (pakketten)",
     "restantes": "resterende proefmails", "choisir": "Kies uw abonnement", "ajoutent": "Een plan voegt meldingsmails toe: een pakket om te ontvangen wanneer u wilt, of één e-mail per dag gedurende een maand of een jaar.",
-    "aucunPlan": "Momenteel geen abonnement beschikbaar.", "paiementAvant": "Geen online betaling: betaal na uw aanvraag het bedrag aan Label Technology:", "paiementEnLigne": "Veilige online betaling via Papi.mg.",
+    "aucunPlan": "Momenteel geen abonnement beschikbaar.", "paiementEnLigne": "Veilige online betaling via Papi.mg.",
     "paiementApres": "Het abonnement wordt geactiveerd zodra de betaling is bevestigd.", "mesDemandes": "Mijn aanvragen", "plan": "Abonnement", "etat": "Status",
     "periode": "Periode", "creditsRestants": "Resterende e-mails", "demandeeLe": "Aangevraagd op", "du_au": "{debut} tot {fin}", "epuisement": "op",
     "intro": "Zoeken, filteren en officiële aankondigingen openen is gratis. Uw plan bepaalt hoeveel meldingsmails u ontvangt.",
@@ -292,12 +292,11 @@
   "paiement": { "attente": "Betaling wordt bevestigd…", "attenteTexte": "Uw abonnement wordt geactiveerd zodra de betaling is bevestigd. Deze pagina werkt zichzelf bij.", "paye": "Betaling ontvangen: abonnement {plan} geactiveerd", "payeTexte": "{montant} betaald met {moyen} op {date}. Uw abonnement is actief.", "expire": "Betaallink verlopen", "expireTexte": "Deze link is niet meer geldig. Kies uw abonnement opnieuw om te betalen.", "echec": "Betaling niet bevestigd", "echecTexte": "De betaling is niet bevestigd. Als uw rekening is belast, schrijf dan naar contact@labeltechnology.mg met referentie {ref}.", "reprendre": "Betaling hervatten", "retour": "Terug naar abonnementen", "voirCredits": "Mijn abonnement bekijken", "reessayer": "Een abonnement kiezen", "reference": "Referentie {ref}", "carte": "bankkaart" },
   "resumeIa": { "titre": "AI-samenvatting", "texte": "Het belangrijkste uit de aankondiging (taken, eisen, deadline), door AI in uw taal geschreven.", "bouton": "Samenvatten in het {langue}", "enCours": "Samenvatting wordt geschreven… de eerste keer ongeveer 20 seconden.", "echec": "De samenvatting kon niet worden geschreven. Probeer het zo opnieuw.", "reessayer": "Opnieuw proberen", "avertissement": "Automatisch door AI geschreven op basis van de aankondiging: controleer de details in de officiële aankondiging.", "missions": "Taken", "conditions": "Profiel en eisen", "pratique": "Praktische informatie", "tropDemandes": "Te veel samenvattingen aangevraagd: probeer het over een uur opnieuw." },
   "plan": {
-    "nonReportes": "Hoogstens één e-mail per dag: een dag zonder verzending wordt niet ingehaald.", "payer": "{montant} betalen", "moyens": "MVola, Orange Money, Airtel Money of Visa-kaart", "autreMoyen": "Betalen via overschrijving of contant",
-    "parJour": "Eén meldingsmail per dag", "prixEmail": "Dus {prix} per e-mail", "unAn": "1 jaar", "unMois": "1 maand", "nJours": "{j} dagen", "total": "Dus {n} e-mails", "totalMois": "Dus 30 of 31 e-mails afhankelijk van de maand (28 in februari)", "enReserve": "{n} meldingsmails",
+    "nonReportes": "Hoogstens één e-mail per dag: een dag zonder verzending wordt niet ingehaald.", "payer": "{montant} betalen", "moyens": "MVola, Orange Money, Airtel Money of Visa-kaart", "parJour": "Eén meldingsmail per dag", "prixEmail": "Dus {prix} per e-mail", "unAn": "1 jaar", "unMois": "1 maand", "nJours": "{j} dagen", "total": "Dus {n} e-mails", "totalMois": "Dus 30 of 31 e-mails afhankelijk van de maand (28 in februari)", "enReserve": "{n} meldingsmails",
     "pendant": "Gedurende {j}", "sansLimite": "Zonder einddatum",
     "recommande": "Aanbevolen", "descJour": "Elke dag één meldingsmail.",
     "descJourDuree": "Elke dag één meldingsmail, gedurende {j}.", "descLot": "Een pakket meldingsmails, te ontvangen wanneer u wilt.", "parDuree": "/ {j}",
-    "uneFois": "eenmalig", "inclus": "Inbegrepen", "demander": "Dit abonnement aanvragen", "demandeEnvoyee": "Aanvraag verzonden.", "choisirCe": "Dit abonnement kiezen"
+    "uneFois": "eenmalig", "inclus": "Inbegrepen", "choisirCe": "Dit abonnement kiezen"
   },
   "carteMonde": {
     "titre": "{n} open aanbiedingen op {lieux} plaatsen", "texte": "Elk punt bundelt de aanbiedingen van een land of een stad.",
@@ -369,7 +368,6 @@
       "rJour": "Bij inschrijving zijn enkele proefmails gratis. Daarna ontvangt u een pakket e-mails wanneer u wilt, zonder einddatum; een maand- of jaarabonnement stuurt één e-mail per dag gedurende de looptijd. Nooit meer dan één e-mail per dag.",
       "qPayer": "Hoe activeer ik een abonnement?",
       "rPayerEnLigne": "Kies op de pagina Abonnement een abonnement en betaal online (MVola, Orange Money, Airtel Money of Visa-kaart). Het abonnement wordt geactiveerd zodra de betaling bevestigd is.",
-      "rPayerHorsLigne": "Vraag op de pagina Abonnement een abonnement aan en betaal Label Technology per overschrijving of contant. Het abonnement wordt geactiveerd zodra de betaling bevestigd is.",
       "bulleR": "Niets: het is gratis.",
       "enLigne": "Team online",
       "aide": "Helpcentrum",
@@ -402,7 +400,6 @@
     "c2Texte": "Op de dagen die u kiest, met nieuwe aanbiedingen voor u en naderende deadlines.", "c3Titre": "Vrij toegankelijke aankondigingen",
     "c3Texte": "Zoeken, filteren en officiële aankondigingen openen kost niets.", "creditsTitre": "Meldingsmails en abonnementen",
     "creditsTexte": "Zoeken, filteren en aankondigingen openen is gratis. Uw plan bepaalt het aantal meldingsmails.", "plusCredits": "Om meer e-mails te ontvangen",
-    "plusCreditsTexte": "Geen online betaling: het abonnement wordt geactiveerd zodra uw betaling binnen is.",
     "appel": "Log in om de {n} beschikbare aanbiedingen met hun officiële aankondigingen te zien.",
     "secteursTitre": "Uw vakgebied staat erbij", "secteursTexte": "Nu openstaande aanbiedingen, per sector. Kies de uwe om de aanbiedingen te zien.", "nOffres": "{n} open aanbiedingen", "avantagesTitre": "Mis nooit meer een deadline", "avantagesTexte": "Een gratis account geeft u wat deze pagina niet toont.", "avantage1": "De volledige lijst met aanbiedingen, met filters: sector, land, type en deadline.", "avantage2": "Suggesties op basis van uw profiel, met hun matchscore.", "avantage3": "Een samenvattende e-mail, op de dagen die u kiest.", "avantage4": "Een samenvatting van elke aanbieding in uw taal.", "avantage5": "Vrij toegankelijke officiële aankondigingen en gratis proefmeldingsmails.", "emailSujet": "3 nieuwe aanbiedingen passen bij uw profiel", "emailExemple": "Voorbeeld van een samenvattende e-mail", "secteurs": {"construction": "Bouw", "education": "Onderwijs", "finance": "Financiën", "energie": "Energie", "sante": "Gezondheid", "informatique": "IT", "eau": "Water", "transport": "Transport"}
   },

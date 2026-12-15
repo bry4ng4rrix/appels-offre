@@ -12,7 +12,7 @@ import { api } from "@/lib/api/serveur"
 import type { MesAbonnements } from "@/lib/api/types"
 import { formateurs } from "@/lib/format"
 import { f, libelle } from "@/lib/i18n"
-import { plans, reference } from "@/lib/session"
+import { plans } from "@/lib/session"
 import { dico, titre } from "@/lib/i18n/serveur"
 
 export const generateMetadata = titre("abonnement")
@@ -37,7 +37,7 @@ function Compteur({ valeur, libelle }: { valeur: number; libelle: string }) {
 }
 
 async function Abonnement() {
-  const [mes, liste, ref, d] = await Promise.all([api<MesAbonnements>("/api/v1/abonnements/"), plans(), reference(), dico()])
+  const [mes, liste, d] = await Promise.all([api<MesAbonnements>("/api/v1/abonnements/"), plans(), dico()])
   const { date, dateEtHeure } = formateurs(d.locale)
   const c = mes.emails
 
@@ -70,7 +70,7 @@ async function Abonnement() {
                 vedette={i === 1}
                 action={
                   <div className="grid gap-2">
-                    <PayerPlan plan={p.id} montant={p.prix_ariary} vedette={i === 1} enLigne={ref.paiement_en_ligne} />
+                    <PayerPlan plan={p.id} montant={p.prix_ariary} vedette={i === 1} />
                     <p className="text-center text-xs text-muted-foreground">{d.plan.moyens}</p>
                   </div>
                 }
@@ -81,17 +81,7 @@ async function Abonnement() {
           <p className="mt-6 text-muted-foreground">{d.abonnement.aucunPlan}</p>
         )}
         <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-          {ref.paiement_en_ligne ? (
-            d.abonnement.paiementEnLigne
-          ) : (
-            <>
-              {d.abonnement.paiementAvant}{" "}
-              <a className="font-medium text-primary underline-offset-4 hover:underline" href="mailto:contact@labeltechnology.mg">
-                contact@labeltechnology.mg
-              </a>
-            </>
-          )}{" "}
-          {d.abonnement.paiementApres}
+          {d.abonnement.paiementEnLigne} {d.abonnement.paiementApres}
         </p>
       </section>
 

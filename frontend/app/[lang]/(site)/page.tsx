@@ -256,7 +256,7 @@ async function Promo() {
 }
 
 async function Questions() {
-  const [{ stats, nbSources }, ref, d] = await Promise.all([vitrine(), reference().catch(() => null), dico()])
+  const [{ stats, nbSources }, d] = await Promise.all([vitrine(), dico()])
   const { entier } = formateurs(d.locale)
   const t = d.vitrine.faq
   const questions: Question[] = [
@@ -267,7 +267,7 @@ async function Questions() {
     { cat: "compte", q: t.qEmail, r: t.rEmail },
     { cat: "credits", q: t.qCredit, r: t.rCredit },
     { cat: "credits", q: t.qJour, r: t.rJour },
-    { cat: "credits", q: t.qPayer, r: ref?.paiement_en_ligne ? t.rPayerEnLigne : t.rPayerHorsLigne },
+    { cat: "credits", q: t.qPayer, r: t.rPayerEnLigne },
   ]
   return (
     <Panneau className="relative isolate overflow-clip">
@@ -357,13 +357,7 @@ async function Tarifs() {
         <>
           <h3 className="mt-12 text-lg font-medium">{d.vitrine.plusCredits}</h3>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            {ref?.paiement_en_ligne ? (
-              <>
-                {d.abonnement.paiementEnLigne} {d.abonnement.paiementApres}
-              </>
-            ) : (
-              d.vitrine.plusCreditsTexte
-            )}
+            {d.abonnement.paiementEnLigne} {d.abonnement.paiementApres}
           </p>
           <Scene className="relative isolate mt-6 grid gap-4 md:grid-cols-3">
             {/* Lumiere derriere la formule mise en avant */}

@@ -7,13 +7,13 @@ import { toast } from "sonner"
 import { useDico } from "@/components/app/traductions"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
-import { demanderPlan, payerPlan } from "@/lib/actions/compte"
+import { payerPlan } from "@/lib/actions/compte"
 import { formateurs } from "@/lib/format"
 import { f } from "@/lib/i18n"
 
 /** Paiement en ligne (Papi.mg) : cree le lien de paiement puis quitte le site pour la page de Papi.
- *  Papi inactif (cles absentes) : envoie une demande validee a la main par un admin. */
-export function PayerPlan({ plan, montant, vedette, enLigne }: { plan: number; montant: number; vedette?: boolean; enLigne: boolean }) {
+ *  L'abonnement est active des que Papi confirme le paiement (services/papi.py). */
+export function PayerPlan({ plan, montant, vedette }: { plan: number; montant: number; vedette?: boolean }) {
   const d = useDico()
   const { ariary } = formateurs(d.locale)
   const [enCours, demarrer] = useTransition()
@@ -25,12 +25,6 @@ export function PayerPlan({ plan, montant, vedette, enLigne }: { plan: number; m
       disabled={enCours}
       onClick={() =>
         demarrer(async () => {
-          if (!enLigne) {
-            const r = await demanderPlan(plan)
-            if (r.ok) toast.success(r.message ?? d.plan.demandeEnvoyee)
-            else toast.error(r.erreur)
-            return
-          }
           const r = await payerPlan(plan)
           if (r.ok && r.donnees) window.location.assign(r.donnees.lien)
           else if (!r.ok) toast.error(r.erreur)

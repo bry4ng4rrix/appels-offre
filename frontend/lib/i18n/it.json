@@ -283,7 +283,7 @@
   },
   "abonnement": { "vosCredits": "Le tue email di avvisi", "duJour": "email al giorno (abbonamento)", "duJourJusquAu": "email al giorno, fino al {date}", "reserve": "email in riserva (pacchetti)",
     "restantes": "email di prova rimanenti", "choisir": "Scegli il tuo piano", "ajoutent": "Un piano aggiunge email di avvisi: un pacchetto da ricevere quando vuoi, oppure un'email al giorno per un mese o un anno.",
-    "aucunPlan": "Nessun piano disponibile al momento.", "paiementAvant": "Nessun pagamento online: dopo la richiesta, paga l'importo a Label Technology:", "paiementEnLigne": "Pagamento online protetto da Papi.mg.",
+    "aucunPlan": "Nessun piano disponibile al momento.", "paiementEnLigne": "Pagamento online protetto da Papi.mg.",
     "paiementApres": "L'abbonamento è attivato appena il pagamento è confermato.", "mesDemandes": "Le mie richieste", "plan": "Piano", "etat": "Stato",
     "periode": "Periodo", "creditsRestants": "Email rimanenti", "demandeeLe": "Richiesta il", "du_au": "dal {debut} al {fin}", "epuisement": "esaurimento",
     "intro": "Cercare, filtrare e aprire gli annunci ufficiali è gratuito. Il tuo piano stabilisce quante email di avvisi ricevi.",
@@ -292,12 +292,11 @@
   "paiement": { "attente": "Conferma del pagamento…", "attenteTexte": "Il tuo abbonamento è attivato appena il pagamento è confermato. Questa pagina si aggiorna da sola.", "paye": "Pagamento ricevuto: piano {plan} attivato", "payeTexte": "{montant} pagati con {moyen} il {date}. Il tuo abbonamento è attivo.", "expire": "Link di pagamento scaduto", "expireTexte": "Questo link non è più valido. Scegli di nuovo il tuo piano per pagare.", "echec": "Pagamento non confermato", "echecTexte": "Il pagamento non è stato confermato. Se il tuo conto è stato addebitato, scrivi a contact@labeltechnology.mg indicando il riferimento {ref}.", "reprendre": "Riprendi il pagamento", "retour": "Torna agli abbonamenti", "voirCredits": "Vedi il mio abbonamento", "reessayer": "Scegli un piano", "reference": "Riferimento {ref}", "carte": "carta bancaria" },
   "resumeIa": { "titre": "Riassunto con l'IA", "texte": "L'essenziale dell'annuncio (compiti, requisiti, scadenza), scritto dall'IA nella tua lingua.", "bouton": "Riassumi in {langue}", "enCours": "Scrittura del riassunto… circa 20 secondi la prima volta.", "echec": "Non è stato possibile scrivere il riassunto. Riprova tra un momento.", "reessayer": "Riprova", "avertissement": "Scritto automaticamente dall'IA a partire dall'annuncio: verifica i dettagli sull'annuncio ufficiale.", "missions": "Compiti", "conditions": "Profilo e requisiti", "pratique": "Informazioni pratiche", "tropDemandes": "Troppi riassunti richiesti: riprova tra un'ora." },
   "plan": {
-    "nonReportes": "Al massimo un'email al giorno: un giorno senza invio non si accumula.", "payer": "Paga {montant}", "moyens": "MVola, Orange Money, Airtel Money o carta Visa", "autreMoyen": "Paga con bonifico o in contanti",
-    "parJour": "Un'email di avvisi al giorno", "prixEmail": "Cioè {prix} per email", "unAn": "1 anno", "unMois": "1 mese", "nJours": "{j} giorni", "total": "Cioè {n} email", "totalMois": "Cioè 30 o 31 email a seconda del mese (28 a febbraio)", "enReserve": "{n} email di avvisi",
+    "nonReportes": "Al massimo un'email al giorno: un giorno senza invio non si accumula.", "payer": "Paga {montant}", "moyens": "MVola, Orange Money, Airtel Money o carta Visa", "parJour": "Un'email di avvisi al giorno", "prixEmail": "Cioè {prix} per email", "unAn": "1 anno", "unMois": "1 mese", "nJours": "{j} giorni", "total": "Cioè {n} email", "totalMois": "Cioè 30 o 31 email a seconda del mese (28 a febbraio)", "enReserve": "{n} email di avvisi",
     "pendant": "Per {j}", "sansLimite": "Senza scadenza",
     "recommande": "Consigliato", "descJour": "Un'email di avvisi ogni giorno.",
     "descJourDuree": "Un'email di avvisi ogni giorno, per {j}.", "descLot": "Un pacchetto di email di avvisi, da ricevere quando vuoi.", "parDuree": "/ {j}",
-    "uneFois": "una tantum", "inclus": "Incluso", "demander": "Richiedi questo piano", "demandeEnvoyee": "Richiesta inviata.", "choisirCe": "Scegli questo piano"
+    "uneFois": "una tantum", "inclus": "Incluso", "choisirCe": "Scegli questo piano"
   },
   "carteMonde": {
     "titre": "{n} offerte aperte in {lieux} luoghi", "texte": "Ogni punto raggruppa le offerte di un paese o di una città.",
@@ -369,7 +368,6 @@
       "rJour": "All'iscrizione alcune email di prova sono gratuite. Poi un pacchetto di email si riceve quando vuoi, senza scadenza; un piano mensile o annuale invia un'email al giorno per tutta la sua durata. Mai più di un'email al giorno.",
       "qPayer": "Come attivo un piano?",
       "rPayerEnLigne": "Nella pagina Abbonamento, scegli un piano e paga online (MVola, Orange Money, Airtel Money o carta Visa). L'abbonamento si attiva appena il pagamento è confermato.",
-      "rPayerHorsLigne": "Nella pagina Abbonamento, richiedi un piano e poi paga Label Technology con bonifico o in contanti. L'abbonamento si attiva appena il pagamento è confermato.",
       "bulleR": "Niente: è gratis.",
       "enLigne": "Team online",
       "aide": "Centro assistenza",
@@ -402,7 +400,6 @@
     "c2Texte": "Nei giorni che scegli, con le nuove offerte per te e le scadenze vicine.", "c3Titre": "Annunci ad accesso libero",
     "c3Texte": "Cercare, filtrare e aprire gli annunci ufficiali non costa nulla.", "creditsTitre": "Email di avvisi e abbonamenti",
     "creditsTexte": "Cercare, filtrare e aprire gli annunci è gratuito. Il tuo piano stabilisce il numero di email di avvisi.", "plusCredits": "Per ricevere più email",
-    "plusCreditsTexte": "Nessun pagamento online: l'abbonamento viene attivato appena riceviamo il pagamento.",
     "appel": "Accedi per vedere le {n} offerte disponibili, con i loro bandi ufficiali.",
     "secteursTitre": "Il tuo settore c'è", "secteursTexte": "Offerte aperte in questo momento, per settore. Scegli il tuo per vederne le offerte.", "nOffres": "{n} offerte aperte", "avantagesTitre": "Non perdere più una scadenza", "avantagesTexte": "Un account gratuito ti dà ciò che questa pagina non mostra.", "avantage1": "L'elenco completo delle offerte, con i filtri: settore, paese, tipo e scadenza.", "avantage2": "Suggerimenti in base al tuo profilo, con il grado di corrispondenza.", "avantage3": "Un'email di riepilogo, nei giorni che scegli tu.", "avantage4": "Il riassunto di ogni offerta nella tua lingua.", "avantage5": "Annunci ufficiali ad accesso libero ed email di avvisi di prova in omaggio.", "emailSujet": "3 nuove offerte corrispondono al tuo profilo", "emailExemple": "Esempio di email di riepilogo", "secteurs": {"construction": "Edilizia", "education": "Istruzione", "finance": "Finanza", "energie": "Energia", "sante": "Sanità", "informatique": "Informatica", "eau": "Acqua", "transport": "Trasporti"}
   },

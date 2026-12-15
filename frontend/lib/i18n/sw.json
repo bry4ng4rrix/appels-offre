@@ -283,7 +283,7 @@
   },
   "abonnement": { "vosCredits": "Barua pepe zako za arifa", "duJour": "barua pepe kwa siku (usajili)", "duJourJusquAu": "barua pepe kwa siku, hadi {date}", "reserve": "barua pepe za akiba (vifurushi)",
     "restantes": "barua pepe za majaribio zilizobaki", "choisir": "Chagua mpango wako", "ajoutent": "Mpango huongeza barua pepe za arifa: kifurushi cha kupokea wakati wowote, au barua pepe moja kwa siku kwa mwezi au mwaka.",
-    "aucunPlan": "Hakuna mpango unaopatikana kwa sasa.", "paiementAvant": "Hakuna malipo mtandaoni: baada ya ombi lako, lipa kiasi hicho kwa Label Technology:", "paiementEnLigne": "Malipo ya mtandaoni yanalindwa na Papi.mg.",
+    "aucunPlan": "Hakuna mpango unaopatikana kwa sasa.", "paiementEnLigne": "Malipo ya mtandaoni yanalindwa na Papi.mg.",
     "paiementApres": "Usajili huwashwa mara malipo yanapothibitishwa.", "mesDemandes": "Maombi yangu", "plan": "Mpango", "etat": "Hali",
     "periode": "Kipindi", "creditsRestants": "Barua pepe zilizobaki", "demandeeLe": "Liliombwa tarehe", "du_au": "{debut} hadi {fin}", "epuisement": "kwisha",
     "intro": "Kutafuta, kuchuja na kufungua matangazo rasmi ni bure. Mpango wako huamua idadi ya barua pepe za arifa unazopokea.",
@@ -292,12 +292,11 @@
   "paiement": { "attente": "Tunathibitisha malipo…", "attenteTexte": "Usajili wako huwashwa mara malipo yanapothibitishwa. Ukurasa huu hujisasisha wenyewe.", "paye": "Malipo yamepokelewa: mpango wa {plan} umewashwa", "payeTexte": "{montant} zimelipwa kwa {moyen} tarehe {date}. Usajili wako uko hai.", "expire": "Kiungo cha malipo kimeisha muda", "expireTexte": "Kiungo hiki si halali tena. Chagua mpango wako tena ili kulipa.", "echec": "Malipo hayajathibitishwa", "echecTexte": "Malipo hayajathibitishwa. Ikiwa pesa zimekatwa kwenye akaunti yako, andika kwa contact@labeltechnology.mg ukitaja kumbukumbu {ref}.", "reprendre": "Endelea na malipo", "retour": "Rudi kwenye usajili", "voirCredits": "Tazama usajili wangu", "reessayer": "Chagua mpango", "reference": "Kumbukumbu {ref}", "carte": "kadi ya benki" },
   "resumeIa": { "titre": "Muhtasari wa AI", "texte": "Mambo muhimu ya tangazo (majukumu, masharti, tarehe ya mwisho), yameandikwa na AI kwa lugha yako.", "bouton": "Fupisha kwa {langue}", "enCours": "Muhtasari unaandikwa… takriban sekunde 20 mara ya kwanza.", "echec": "Muhtasari haukuweza kuandikwa. Jaribu tena baada ya muda mfupi.", "reessayer": "Jaribu tena", "avertissement": "Umeandikwa kiotomatiki na AI kutoka kwa tangazo: hakikisha maelezo kwenye tangazo rasmi.", "missions": "Majukumu", "conditions": "Wasifu na masharti", "pratique": "Taarifa muhimu", "tropDemandes": "Maombi mengi mno ya muhtasari: jaribu tena baada ya saa moja." },
   "plan": {
-    "nonReportes": "Barua pepe moja tu kwa siku: siku bila kutuma haihamishwi.", "payer": "Lipa {montant}", "moyens": "MVola, Orange Money, Airtel Money au kadi ya Visa", "autreMoyen": "Lipa kwa uhamisho wa benki au taslimu",
-    "parJour": "Barua pepe moja ya arifa kwa siku", "prixEmail": "Yaani {prix} kwa barua pepe", "unAn": "Mwaka 1", "unMois": "Mwezi 1", "nJours": "Siku {j}", "total": "Yaani barua pepe {n}", "totalMois": "Yaani barua pepe 30 au 31 kulingana na mwezi (28 Februari)", "enReserve": "Barua pepe {n} za arifa",
+    "nonReportes": "Barua pepe moja tu kwa siku: siku bila kutuma haihamishwi.", "payer": "Lipa {montant}", "moyens": "MVola, Orange Money, Airtel Money au kadi ya Visa", "parJour": "Barua pepe moja ya arifa kwa siku", "prixEmail": "Yaani {prix} kwa barua pepe", "unAn": "Mwaka 1", "unMois": "Mwezi 1", "nJours": "Siku {j}", "total": "Yaani barua pepe {n}", "totalMois": "Yaani barua pepe 30 au 31 kulingana na mwezi (28 Februari)", "enReserve": "Barua pepe {n} za arifa",
     "pendant": "Kwa {j}", "sansLimite": "Bila tarehe ya mwisho",
     "recommande": "Unapendekezwa", "descJour": "Barua pepe moja ya arifa kila siku.",
     "descJourDuree": "Barua pepe moja ya arifa kila siku, kwa {j}.", "descLot": "Kifurushi cha barua pepe za arifa, kupokea wakati wowote.", "parDuree": "/ {j}",
-    "uneFois": "mara moja", "inclus": "Kinajumuisha", "demander": "Omba mpango huu", "demandeEnvoyee": "Ombi limetumwa.", "choisirCe": "Chagua mpango huu"
+    "uneFois": "mara moja", "inclus": "Kinajumuisha", "choisirCe": "Chagua mpango huu"
   },
   "carteMonde": {
     "titre": "Fursa {n} zilizo wazi katika maeneo {lieux}", "texte": "Kila nukta inakusanya fursa za nchi au mji mmoja.",
@@ -369,7 +368,6 @@
       "rJour": "Unapojisajili, barua pepe chache za majaribio ni bure. Baadaye, kifurushi cha barua pepe hupokelewa wakati wowote unaotaka, bila tarehe ya mwisho; mpango wa mwezi au wa mwaka hutuma barua pepe moja kwa siku katika muda wake. Kamwe zaidi ya barua pepe moja kwa siku.",
       "qPayer": "Ninaanzishaje mpango?",
       "rPayerEnLigne": "Kwenye ukurasa wa Usajili, chagua mpango na ulipe mtandaoni (MVola, Orange Money, Airtel Money au kadi ya Visa). Usajili huanza mara malipo yanapothibitishwa.",
-      "rPayerHorsLigne": "Kwenye ukurasa wa Usajili, omba mpango, kisha ulipe Label Technology kwa uhamisho wa benki au taslimu. Usajili huanza mara malipo yanapothibitishwa.",
       "bulleR": "Hakuna: ni bure.",
       "enLigne": "Timu iko mtandaoni",
       "aide": "Kituo cha msaada",
@@ -402,7 +400,6 @@
     "c2Texte": "Siku unazochagua, na fursa mpya kwa ajili yako na tarehe za mwisho zilizo karibu.", "c3Titre": "Matangazo wazi kwa wote",
     "c3Texte": "Kutafuta, kuchuja na kufungua matangazo rasmi hakugharimu chochote.", "creditsTitre": "Barua pepe za arifa na usajili",
     "creditsTexte": "Kutafuta, kuchuja na kufungua matangazo ni bure. Mpango wako huamua idadi ya barua pepe za arifa.", "plusCredits": "Kupokea barua pepe zaidi",
-    "plusCreditsTexte": "Hakuna malipo mtandaoni: usajili huwashwa mara tunapopokea malipo yako.",
     "appel": "Ingia ili kuona fursa {n} zinazopatikana, pamoja na matangazo yake rasmi.",
     "secteursTitre": "Sekta yako imo", "secteursTexte": "Fursa zilizo wazi sasa, kwa sekta. Chagua yako kuona fursa zake.", "nOffres": "Fursa {n} zilizo wazi", "avantagesTitre": "Usikose tena tarehe ya mwisho", "avantagesTexte": "Akaunti ya bure inakupa kile ambacho ukurasa huu hauonyeshi.", "avantage1": "Orodha kamili ya fursa, pamoja na vichujio: sekta, nchi, aina na tarehe ya mwisho.", "avantage2": "Mapendekezo kulingana na wasifu wako, pamoja na kiwango cha ulinganifu.", "avantage3": "Barua pepe ya muhtasari, siku utakazochagua.", "avantage4": "Muhtasari wa kila fursa kwa lugha yako.", "avantage5": "Matangazo rasmi wazi kwa wote na barua pepe za arifa za majaribio za zawadi.", "emailSujet": "Fursa 3 mpya zinalingana na wasifu wako", "emailExemple": "Mfano wa barua pepe ya muhtasari", "secteurs": {"construction": "Ujenzi", "education": "Elimu", "finance": "Fedha", "energie": "Nishati", "sante": "Afya", "informatique": "TEHAMA", "eau": "Maji", "transport": "Usafiri"}
   },

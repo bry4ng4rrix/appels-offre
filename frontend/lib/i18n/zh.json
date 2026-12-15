@@ -283,7 +283,7 @@
   },
   "abonnement": { "vosCredits": "您的提醒邮件", "duJour": "封邮件/天（订阅）", "duJourJusquAu": "封邮件/天，截至 {date}", "reserve": "封备用邮件（套餐）",
     "restantes": "封试用邮件剩余", "choisir": "选择您的套餐", "ajoutent": "套餐增加提醒邮件：一组可随时接收的邮件，或在一个月或一年内每天一封。",
-    "aucunPlan": "暂无可用套餐。", "paiementAvant": "不支持在线支付：提交申请后，请向 Label Technology 支付款项：", "paiementEnLigne": "在线支付由 Papi.mg 提供安全保障。",
+    "aucunPlan": "暂无可用套餐。", "paiementEnLigne": "在线支付由 Papi.mg 提供安全保障。",
     "paiementApres": "付款确认后即刻激活订阅。", "mesDemandes": "我的申请", "plan": "套餐", "etat": "状态",
     "periode": "有效期", "creditsRestants": "剩余邮件", "demandeeLe": "申请日期", "du_au": "{debut} 至 {fin}", "epuisement": "用完为止",
     "intro": "搜索、筛选和打开官方公告均免费。您的套餐决定您收到的提醒邮件数量。",
@@ -292,12 +292,11 @@
   "paiement": { "attente": "正在确认付款…", "attenteTexte": "付款确认后即刻激活您的订阅。本页面会自动更新。", "paye": "已收到付款：{plan} 套餐已激活", "payeTexte": "已于 {date} 通过 {moyen} 支付 {montant}。您的订阅已生效。", "expire": "支付链接已过期", "expireTexte": "此链接已失效。请重新选择套餐进行支付。", "echec": "付款未确认", "echecTexte": "付款未得到确认。如果您的账户已被扣款，请发送邮件至 contact@labeltechnology.mg 并注明参考号 {ref}。", "reprendre": "继续付款", "retour": "返回订阅", "voirCredits": "查看我的订阅", "reessayer": "选择套餐", "reference": "参考号 {ref}", "carte": "银行卡" },
   "resumeIa": { "titre": "AI 摘要", "texte": "公告要点（任务、要求、截止日期），由 AI 用您的语言撰写。", "bouton": "用{langue}总结", "enCours": "正在撰写摘要……首次约需 20 秒。", "echec": "无法生成摘要。请稍后重试。", "reessayer": "重试", "avertissement": "由 AI 根据公告自动撰写：请以官方公告中的信息为准。", "missions": "任务", "conditions": "资格与要求", "pratique": "实用信息", "tropDemandes": "摘要请求过多：请一小时后再试。" },
   "plan": {
-    "nonReportes": "每天最多一封邮件：未发送的日子不会累积。", "payer": "支付 {montant}", "moyens": "MVola、Orange Money、Airtel Money 或 Visa 卡", "autreMoyen": "通过转账或现金支付",
-    "parJour": "每天一封提醒邮件", "prixEmail": "即每封邮件 {prix}", "unAn": "1 年", "unMois": "1 个月", "nJours": "{j} 天", "total": "即 {n} 封邮件", "totalMois": "即 30 或 31 封邮件，视月份而定（二月为 28 封）", "enReserve": "{n} 封提醒邮件",
+    "nonReportes": "每天最多一封邮件：未发送的日子不会累积。", "payer": "支付 {montant}", "moyens": "MVola、Orange Money、Airtel Money 或 Visa 卡", "parJour": "每天一封提醒邮件", "prixEmail": "即每封邮件 {prix}", "unAn": "1 年", "unMois": "1 个月", "nJours": "{j} 天", "total": "即 {n} 封邮件", "totalMois": "即 30 或 31 封邮件，视月份而定（二月为 28 封）", "enReserve": "{n} 封提醒邮件",
     "pendant": "为期 {j}", "sansLimite": "无到期日",
     "recommande": "推荐", "descJour": "每天一封提醒邮件。",
     "descJourDuree": "每天一封提醒邮件，为期 {j}。", "descLot": "一组提醒邮件，随时接收。", "parDuree": "/ {j}",
-    "uneFois": "一次性", "inclus": "包含", "demander": "申请此套餐", "demandeEnvoyee": "申请已发送。", "choisirCe": "选择此套餐"
+    "uneFois": "一次性", "inclus": "包含", "choisirCe": "选择此套餐"
   },
   "carteMonde": {
     "titre": "{lieux} 个地点共有 {n} 个开放中的机会", "texte": "每个点汇总一个国家或城市的机会。",
@@ -369,7 +368,6 @@
       "rJour": "注册时可免费获得几封试用邮件。之后，邮件包可随时使用，没有到期日；月度或年度方案在有效期内每天发送一封邮件。每天绝不超过一封。",
       "qPayer": "如何激活方案？",
       "rPayerEnLigne": "在“订阅”页面选择方案并在线支付（MVola、Orange Money、Airtel Money 或 Visa 卡）。付款确认后，订阅立即生效。",
-      "rPayerHorsLigne": "在“订阅”页面申请方案，然后通过转账或现金向 Label Technology 付款。付款确认后，订阅立即生效。",
       "bulleR": "免费。",
       "enLigne": "团队在线",
       "aide": "帮助中心",
@@ -402,7 +400,6 @@
     "c2Texte": "在您选择的日子，发送适合您的新机会和临近的截止日期。", "c3Titre": "公告免费开放",
     "c3Texte": "搜索、筛选和打开官方公告不花一分钱。", "creditsTitre": "提醒邮件与订阅",
     "creditsTexte": "搜索、筛选和打开公告均免费。您的套餐决定提醒邮件的数量。", "plusCredits": "想收到更多邮件",
-    "plusCreditsTexte": "不支持在线支付：收到您的付款后，订阅即刻生效。",
     "appel": "登录即可查看 {n} 个可用机会及其官方公告。",
     "secteursTitre": "您的行业也在其中", "secteursTexte": "当前开放的机会，按行业分类。选择您的行业查看相关机会。", "nOffres": "{n} 个开放机会", "avantagesTitre": "不再错过任何截止日期", "avantagesTexte": "免费账户为您提供本页面没有的内容。", "avantage1": "完整的机会列表及筛选：行业、国家、类型和截止日期。", "avantage2": "根据您的资料推荐，并显示匹配度。", "avantage3": "在您选择的日子发送汇总邮件。", "avantage4": "以您的语言提供每个机会的摘要。", "avantage5": "官方公告免费开放，并赠送试用提醒邮件。", "emailSujet": "3 个新机会与您的资料匹配", "emailExemple": "汇总邮件示例", "secteurs": {"construction": "建筑", "education": "教育", "finance": "金融", "energie": "能源", "sante": "卫生", "informatique": "信息技术", "eau": "水务", "transport": "交通运输"}
   },

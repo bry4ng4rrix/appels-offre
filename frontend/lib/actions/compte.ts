@@ -176,8 +176,3 @@ export async function changerMotDePasse(_: Resultat | null, f: FormData): Promis
 export async function payerPlan(plan: number) {
   return executer(() => api<Paiement>("/api/v1/paiements/", { methode: "POST", corps: { plan } }))
 }
-
-/** Plan demande depuis la page Abonnement. */
-export async function demanderPlan(plan: number) {
-  return executer(() => api<{ message: string }>("/api/v1/abonnements/", { methode: "POST", corps: { plan } }), (d) => d.message)
-}
