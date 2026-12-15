@@ -359,11 +359,7 @@ async function Tarifs() {
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
             {ref?.paiement_en_ligne ? (
               <>
-                {d.abonnement.paiementEnLigne}{" "}
-                <a className="font-medium text-foreground underline-offset-4 hover:underline" href="mailto:contact@labeltechnology.mg">
-                  contact@labeltechnology.mg
-                </a>
-                . {d.abonnement.paiementApres}
+                {d.abonnement.paiementEnLigne} {d.abonnement.paiementApres}
               </>
             ) : (
               d.vitrine.plusCreditsTexte

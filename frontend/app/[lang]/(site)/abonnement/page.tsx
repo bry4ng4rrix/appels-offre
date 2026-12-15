@@ -71,10 +71,9 @@ async function Abonnement() {
                 vedette={i === 1}
                 action={
                   ref.paiement_en_ligne ? (
-                    <div className="grid gap-1">
+                    <div className="grid gap-2">
                       <PayerPlan plan={p.id} montant={p.prix_ariary} vedette={i === 1} />
-                      <p className="mt-1 text-center text-xs text-muted-foreground">{d.plan.moyens}</p>
-                      <DemanderPlan plan={p.id} discret />
+                      <p className="text-center text-xs text-muted-foreground">{d.plan.moyens}</p>
                     </div>
                   ) : (
                     <DemanderPlan plan={p.id} vedette={i === 1} />
@@ -87,11 +86,17 @@ async function Abonnement() {
           <p className="mt-6 text-muted-foreground">{d.abonnement.aucunPlan}</p>
         )}
         <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-          {ref.paiement_en_ligne ? d.abonnement.paiementEnLigne : d.abonnement.paiementAvant}{" "}
-          <a className="font-medium text-primary underline-offset-4 hover:underline" href="mailto:contact@labeltechnology.mg">
-            contact@labeltechnology.mg
-          </a>
-          {" "}{d.abonnement.paiementApres}
+          {ref.paiement_en_ligne ? (
+            d.abonnement.paiementEnLigne
+          ) : (
+            <>
+              {d.abonnement.paiementAvant}{" "}
+              <a className="font-medium text-primary underline-offset-4 hover:underline" href="mailto:contact@labeltechnology.mg">
+                contact@labeltechnology.mg
+              </a>
+            </>
+          )}{" "}
+          {d.abonnement.paiementApres}
         </p>
       </section>
 
