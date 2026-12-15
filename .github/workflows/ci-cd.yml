@@ -7,8 +7,8 @@
 #
 # Le deploiement se connecte au VPS en SSH, met a jour ~/appels-offre/.env avec
 # les secrets/variables ci-dessous, puis reconstruit l'application et démarre
-# Ollama avec Gemma 3:1b. Les cles du .env que GitHub ne fournit pas (PAPI_TOKEN,
-# PAPI_SECRET, PAPI_NOTIFICATION_URL...) sont gardees telles qu'elles sont sur le VPS.
+# Ollama avec Gemma 3:1b. Les cles du .env que GitHub ne fournit pas (secrets ou variables vides)
+# sont gardees telles qu'elles sont sur le VPS.
 # Si la construction echoue, les conteneurs en place continuent de tourner.
 #
 # A configurer dans GitHub : Settings > Secrets and variables > Actions.
@@ -16,11 +16,14 @@
 #             SECRET_KEY      (recommande)  cle Django de production
 #             SMTP_PASSWORD   (optionnel)
 #             GOOGLE_CLIENT_SECRET (optionnel) connexion Google
+#             PAPI_TOKEN, PAPI_SECRET (optionnels) paiement en ligne Papi.mg : jeton
+#                             d'API et cle de signature des notifications (tableau de bord Papi)
 #   Variables VPS_HOST        (obligatoire) 157.173.103.147
 #             VPS_USER        (obligatoire) garrix
 #             VPS_PORT, VPS_APP_DIR, VEILLE_HEURE, SMTP_HOST, SMTP_PORT,
 #             SMTP_USER, NOTIFY_TO, CLASSIFICATEUR_IA, OLLAMA_TIMEOUT,
-#             GOOGLE_CLIENT_ID, SITE_URL, DERRIERE_TLS (1 derriere nginx en https)
+#             GOOGLE_CLIENT_ID, SITE_URL, DERRIERE_TLS (1 derriere nginx en https),
+#             PAPI_NOTIFICATION_URL (defaut : SITE_URL + /api/v1/paiements/papi/notification/)
 #             (optionnelles ; le défaut active Gemma 3:1b)
 #   Frontend  (variables, toutes optionnelles)
 #             FRONTEND_PORT          3000
@@ -160,6 +163,9 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          PAPI_TOKEN: ${{ secrets.PAPI_TOKEN }}
+          PAPI_SECRET: ${{ secrets.PAPI_SECRET }}
+          PAPI_NOTIFICATION_URL: ${{ vars.PAPI_NOTIFICATION_URL || (vars.SITE_URL && format('{0}/api/v1/paiements/papi/notification/', vars.SITE_URL)) }}
           SITE_URL: ${{ vars.SITE_URL }}
           DERRIERE_TLS: ${{ vars.DERRIERE_TLS }}
           VEILLE_HEURE: ${{ vars.VEILLE_HEURE }}
@@ -178,7 +184,7 @@ jobs:
           # Seules les valeurs renseignees sont ecrites : les autres gardent
           # leur valeur par defaut (docker-compose.yml, Offre/settings.py).
           # Entre apostrophes : docker compose les lit alors telles quelles.
-          for nom in SECRET_KEY VEILLE_HEURE CLASSIFICATEUR_IA OLLAMA_TIMEOUT SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASSWORD NOTIFY_TO GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET SITE_URL DERRIERE_TLS FRONTEND_PORT FRONTEND_BIND FRONTEND_SITE_URL FRONTEND_API_URL_BUILD; do
+          for nom in SECRET_KEY VEILLE_HEURE CLASSIFICATEUR_IA OLLAMA_TIMEOUT SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASSWORD NOTIFY_TO GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET PAPI_TOKEN PAPI_SECRET PAPI_NOTIFICATION_URL SITE_URL DERRIERE_TLS FRONTEND_PORT FRONTEND_BIND FRONTEND_SITE_URL FRONTEND_API_URL_BUILD; do
             valeur="${!nom}"
             [ -z "$valeur" ] && continue
             case "$valeur" in *"'"*) echo "::error::$nom contient une apostrophe."; exit 1;; esac
