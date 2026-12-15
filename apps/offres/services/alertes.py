@@ -27,7 +27,8 @@ from django.db.models import F, Q
 from django.utils import timezone
 
 from apps.offres.comptes import est_admin
-from apps.offres.models import Abonnement, Consultation, Notification, Parametres, Preferences
+from apps.offres.models import (Abonnement, Consultation, Inscription, Notification, Parametres,
+                                 Preferences)
 from apps.offres.services.correspondance import criteres, ouvertes, score
 from apps.offres.services.notification import NotificationService
 
@@ -86,7 +87,14 @@ def payeur(user, prefs, gratuits: int, jour=None):
     lot = actifs.filter(emails_restants__gt=0).order_by(F("fin").asc(nulls_last=True), "pk").first()
     if lot:
         return lot
-    return "gratuit" if prefs.emails_gratuits_envoyes < gratuits else None
+    return "gratuit" if gratuits_restants(user, prefs, gratuits) else None
+
+
+def gratuits_restants(user, prefs, gratuits: int) -> int:
+    """Emails d'essai qui restent ; aucun pour un compte cree depuis une IP deja vue."""
+    if prefs.emails_gratuits_envoyes >= gratuits or Inscription.ip_deja_vue(user):
+        return 0
+    return gratuits - prefs.emails_gratuits_envoyes
 
 
 def solde(user) -> dict:
@@ -97,7 +105,7 @@ def solde(user) -> dict:
     fins = [a.fin for a in actifs if a.plan.par_jour and a.fin]
     return {"illimites": False, "par_jour_jusqu_au": max(fins, default=None),
             "lots": sum(a.emails_restants for a in actifs),
-            "gratuits": max(0, Parametres.charger().emails_gratuits - Preferences.de(user).emails_gratuits_envoyes)}
+            "gratuits": gratuits_restants(user, Preferences.de(user), Parametres.charger().emails_gratuits)}
 
 
 def _lien(chemin: str) -> str:

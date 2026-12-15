@@ -89,6 +89,8 @@ class Etat(AvecAdmin):
         self.assertEqual(t.phases, [("Collecte", "faite"), ("Tri", "active"), ("Liens", "a_venir")])
 
 
+# Tri par mots-cles : sans cela, un .env local avec CLASSIFICATEUR_IA=ollama ferait juger "Repas" par Gemma.
+@override_settings(CLASSIFICATEUR_IA="off")
 @mock.patch("apps.offres.services.pipeline.enrichir_description", return_value="")
 @mock.patch("apps.offres.services.pipeline.REGISTRE_SCRAPERS", [FauxScraper])
 class ProgressionDesCommandes(TestCase):

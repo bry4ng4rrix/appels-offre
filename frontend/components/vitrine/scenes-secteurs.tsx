@@ -1,7 +1,11 @@
+import { existsSync } from "node:fs"
+import { join } from "node:path"
+
 import Link from "next/link"
 
 /** Scenes animees des secteurs (page d'accueil). Meme dessin a plat que l'illustration des
- *  pages de connexion ; le decor suit le theme, les animations sont dans globals.css (sc-*). */
+ *  pages de connexion ; le decor suit le theme, les animations sont dans globals.css (sc-*).
+ *  Une photo public/images/secteurs/<code>.webp (format 10:7, ~800x560) remplace le dessin. */
 
 const decor = "fill-muted-foreground/35"
 const trait = "stroke-muted-foreground/60"
@@ -233,25 +237,39 @@ export const SECTEURS = [
 
 export type CodeSecteur = (typeof SECTEURS)[number]["code"]
 
+/** La photo du secteur, si elle a ete deposee dans public/ (lu au rendu de la page). */
+function photo(code: CodeSecteur) {
+  const chemin = `/images/secteurs/${code}.webp`
+  return existsSync(join(process.cwd(), "public", chemin)) ? chemin : null
+}
+
 /** Une scene par secteur, son nombre d'offres ouvertes ; un clic ouvre la liste filtree. */
 export function ScenesSecteurs({ noms, nombre }: { noms: Record<CodeSecteur, string>; nombre: (code: CodeSecteur) => string }) {
   return (
     <ul className="grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-4 2xl:grid-cols-8">
-      {SECTEURS.map(({ code, Scene }) => (
-        <li key={code}>
-          <Link
-            href={`/offres?secteur=${code}`}
-            className="grid gap-0.5 rounded-2xl p-2 pb-2.5 transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <svg viewBox="0 0 160 112" className="h-auto w-full" aria-hidden>
-              <Scene />
-              <rect x="0" y="100" width="160" height="2" className="fill-muted-foreground/30" />
-            </svg>
-            <span className="mt-1 px-1 text-sm font-medium">{noms[code]}</span>
-            <span className="px-1 text-xs text-muted-foreground tabular-nums">{nombre(code)}</span>
-          </Link>
-        </li>
-      ))}
+      {SECTEURS.map(({ code, Scene }) => {
+        const src = photo(code)
+        return (
+          <li key={code}>
+            <Link
+              href={`/offres?secteur=${code}`}
+              className="grid gap-0.5 rounded-2xl p-2 pb-2.5 transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              {src ? (
+                // eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien
+                <img src={src} alt="" loading="lazy" className="aspect-[10/7] w-full rounded-xl object-cover dark:brightness-90" />
+              ) : (
+                <svg viewBox="0 0 160 112" className="h-auto w-full" aria-hidden>
+                  <Scene />
+                  <rect x="0" y="100" width="160" height="2" className="fill-muted-foreground/30" />
+                </svg>
+              )}
+              <span className="mt-1 px-1 text-sm font-medium">{noms[code]}</span>
+              <span className="px-1 text-xs text-muted-foreground tabular-nums">{nombre(code)}</span>
+            </Link>
+          </li>
+        )
+      })}
     </ul>
   )
 }

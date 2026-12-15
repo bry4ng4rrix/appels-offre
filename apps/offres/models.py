@@ -834,17 +834,11 @@ class Paiement(models.Model):
 
 
 class Inscription(models.Model):
-    """Création d'un compte : fin de l'essai gratuit et empreintes anti-multicomptes.
+    """Création d'un compte : empreintes anti-multicomptes.
     IP et appareil sont gardés en HMAC (voir inscription.py), jamais en clair."""
-
-    #: shortcut: ancien essai de 14 jours, plus lu depuis que l'essai se compte en emails
-    #: (Parametres.emails_gratuits) ; supprimer ESSAI_JOURS et essai_jusqu_au avec inscription.py.
-    ESSAI_JOURS = 14
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                                 related_name="inscription")
-    essai_jusqu_au = models.DateField("essai gratuit jusqu'au", null=True, blank=True,
-                                      help_text="Dernier jour inclus ; vide = pas d'essai.")
     ip = models.CharField("empreinte de l'IP", max_length=64, blank=True, db_index=True)
     appareil = models.CharField("empreinte de l'appareil", max_length=64, blank=True, db_index=True)
     cree_le = models.DateTimeField(auto_now_add=True)
@@ -853,7 +847,13 @@ class Inscription(models.Model):
         db_table = "inscriptions"
 
     def __str__(self):
-        return f"{self.user} · essai jusqu'au {self.essai_jusqu_au or '—'}"
+        return f"{self.user} · inscrit le {self.cree_le:%d/%m/%Y}"
+
+    @classmethod
+    def ip_deja_vue(cls, user) -> bool:
+        """Un compte plus ancien vient de la meme IP : celui-ci n'a pas d'emails d'essai."""
+        moi = cls.objects.filter(user=user).exclude(ip="").first()
+        return bool(moi) and cls.objects.filter(ip=moi.ip, cree_le__lt=moi.cree_le).exists()
 
 
 class Consultation(models.Model):

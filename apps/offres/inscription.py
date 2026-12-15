@@ -2,8 +2,8 @@
 
 - Un appareil (cookie `lc_appareil` posé par le frontend) ne crée qu'un compte : l'inscription
   suivante est refusée (`FormulaireInscription`, ACCOUNT_SIGNUP_FORM_CLASS).
-- Une IP déjà vue crée un compte, mais sans essai gratuit : beaucoup d'utilisateurs partagent
-  une IP (opérateurs mobiles, bureaux, cybercafés).
+- Une IP déjà vue crée un compte, mais sans emails d'essai (services/alertes.gratuits_restants) :
+  beaucoup d'utilisateurs partagent une IP (opérateurs mobiles, bureaux, cybercafés).
 
 Ce module est importé par allauth.account.forms : rien d'allauth au niveau du module.
 """
@@ -11,11 +11,9 @@ Ce module est importé par allauth.account.forms : rien d'allauth au niveau du m
 import hashlib
 import hmac
 import ipaddress
-from datetime import timedelta
 
 from django import forms
 from django.conf import settings
-from django.utils import timezone
 
 MESSAGE_APPAREIL = "Un compte a déjà été créé depuis cet appareil. Connectez-vous avec ce compte."
 
@@ -69,11 +67,8 @@ class FormulaireInscription(forms.Form):
 
 
 def enregistrer(request, user, **_):
-    """Signal user_signed_up : empreintes, et essai gratuit si l'IP est nouvelle."""
+    """Signal user_signed_up : empreintes de l'IP et de l'appareil."""
     from .models import Inscription
 
     ip, appareil = (empreinte(v) for v in origine(request))
-    deja_vue = bool(ip) and Inscription.objects.filter(ip=ip).exists()
-    fin = None if deja_vue else timezone.localdate() + timedelta(days=Inscription.ESSAI_JOURS - 1)
-    Inscription.objects.update_or_create(user=user, defaults={"ip": ip, "appareil": appareil,
-                                                              "essai_jusqu_au": fin})
+    Inscription.objects.update_or_create(user=user, defaults={"ip": ip, "appareil": appareil})

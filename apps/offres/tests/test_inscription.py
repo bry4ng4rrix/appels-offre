@@ -1,14 +1,19 @@
-"""Inscription par l'API headless : essai gratuit, un compte par appareil, IP deja vue sans essai.
+"""Inscription par l'API headless : emails d'essai, un compte par appareil, IP deja vue sans essai.
 Compte cree = 401 « adresse a confirmer » (verification obligatoire) ; refus = 400."""
 
 import json
-from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
-from django.utils import timezone
 
-from apps.offres.models import Inscription
+from apps.offres.models import Inscription, Parametres, Preferences
+from apps.offres.services.alertes import gratuits_restants
+
+
+def essai(email):
+    """Emails d'essai qui restent au compte (3 offerts par defaut)."""
+    user = get_user_model().objects.get(email=email)
+    return gratuits_restants(user, Preferences.de(user), Parametres.charger().emails_gratuits)
 
 
 class Inscriptions(TestCase):
@@ -20,10 +25,10 @@ class Inscriptions(TestCase):
                                 content_type="application/json",
                                 HTTP_X_CLIENT_IP=ip, HTTP_X_APPAREIL=appareil, **extra)
 
-    def test_nouveau_compte_14_jours_d_essai_et_empreintes_pas_en_clair(self):
+    def test_nouveau_compte_emails_d_essai_et_empreintes_pas_en_clair(self):
         self.assertEqual(self.inscrire("a@exemple.org").status_code, 401)
         i = Inscription.objects.get(user__email="a@exemple.org")
-        self.assertEqual(i.essai_jusqu_au, timezone.localdate() + timedelta(days=13))
+        self.assertEqual(essai("a@exemple.org"), 3)
         self.assertEqual(len(i.ip), 64)
         self.assertNotIn("41.1.1.1", i.ip)
 
@@ -37,7 +42,8 @@ class Inscriptions(TestCase):
     def test_meme_ip_compte_cree_sans_essai(self):
         self.inscrire("a@exemple.org")
         self.assertEqual(self.inscrire("b@exemple.org", appareil="appareil-b").status_code, 401)
-        self.assertIsNone(Inscription.objects.get(user__email="b@exemple.org").essai_jusqu_au)
+        self.assertEqual(essai("b@exemple.org"), 0)
+        self.assertEqual(essai("a@exemple.org"), 3)  # le premier compte de l'IP garde le sien
 
     def test_en_tetes_ignores_depuis_internet(self):
         # Appel direct depuis une adresse publique : X-Appareil et X-Client-Ip ne sont pas crus.
@@ -46,4 +52,4 @@ class Inscriptions(TestCase):
         self.assertEqual(reponse.status_code, 401, reponse.content)
         b = Inscription.objects.get(user__email="b@exemple.org")
         self.assertEqual(b.appareil, "")
-        self.assertIsNotNone(b.essai_jusqu_au)  # IP reelle 8.8.4.4 : nouvelle
+        self.assertEqual(essai("b@exemple.org"), 3)  # IP reelle 8.8.4.4 : nouvelle
