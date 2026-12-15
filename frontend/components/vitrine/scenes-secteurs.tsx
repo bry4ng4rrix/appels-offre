@@ -243,29 +243,44 @@ function photo(code: CodeSecteur) {
   return existsSync(join(process.cwd(), "public", chemin)) ? chemin : null
 }
 
-/** Une scene par secteur, son nombre d'offres ouvertes ; un clic ouvre la liste filtree. */
+/** Place de chaque secteur dans la mosaique (4 colonnes ; 2 sur mobile) : la construction en
+ *  grande tuile, le transport en bandeau, les autres en carres. */
+const TUILE: Partial<Record<CodeSecteur, string>> = {
+  construction: "col-span-2 row-span-2",
+  transport: "col-span-2",
+}
+
+/** Une photo par secteur (sinon sa scene dessinee), son nombre d'offres ouvertes ; un clic ouvre la liste filtree. */
 export function ScenesSecteurs({ noms, nombre }: { noms: Record<CodeSecteur, string>; nombre: (code: CodeSecteur) => string }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-4 2xl:grid-cols-8">
+    <ul className="grid auto-rows-[9.5rem] grid-cols-2 gap-2 sm:auto-rows-[11rem] sm:gap-3 md:grid-cols-4 lg:auto-rows-[12.5rem]">
       {SECTEURS.map(({ code, Scene }) => {
         const src = photo(code)
         return (
-          <li key={code}>
+          <li key={code} className={TUILE[code] ?? ""}>
             <Link
               href={`/offres?secteur=${code}`}
-              className="grid gap-0.5 rounded-2xl p-2 pb-2.5 transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
+              className={`group relative isolate flex size-full flex-col justify-end overflow-hidden rounded-[22px] p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-4 ${src ? "text-white" : "bg-muted"}`}
             >
               {src ? (
-                // eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien
-                <img src={src} alt="" loading="lazy" className="aspect-[10/7] w-full rounded-xl object-cover dark:brightness-90" />
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                  />
+                  {/* Voile en bas : le nom reste lisible sur n'importe quelle photo */}
+                  <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
+                </>
               ) : (
-                <svg viewBox="0 0 160 112" className="h-auto w-full" aria-hidden>
+                <svg viewBox="0 0 160 112" className="absolute inset-x-0 top-2 -z-10 mx-auto h-3/4 w-auto" aria-hidden>
                   <Scene />
-                  <rect x="0" y="100" width="160" height="2" className="fill-muted-foreground/30" />
                 </svg>
               )}
-              <span className="mt-1 px-1 text-sm font-medium">{noms[code]}</span>
-              <span className="px-1 text-xs text-muted-foreground tabular-nums">{nombre(code)}</span>
+              <span className={`font-medium ${code === "construction" ? "text-xl sm:text-2xl" : "text-sm sm:text-base"}`}>{noms[code]}</span>
+              <span className={`text-xs tabular-nums ${src ? "text-white/80" : "text-muted-foreground"}`}>{nombre(code)}</span>
             </Link>
           </li>
         )
