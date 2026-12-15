@@ -21,3 +21,6 @@ Présentation (« Une veille qui travaille pour vous ») et tarifs, recadrés 80
 - plans/mensuel.webp : David Olubaji, Lagos — unsplash.com/photos/wT-xJyLHcNA
 - plans/annuel.webp : Mark Potterton, Johannesburg — unsplash.com/photos/sNVkn3507Oo
 Les photos des formules suivent leur type (lot, 30 jours, 365 jours) : une formule d'une autre durée n'a pas de photo.
+
+Héros : heros.webp (1000 x 750) : Fahri Maulana — unsplash.com/photos/gRb2OimUNOM
+Les photos email, correspondance, langues et donnees passent derrière leur démo sur ordinateur (Bloc dans promo.tsx).

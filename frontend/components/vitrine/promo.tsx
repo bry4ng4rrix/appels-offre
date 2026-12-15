@@ -66,9 +66,9 @@ export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSo
       <div className="mt-10 grid gap-14 lg:mt-14 lg:gap-20">
         <Bloc image="problem" sens="large" recit={<Recit large icone={SplitIcon} textes={t.avant} />} demo={<AvantApres t={t} d={d} />} />
         <Separateur />
-        <Bloc image="notifications" recit={<Recit icone={MailIcon} textes={t.email} photo="email" />} demo={<BoiteMail t={t} d={d} />} />
+        <Bloc image="notifications" photo="email" recit={<Recit icone={MailIcon} textes={t.email} />} demo={<BoiteMail t={t} d={d} />} />
         <Separateur />
-        <Bloc image="recommendations" sens="demo" recit={<Recit icone={SparklesIcon} textes={t.match} photo="correspondance" />} demo={<Correspondance t={t} />} />
+        <Bloc image="recommendations" sens="demo" photo="correspondance" recit={<Recit icone={SparklesIcon} textes={t.match} />} demo={<Correspondance t={t} />} />
         <Separateur />
         <Bloc image="search" sens="large" recit={<Recit large icone={SlidersHorizontalIcon} textes={t.criteres} photo="criteres" />} demo={<Criteres t={t} d={d} entier={entier} />} />
         <Separateur />
@@ -82,11 +82,12 @@ export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSo
         <Separateur />
         <Bloc image="languages"
           sens="demo"
-          recit={<Recit icone={LanguagesIcon} textes={{ ...t.langues, label: f(t.langues.label, { n: LANGUES.length }), texte: f(t.langues.texte, { n: LANGUES.length }) }} photo="langues" />}
+          photo="langues"
+          recit={<Recit icone={LanguagesIcon} textes={{ ...t.langues, label: f(t.langues.label, { n: LANGUES.length }), texte: f(t.langues.texte, { n: LANGUES.length }) }} />}
           demo={<Langues t={t} d={d} />}
         />
         <Separateur />
-        <Bloc image="security" recit={<Recit icone={ShieldCheckIcon} textes={t.donnees} photo="donnees" />} demo={<Donnees t={t} d={d} />} />
+        <Bloc image="security" photo="donnees" recit={<Recit icone={ShieldCheckIcon} textes={t.donnees} />} demo={<Donnees t={t} d={d} />} />
         <AppelFinal t={t} d={d} ouvertes={ouvertes} entier={entier} />
       </div>
     </section>
@@ -95,7 +96,21 @@ export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSo
 
 /* ---------- Mise en page ---------- */
 
-function Bloc({ recit, demo, image, sens = "texte" }: { recit: React.ReactNode; demo: React.ReactNode; image: ImageFond; sens?: "texte" | "demo" | "large" }) {
+function Bloc({
+  recit,
+  demo,
+  image,
+  photo,
+  sens = "texte",
+}: {
+  recit: React.ReactNode
+  demo: React.ReactNode
+  image: ImageFond
+  /** Photo du terrain (public/images/vitrine/<photo>.webp) : derriere la demo sur ordinateur,
+   *  comme la carte sur la photo du heros ; entre le texte et la demo sur mobile. */
+  photo?: string
+  sens?: "texte" | "demo" | "large"
+}) {
   const grille = {
     texte: "lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]",
     demo: "lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]",
@@ -104,8 +119,21 @@ function Bloc({ recit, demo, image, sens = "texte" }: { recit: React.ReactNode; 
   return (
     <div className={`grid grid-cols-1 items-center gap-8 lg:gap-14 ${grille}`}>
       {recit}
-      <div className={`relative isolate min-w-0 ${sens === "demo" ? "lg:order-first" : ""}`}>
+      {photo && (
+        // eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien
+        <img src={`/images/vitrine/${photo}.webp`} alt="" loading="lazy" className="aspect-[16/10] w-full max-w-md rounded-[22px] object-cover shadow-lg lg:hidden" />
+      )}
+      <div className={`relative isolate min-w-0 ${sens === "demo" ? "lg:order-first" : ""} ${photo ? "lg:mt-24" : ""}`}>
         <Fond image={image} className="-inset-x-6 -inset-y-10 sm:-inset-x-16 sm:-inset-y-20" />
+        {photo && (
+          // eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien
+          <img
+            src={`/images/vitrine/${photo}.webp`}
+            alt=""
+            loading="lazy"
+            className={`absolute -top-28 -z-5 hidden aspect-[4/3] w-[44%] rounded-[24px] object-cover shadow-[0_30px_70px_-35px_var(--ombre)] lg:block ${sens === "demo" ? "-start-8" : "-end-8"}`}
+          />
+        )}
         <div
           aria-hidden
           className="absolute -inset-6 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--marque)_20%,transparent),transparent)]"

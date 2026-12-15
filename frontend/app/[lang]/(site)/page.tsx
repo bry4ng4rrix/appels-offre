@@ -15,7 +15,6 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import type { Metadata } from "next"
-import Link from "next/link"
 import { Suspense } from "react"
 
 import { CartePlan, dureePlan } from "@/components/abonnement/carte-plan"
@@ -157,7 +156,7 @@ async function Hero() {
           </Suspense>
         </div>
       </div>
-      {/* Le terrain (photo) et la veille (carte en direct) : la carte deborde sur la photo et dans la gouttiere. */}
+      {/* Le terrain (photo) et la veille (carte en direct, opaque) : la carte chevauche le bas de la photo. */}
       <div className="relative min-w-0">
         {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
         <img
@@ -166,14 +165,7 @@ async function Hero() {
           fetchPriority="high"
           className="aspect-[4/3] w-full rounded-[26px] object-cover shadow-[0_30px_80px_-40px_var(--ombre)] lg:aspect-[5/4]"
         />
-        <Link
-          href="/offres?etat=actionnables"
-          className="absolute top-3 end-3 inline-flex items-center gap-2 rounded-full bg-background/80 py-1.5 ps-1.5 pe-3.5 text-xs font-medium backdrop-blur transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          <span className="rounded-full bg-urgent px-2 py-0.5 text-white tabular-nums">{entier(stats.urgentes)}</span>
-          {d.vitrine.urgentesTitre}
-        </Link>
-        <div className="relative z-10 -mt-16 ms-6 shadow-[0_24px_60px_-28px_var(--ombre)] sm:-mt-24 sm:ms-16 lg:-ms-12 lg:me-10 rounded-[26px]">
+        <div className="relative z-10 -mt-14 ms-6 rounded-[26px] bg-background shadow-[0_24px_60px_-28px_var(--ombre)] ring-4 ring-background sm:-mt-20 sm:ms-20 lg:-me-6 lg:ms-14">
           <CarteHero points={points} libelle={d.carteMonde.heroLien} legende={d.carteMonde.heroLegende} />
         </div>
       </div>
