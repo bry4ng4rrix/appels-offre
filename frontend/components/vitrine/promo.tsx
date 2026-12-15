@@ -30,7 +30,6 @@ import { BoutonLien } from "@/components/app/bouton-lien"
 import { IconeSecteur } from "@/components/offres/icone-secteur"
 import DriftWall from "@/components/vitrine/drift-wall"
 import { Fond, type ImageFond } from "@/components/vitrine/fond"
-import { IllustrationConnexion } from "@/components/vitrine/illustration-connexion"
 import { Scene } from "@/components/vitrine/scene"
 import { f, type Dico } from "@/lib/i18n"
 import { LANGUES, NOMS, type Langue } from "@/lib/i18n/langues"
@@ -876,7 +875,8 @@ function AppelFinal({ t, d, ouvertes, entier }: { t: T; d: Dico; ouvertes: numbe
           {ouvertes > 0 && <p className="pl-6">{f(t.cta.ouvertes, { n: entier(ouvertes) })}</p>}
         </div>
       </div>
-      <IllustrationConnexion className="hidden h-auto w-full md:block" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+      <img src="/images/vitrine/contrat.webp" alt="" loading="lazy" className="hidden aspect-square w-full rounded-[22px] object-cover shadow-xl ring-1 ring-white/15 md:block" />
     </div>
   )
 }

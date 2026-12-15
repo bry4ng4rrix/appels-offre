@@ -24,7 +24,6 @@ import { NombreAnime } from "@/components/app/nombre-anime"
 import { GrilleOffres } from "@/components/offres/carte-offre"
 import { ApercuEmail } from "@/components/vitrine/apercu-email"
 import { CarteHero } from "@/components/vitrine/carte-hero"
-import { IllustrationRappel } from "@/components/vitrine/illustration-rappel"
 import { Fond } from "@/components/vitrine/fond"
 import { Faq, type Question } from "@/components/vitrine/faq"
 import { IllustrationAide } from "@/components/vitrine/illustration-aide"
@@ -230,7 +229,8 @@ async function Avantages() {
           {d.vitrine.creerGratuit}
         </BoutonLien>
       </div>
-      <IllustrationRappel className="hidden h-auto w-full xl:block" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+      <img src="/images/vitrine/alerte.webp" alt="" loading="lazy" className="hidden aspect-[4/5] w-full rounded-[22px] object-cover shadow-lg xl:block" />
     </Panneau>
   )
 }
@@ -450,6 +450,10 @@ async function Appel() {
   if (m) return null
   return (
     <section className="relative isolate flex flex-wrap items-center justify-between gap-6 overflow-clip rounded-[30px] bg-primary p-6 text-primary-foreground sm:p-10">
+      {/* Photo d'equipe sous un voile de la couleur du bandeau : le texte reste lisible */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+      <img src="/images/vitrine/equipe.webp" alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover object-[center_40%]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/90 to-primary/70" />
       <Fond image="cta" className="inset-0 [--fond-teinte:currentColor]" />
       <span className="halo halo-derive -top-1/2 right-0 size-[30rem] [--halo:color-mix(in_oklab,var(--ambre)_35%,transparent)]" />
       <p className="max-w-xl text-2xl font-light text-balance sm:text-3xl">
