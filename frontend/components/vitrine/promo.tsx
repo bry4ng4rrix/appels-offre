@@ -66,27 +66,27 @@ export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSo
       <div className="mt-10 grid gap-14 lg:mt-14 lg:gap-20">
         <Bloc image="problem" sens="large" recit={<Recit large icone={SplitIcon} textes={t.avant} />} demo={<AvantApres t={t} d={d} />} />
         <Separateur />
-        <Bloc image="notifications" recit={<Recit icone={MailIcon} textes={t.email} />} demo={<BoiteMail t={t} d={d} />} />
+        <Bloc image="notifications" recit={<Recit icone={MailIcon} textes={t.email} photo="email" />} demo={<BoiteMail t={t} d={d} />} />
         <Separateur />
-        <Bloc image="recommendations" sens="demo" recit={<Recit icone={SparklesIcon} textes={t.match} />} demo={<Correspondance t={t} />} />
+        <Bloc image="recommendations" sens="demo" recit={<Recit icone={SparklesIcon} textes={t.match} photo="correspondance" />} demo={<Correspondance t={t} />} />
         <Separateur />
-        <Bloc image="search" sens="large" recit={<Recit large icone={SlidersHorizontalIcon} textes={t.criteres} />} demo={<Criteres t={t} d={d} entier={entier} />} />
+        <Bloc image="search" sens="large" recit={<Recit large icone={SlidersHorizontalIcon} textes={t.criteres} photo="criteres" />} demo={<Criteres t={t} d={d} entier={entier} />} />
         <Separateur />
         <Bloc image="discovery" sens="demo" recit={<Recit icone={CompassIcon} textes={t.decouverte} />} demo={<Decouverte t={t} d={d} />} />
         <Separateur />
         <Bloc image="centralization"
           sens="large"
-          recit={<Recit large icone={LayersIcon} textes={{ ...t.sources, texte: f(t.sources.texte, { n: entier(nbSources) }) }} />}
+          recit={<Recit large icone={LayersIcon} textes={{ ...t.sources, texte: f(t.sources.texte, { n: entier(nbSources) }) }} photo="sources" />}
           demo={<Sources t={t} d={d} nbSources={nbSources} entier={entier} />}
         />
         <Separateur />
         <Bloc image="languages"
           sens="demo"
-          recit={<Recit icone={LanguagesIcon} textes={{ ...t.langues, label: f(t.langues.label, { n: LANGUES.length }), texte: f(t.langues.texte, { n: LANGUES.length }) }} />}
+          recit={<Recit icone={LanguagesIcon} textes={{ ...t.langues, label: f(t.langues.label, { n: LANGUES.length }), texte: f(t.langues.texte, { n: LANGUES.length }) }} photo="langues" />}
           demo={<Langues t={t} d={d} />}
         />
         <Separateur />
-        <Bloc image="security" recit={<Recit icone={ShieldCheckIcon} textes={t.donnees} />} demo={<Donnees t={t} d={d} />} />
+        <Bloc image="security" recit={<Recit icone={ShieldCheckIcon} textes={t.donnees} photo="donnees" />} demo={<Donnees t={t} d={d} />} />
         <AppelFinal t={t} d={d} ouvertes={ouvertes} entier={entier} />
       </div>
     </section>
@@ -118,7 +118,7 @@ function Bloc({ recit, demo, image, sens = "texte" }: { recit: React.ReactNode; 
 
 type Textes = { label: string; titre: string; texte: string; b1: string; b2: string; b3: string }
 
-function Recit({ icone: Icone, textes, large = false }: { icone: LucideIcon; textes: Textes; large?: boolean }) {
+function Recit({ icone: Icone, textes, large = false, photo }: { icone: LucideIcon; textes: Textes; large?: boolean; photo?: string }) {
   const entete = (
     <div>
       <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
@@ -138,6 +138,12 @@ function Recit({ icone: Icone, textes, large = false }: { icone: LucideIcon; tex
           </li>
         ))}
       </ul>
+      {photo && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+          <img src={`/images/vitrine/${photo}.webp`} alt="" loading="lazy" className="mt-6 aspect-[16/10] w-full max-w-sm rounded-[20px] object-cover shadow-lg ring-1 ring-border" />
+        </>
+      )}
     </div>
   )
   if (large)
@@ -287,7 +293,7 @@ function AvantApres({ t, d }: { t: T; d: Dico }) {
             ))}
             <span className="px-1.5 py-1 text-xs text-muted-foreground">+</span>
           </div>
-          <div className="flex flex-wrap gap-2.5 p-4 sm:p-5">
+          <div className="flex flex-wrap items-start gap-2.5 p-4 sm:p-5">
             {NOTES.map(({ cle, icone: Icone, r }, i) => (
               <p
                 key={cle}
@@ -298,6 +304,11 @@ function AvantApres({ t, d }: { t: T; d: Dico }) {
                 {a[cle]}
               </p>
             ))}
+            {/* Polaroid epingle parmi les notes : la recherche a la main, decourageante */}
+            <span aria-hidden className="pr-tombe rounded-sm bg-white p-1.5 pb-4 shadow-md" style={{ "--r": "3deg", "--d": "1.1s" } as Css}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+              <img src="/images/vitrine/avant.webp" alt="" loading="lazy" className="h-20 w-28 object-cover" />
+            </span>
           </div>
           {/* Des resultats de recherche sans interet, en barres grises. */}
           <div className="grid flex-1 content-end gap-3 px-4 pb-5 sm:px-5" aria-hidden>

@@ -27,12 +27,15 @@ export async function CartePlan({
   plan,
   vedette,
   action,
+  photo,
   className,
   style,
 }: {
   plan: Plan
   vedette?: boolean
   action: React.ReactNode
+  /** Bandeau photo en haut de la carte (page d'accueil seulement) */
+  photo?: string
   className?: string
   style?: React.CSSProperties
 }) {
@@ -53,6 +56,10 @@ export async function CartePlan({
         className,
       )}
     >
+      {photo && (
+        // eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien
+        <img src={photo} alt="" loading="lazy" className="-mx-6 -mt-6 mb-5 h-32 max-w-none object-cover" style={{ width: "calc(100% + 3rem)" }} />
+      )}
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-medium">{plan.nom}</h3>
         {vedette && <span className="rounded-full bg-ambre px-2.5 py-0.5 text-xs font-medium text-ambre-foreground">{p.recommande}</span>}

@@ -291,6 +291,12 @@ async function Questions() {
   )
 }
 
+/** Une photo par type de formule (les formules se reglent dans l'admin : les autres n'en ont pas). */
+function photoPlan(x: Plan) {
+  const nom = !x.par_jour ? "standard" : x.duree_jours === 30 ? "mensuel" : x.duree_jours === 365 ? "annuel" : null
+  return nom ? `/images/vitrine/plans/${nom}.webp` : undefined
+}
+
 async function Tarifs() {
   const [liste, ref, d] = await Promise.all([plans(), reference().catch(() => null), dico()])
   const { dollar } = formateurs(d.locale)
@@ -359,6 +365,7 @@ async function Tarifs() {
                 key={x.id}
                 plan={x}
                 vedette={x.id === vedetteId}
+                photo={photoPlan(x)}
                 className="pr-monte"
                 style={apres(0.1 + i * 0.12)}
                 action={
