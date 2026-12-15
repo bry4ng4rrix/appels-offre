@@ -1,7 +1,6 @@
 import { Suspense } from "react"
 
 import { CartePlan } from "@/components/abonnement/carte-plan"
-import { DemanderPlan } from "@/components/abonnement/demander"
 import { PayerPlan } from "@/components/abonnement/payer"
 import { Panneau } from "@/components/app/coque"
 import { NombreAnime } from "@/components/app/nombre-anime"
@@ -70,14 +69,10 @@ async function Abonnement() {
                 plan={p}
                 vedette={i === 1}
                 action={
-                  ref.paiement_en_ligne ? (
-                    <div className="grid gap-2">
-                      <PayerPlan plan={p.id} montant={p.prix_ariary} vedette={i === 1} />
-                      <p className="text-center text-xs text-muted-foreground">{d.plan.moyens}</p>
-                    </div>
-                  ) : (
-                    <DemanderPlan plan={p.id} vedette={i === 1} />
-                  )
+                  <div className="grid gap-2">
+                    <PayerPlan plan={p.id} montant={p.prix_ariary} vedette={i === 1} enLigne={ref.paiement_en_ligne} />
+                    <p className="text-center text-xs text-muted-foreground">{d.plan.moyens}</p>
+                  </div>
                 }
               />
             ))}
