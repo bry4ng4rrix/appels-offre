@@ -637,9 +637,12 @@ function Decouverte({ t, d }: { t: T; d: Dico }) {
       {DECOUVERTES.map(({ cle, secteur, place }, i) => (
         <div
           key={cle}
-          className={`pr-monte flex min-w-0 flex-col gap-2 rounded-[20px] bg-popover p-3.5 ring-1 ring-border transition-transform duration-500 hover:-translate-y-1 sm:p-4 ${OMBRE} ${place}`}
+          className={`pr-monte flex min-w-0 flex-col gap-2 overflow-hidden rounded-[20px] bg-popover p-3.5 ring-1 ring-border transition-transform duration-500 hover:-translate-y-1 sm:p-4 ${OMBRE} ${place}`}
           style={apres(0.6 + i * 0.3)}
         >
+          {/* Photo du secteur (la meme que la grille des secteurs), en bandeau bord a bord */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized : next/image n'apporterait rien */}
+          <img src={`/images/secteurs/${secteur}.webp`} alt="" loading="lazy" className="-mx-3.5 -mt-3.5 mb-1 h-20 object-cover sm:-mx-4 sm:-mt-4 sm:h-24" />
           <span className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
             <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground">
               <IconeSecteur code={secteur} className="size-3.5" />
