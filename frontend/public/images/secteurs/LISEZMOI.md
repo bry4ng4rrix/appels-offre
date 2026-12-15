@@ -16,4 +16,4 @@ Photos actuelles : Unsplash, licence Unsplash (gratuite, crédit non obligatoire
 - eau : Andrew Itaga, Ouganda — unsplash.com/photos/e0N0tpl26EU
 - transport : Arjun Baroi — unsplash.com/photos/ZqvYqnlkicw
 - informatique : Vitaly Gariev — unsplash.com/photos/yd_RKGH_RH4
-- finance : Jakub Żerdzicki — unsplash.com/photos/QgXJUf6-cv8
+- finance : wilsan u (billets en ariary) — unsplash.com/photos/LltVVoYNpIw

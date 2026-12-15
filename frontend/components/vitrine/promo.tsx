@@ -53,7 +53,7 @@ const OFFRES_EMAIL = [
   { cle: "o3", secteur: "energie", score: 81, jours: 19 },
 ] as const
 
-export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSources: number; ouvertes: number; entier: (n: number) => string }) {
+export function SectionPromo({ d, nbSources, ouvertes, essais, entier }: { d: Dico; nbSources: number; ouvertes: number; essais: number; entier: (n: number) => string }) {
   const t = d.promo
   return (
     <section id="pourquoi" aria-labelledby="pourquoi-titre" className="verre relative isolate min-w-0 overflow-clip rounded-[30px] p-5 sm:p-8 lg:p-12">
@@ -88,7 +88,7 @@ export function SectionPromo({ d, nbSources, ouvertes, entier }: { d: Dico; nbSo
         />
         <Separateur />
         <Bloc image="security" photo="donnees" recit={<Recit icone={ShieldCheckIcon} textes={t.donnees} />} demo={<Donnees t={t} d={d} />} />
-        <AppelFinal t={t} d={d} ouvertes={ouvertes} entier={entier} />
+        <AppelFinal t={t} d={d} ouvertes={ouvertes} essais={essais} entier={entier} />
       </div>
     </section>
   )
@@ -881,7 +881,7 @@ function Donnees({ t, d }: { t: T; d: Dico }) {
 
 /* ---------- Appel final ---------- */
 
-function AppelFinal({ t, d, ouvertes, entier }: { t: T; d: Dico; ouvertes: number; entier: (n: number) => string }) {
+function AppelFinal({ t, d, ouvertes, essais, entier }: { t: T; d: Dico; ouvertes: number; essais: number; entier: (n: number) => string }) {
   return (
     <div className="relative isolate mt-2 grid items-center gap-8 overflow-clip rounded-[26px] bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:px-14">
       <div
@@ -913,7 +913,7 @@ function AppelFinal({ t, d, ouvertes, entier }: { t: T; d: Dico; ouvertes: numbe
         <div className="mt-6 grid gap-1 text-sm opacity-80">
           <p className="flex gap-2">
             <GiftIcon className="mt-0.5 size-4 shrink-0 text-ambre" aria-hidden />
-            {d.vitrine.c1Titre}. {d.vitrine.c1Texte}
+            {d.vitrine.c1Titre}. {f(d.vitrine.c1Texte, { n: essais })}
           </p>
           {ouvertes > 0 && <p className="pl-6">{f(t.cta.ouvertes, { n: entier(ouvertes) })}</p>}
         </div>

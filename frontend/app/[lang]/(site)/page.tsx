@@ -249,10 +249,10 @@ async function Avantages() {
 
 /** Pour les visiteurs : ce que fait un compte, en demonstrations animees. */
 async function Promo() {
-  const [m, { stats, nbSources }, d] = await Promise.all([moiOuRien(), vitrine(), dico()])
+  const [m, { stats, nbSources }, ref, d] = await Promise.all([moiOuRien(), vitrine(), reference().catch(() => null), dico()])
   if (m) return null
   const { entier } = formateurs(d.locale)
-  return <SectionPromo d={d} nbSources={nbSources} ouvertes={stats.ouvertes} entier={entier} />
+  return <SectionPromo d={d} nbSources={nbSources} ouvertes={stats.ouvertes} essais={ref?.emails_gratuits ?? 3} entier={entier} />
 }
 
 async function Questions() {
