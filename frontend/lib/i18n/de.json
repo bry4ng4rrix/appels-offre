@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "Mit dem Fortfahren akzeptieren Sie:",
-    "principale": "Hauptnavigation", "carte": "Karte", "suivi": "Vertriebsverfolgung", "aide": "Hilfe und häufige Fragen",
+    "principale": "Hauptnavigation", "carte": "Karte", "suivi": "Vertriebsverfolgung", "emailsRestants": "Noch {n} Alarm-E-Mails", "emailsIllimites": "Unbegrenzte Alarm-E-Mails",
     "mesNotifications": "Meine Benachrichtigungen", "enAttente": "ausstehend", "seConnecter": "Anmelden", "creerCompte": "Konto erstellen",
     "pied": "Label Collectes, die Ausschreibungsbeobachtung von Label Technology.", "accueilLien": "Label Collectes, Startseite"
   },

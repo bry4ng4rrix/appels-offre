@@ -79,6 +79,33 @@ class EmailDuJour(TestCase):
             self.assertEqual(alertes.envoyer_du_jour(a(self.lundi + timedelta(days=i)))["emails"], 1)
         self.assertEqual(Preferences.objects.get(user=self.user).emails_gratuits_envoyes, 0)
 
+    def test_emails_restants_suit_chaque_abonnement(self):
+        Parametres.objects.update(emails_gratuits=3)
+        self.assertEqual(alertes.emails_restants(self.user, jour=self.lundi), 3)  # essai
+        lot = Plan.objects.create(nom="Standard", prix=Decimal(1), emails=5)
+        Abonnement.objects.create(user=self.user, plan=lot).valider(None)
+        self.assertEqual(alertes.emails_restants(self.user, jour=self.lundi), 8)  # 5 du lot + 3 d'essai
+        # L'email part : paye par le lot, il le dit, et le compteur baisse.
+        self.notifier()
+        self.assertEqual(alertes.envoyer_du_jour(a(self.lundi))["emails"], 1)
+        self.assertIn("Il vous reste 7 emails d'alertes", mail.outbox[0].body)
+        self.assertEqual(alertes.emails_restants(self.user, jour=self.lundi), 7)
+        # Au jour pendant 30 jours : les jours restants s'ajoutent, le lot est garde pour apres.
+        jour = Plan.objects.create(nom="Mensuel", prix=Decimal(13), par_jour=True, duree_jours=30)
+        mensuel = Abonnement.objects.create(user=self.user, plan=jour)
+        mensuel.valider(None)
+        jours = (mensuel.fin - self.lundi).days  # aujourd'hui deja servi
+        self.assertEqual(alertes.emails_restants(self.user, jour=self.lundi), jours + 4 + 3)
+        # Admin : sans limite.
+        self.user.is_staff = True
+        self.user.save()
+        self.assertIsNone(alertes.emails_restants(self.user, jour=self.lundi))
+
+    def test_dernier_email_le_dit(self):
+        self.notifier()  # essai : 1 email (setUp)
+        self.assertEqual(alertes.envoyer_du_jour(a(self.lundi))["emails"], 1)
+        self.assertIn("C'était votre dernier email d'alertes", mail.outbox[0].body)
+
     def test_contenu_au_choix_echeances_et_fin_d_abonnement(self):
         Preferences.objects.filter(user=self.user).update(alertes=["echeances", "abonnement"])
         self.notifier()  # offres pour vous non choisies : ne partent pas

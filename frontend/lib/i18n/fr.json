@@ -54,7 +54,7 @@
     "principale": "Navigation principale",
     "carte": "Carte",
     "suivi": "Suivi commercial",
-    "aide": "Aide et questions fréquentes",
+    "emailsRestants": "{n} emails d'alertes restants", "emailsIllimites": "Emails d'alertes illimités",
     "mesNotifications": "Mes notifications",
     "enAttente": "en attente",
     "seConnecter": "Se connecter",

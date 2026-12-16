@@ -120,6 +120,7 @@ class MoiSerializer(S.Serializer):
     admin = S.BooleanField()
     avatar = S.CharField(allow_null=True)
     completion = S.IntegerField(help_text="Profil rempli, en %.")
+    emails_restants = S.IntegerField(allow_null=True, help_text="Emails d'alertes qui restent ; null : sans limite.")
 
 
 # ------------------------------------------------------------------ offres

@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "続行すると、以下に同意したことになります：",
-    "principale": "メインナビゲーション", "carte": "マップ", "suivi": "営業フォロー", "aide": "ヘルプとよくある質問",
+    "principale": "メインナビゲーション", "carte": "マップ", "suivi": "営業フォロー", "emailsRestants": "通知メール残り {n} 通", "emailsIllimites": "通知メール無制限",
     "mesNotifications": "通知一覧", "enAttente": "保留中", "seConnecter": "ログイン", "creerCompte": "アカウント作成",
     "pied": "Label Collectes、Label Technology による入札情報モニタリング。", "accueilLien": "Label Collectes、ホーム"
   },

@@ -1179,6 +1179,8 @@ export interface components {
             avatar: string | null;
             /** @description Profil rempli, en %. */
             completion: number;
+            /** @description Emails d'alertes qui restent ; null : sans limite. */
+            emails_restants: number | null;
         };
         /**
          * @description * `succes` - succes

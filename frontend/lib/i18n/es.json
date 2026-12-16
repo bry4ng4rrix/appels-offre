@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "Al continuar, acepta:",
-    "principale": "Navegación principal", "carte": "Mapa", "suivi": "Seguimiento comercial", "aide": "Ayuda y preguntas frecuentes",
+    "principale": "Navegación principal", "carte": "Mapa", "suivi": "Seguimiento comercial", "emailsRestants": "Le quedan {n} emails de alerta", "emailsIllimites": "Emails de alerta ilimitados",
     "mesNotifications": "Mis notificaciones", "enAttente": "pendientes", "seConnecter": "Iniciar sesión", "creerCompte": "Crear una cuenta",
     "pied": "Label Collectes, la vigilancia de licitaciones de Label Technology.", "accueilLien": "Label Collectes, inicio"
   },

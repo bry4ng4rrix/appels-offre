@@ -1,4 +1,4 @@
-import { BellIcon, CircleHelpIcon } from "lucide-react"
+import { BellIcon, InfinityIcon, MailIcon } from "lucide-react"
 import Link from "next/link"
 import { Suspense } from "react"
 
@@ -12,7 +12,7 @@ import { BarreMobile, Rail, TitrePage, type LienNav } from "@/components/app/rai
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api/serveur"
 import type { Moi, PageAbonnementsAdmin } from "@/lib/api/types"
-import type { Dico } from "@/lib/i18n"
+import { f, type Dico } from "@/lib/i18n"
 import { dico } from "@/lib/i18n/serveur"
 import { moiOuRien } from "@/lib/session"
 
@@ -57,6 +57,22 @@ async function Navigation({ mobile = false }: { mobile?: boolean }) {
 
 const ROND = "verre-carte grid size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
 
+/** Emails d'alertes qui restent, tous abonnements confondus ; vers la page Abonnement. */
+function EmailsRestants({ n, d }: { n: number | null; d: Dico }) {
+  const libelle = n === null ? d.nav.emailsIllimites : f(d.nav.emailsRestants, { n })
+  return (
+    <Link
+      href="/abonnement"
+      aria-label={libelle}
+      title={libelle}
+      className={`verre-carte flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium tabular-nums transition-colors hover:text-foreground ${n === 0 ? "text-urgent" : "text-muted-foreground"}`}
+    >
+      <MailIcon className="size-4" aria-hidden />
+      {n === null ? <InfinityIcon className="size-4" aria-hidden /> : n}
+    </Link>
+  )
+}
+
 async function Compte() {
   const [m, d] = await Promise.all([moiOuRien(), dico()])
   if (!m)
@@ -77,9 +93,7 @@ async function Compte() {
     <>
       <ChoixLangue />
       <BasculeTheme />
-      <Link href="/#questions" aria-label={d.nav.aide} className={`${ROND} hidden sm:grid`}>
-        <CircleHelpIcon className="size-[18px]" />
-      </Link>
+      <EmailsRestants n={m.emails_restants} d={d} />
       {/* Sur telephone, les notifications sont dans la barre du bas et le menu du compte. */}
       <Link href="/notifications" aria-label={d.nav.mesNotifications} className={`${ROND} hidden sm:grid`}>
         <BellIcon className="size-[18px]" />

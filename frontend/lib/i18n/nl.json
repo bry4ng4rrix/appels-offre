@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "Door verder te gaan, accepteert u:",
-    "principale": "Hoofdnavigatie", "carte": "Kaart", "suivi": "Commerciële opvolging", "aide": "Hulp en veelgestelde vragen",
+    "principale": "Hoofdnavigatie", "carte": "Kaart", "suivi": "Commerciële opvolging", "emailsRestants": "Nog {n} waarschuwingsmails", "emailsIllimites": "Onbeperkte waarschuwingsmails",
     "mesNotifications": "Mijn meldingen", "enAttente": "in behandeling", "seConnecter": "Inloggen", "creerCompte": "Account aanmaken",
     "pied": "Label Collectes, het volgen van aanbestedingen door Label Technology.", "accueilLien": "Label Collectes, home"
   },

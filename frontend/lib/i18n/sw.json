@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "Kwa kuendelea, unakubali:",
-    "principale": "Urambazaji mkuu", "carte": "Ramani", "suivi": "Ufuatiliaji wa kibiashara", "aide": "Msaada na maswali ya mara kwa mara",
+    "principale": "Urambazaji mkuu", "carte": "Ramani", "suivi": "Ufuatiliaji wa kibiashara", "emailsRestants": "Barua pepe {n} za tahadhari zimebaki", "emailsIllimites": "Barua pepe za tahadhari bila kikomo",
     "mesNotifications": "Arifa zangu", "enAttente": "zinasubiri", "seConnecter": "Ingia", "creerCompte": "Fungua akaunti",
     "pied": "Label Collectes, ufuatiliaji wa zabuni wa Label Technology.", "accueilLien": "Label Collectes, mwanzo"
   },

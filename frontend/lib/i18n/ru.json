@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "Продолжая, вы принимаете:",
-    "principale": "Основная навигация", "carte": "Карта", "suivi": "Коммерческое сопровождение", "aide": "Помощь и частые вопросы",
+    "principale": "Основная навигация", "carte": "Карта", "suivi": "Коммерческое сопровождение", "emailsRestants": "Осталось писем-оповещений: {n}", "emailsIllimites": "Письма-оповещения без ограничений",
     "mesNotifications": "Мои уведомления", "enAttente": "ожидают", "seConnecter": "Войти", "creerCompte": "Создать аккаунт",
     "pied": "Label Collectes, мониторинг тендеров от Label Technology.", "accueilLien": "Label Collectes, главная"
   },

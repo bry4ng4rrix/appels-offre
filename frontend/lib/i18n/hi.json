@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "जारी रखकर, आप स्वीकार करते हैं:",
-    "principale": "मुख्य नेविगेशन", "carte": "नक्शा", "suivi": "व्यावसायिक फ़ॉलो-अप", "aide": "सहायता और सामान्य प्रश्न",
+    "principale": "मुख्य नेविगेशन", "carte": "नक्शा", "suivi": "व्यावसायिक फ़ॉलो-अप", "emailsRestants": "{n} अलर्ट ईमेल शेष", "emailsIllimites": "असीमित अलर्ट ईमेल",
     "mesNotifications": "मेरी सूचनाएँ", "enAttente": "लंबित", "seConnecter": "साइन इन करें", "creerCompte": "खाता बनाएँ",
     "pied": "Label Collectes, Label Technology द्वारा निविदाओं की निगरानी।", "accueilLien": "Label Collectes, होम"
   },

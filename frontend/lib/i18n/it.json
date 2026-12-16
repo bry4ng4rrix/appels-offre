@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "Continuando, accetti:",
-    "principale": "Navigazione principale", "carte": "Mappa", "suivi": "Follow-up commerciale", "aide": "Aiuto e domande frequenti",
+    "principale": "Navigazione principale", "carte": "Mappa", "suivi": "Follow-up commerciale", "emailsRestants": "{n} email di avviso rimanenti", "emailsIllimites": "Email di avviso illimitate",
     "mesNotifications": "Le mie notifiche", "enAttente": "in attesa", "seConnecter": "Accedi", "creerCompte": "Crea un account",
     "pied": "Label Collectes, il monitoraggio delle gare d'appalto di Label Technology.", "accueilLien": "Label Collectes, home"
   },

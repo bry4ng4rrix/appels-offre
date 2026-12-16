@@ -108,6 +108,26 @@ def solde(user) -> dict:
             "gratuits": gratuits_restants(user, Preferences.de(user), Parametres.charger().emails_gratuits)}
 
 
+def emails_restants(user, prefs=None, gratuits: int | None = None, jour=None) -> int | None:
+    """Emails d'alertes que le compte peut encore recevoir, tous abonnements confondus (None : sans
+    limite). Au jour : un par jour jusqu'a la fin la plus lointaine, aujourd'hui compris s'il n'a pas
+    encore eu le sien ; plus les lots (gardes pendant un abonnement au jour) et l'essai."""
+    if est_admin(user):
+        return None
+    jour = jour or timezone.localdate()
+    prefs = prefs or Preferences.de(user)
+    actifs = list(Abonnement.actifs(user, jour).select_related("plan"))
+    au_jour = [a for a in actifs if a.plan.par_jour]
+    if any(a.fin is None for a in au_jour):
+        return None
+    debut = jour + timedelta(days=1) if prefs.alertes_envoyees_le == jour else jour
+    jours = max((max(a.fin for a in au_jour) - debut).days + 1, 0) if au_jour else 0
+    lots = sum(a.emails_restants for a in actifs if not a.plan.par_jour)
+    if gratuits is None:
+        gratuits = Parametres.charger().emails_gratuits
+    return jours + lots + gratuits_restants(user, prefs, gratuits)
+
+
 def _lien(chemin: str) -> str:
     return f"{settings.FRONTEND_URL}{chemin}"
 
@@ -176,11 +196,18 @@ def contenu(user, prefs, jour):
     return sections, marques
 
 
-def corps(user, sections) -> str:
+def corps(user, sections, restants: int | None = None) -> str:
+    """restants : emails d'alertes qui resteront apres celui-ci (None : sans limite, rien n'est dit)."""
     lignes = [f"Bonjour {user.first_name}," if user.first_name else "Bonjour,", "",
               "Voici votre récapitulatif Label Collectes du jour.", ""]
     for s in sections:
         lignes += s
+    if restants == 0:
+        lignes += ["C'était votre dernier email d'alertes. Pour continuer à recevoir les offres qui vous "
+                   f"correspondent, choisissez une formule : {_lien('/abonnement')}", ""]
+    elif restants is not None:
+        lignes += [f"Il vous reste {_nombre(restants, 'email', 'emails')} d'alertes. "
+                   f"Détail de vos formules : {_lien('/abonnement')}", ""]
     lignes += ["Nous vous souhaitons pleine réussite dans vos démarches.", "",
                "Bien cordialement,", "L'équipe Label Collectes", "", "",
                "Vous recevez cet email car vous avez activé les alertes par email sur Label Collectes.",
@@ -221,8 +248,10 @@ def envoyer_du_jour(maintenant=None) -> dict:
         if not sections:
             continue
         ids = marques.get("notifications", [])
+        restants = emails_restants(user, prefs, gratuits, jour)
         try:
-            NotificationService.envoyer_a([user.email], sujet(marques), corps(user, sections))
+            NotificationService.envoyer_a([user.email], sujet(marques),
+                                          corps(user, sections, None if restants is None else restants - 1))
         except Exception as exc:
             Notification.objects.filter(pk__in=ids).update(
                 statut=Notification.ECHEC, tentatives=F("tentatives") + 1, erreur=str(exc)[:500])

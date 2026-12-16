@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "بالمتابعة، فإنك توافق على:",
-    "principale": "التنقل الرئيسي", "carte": "الخريطة", "suivi": "المتابعة التجارية", "aide": "المساعدة والأسئلة الشائعة",
+    "principale": "التنقل الرئيسي", "carte": "الخريطة", "suivi": "المتابعة التجارية", "emailsRestants": "متبقٍ {n} من رسائل التنبيه", "emailsIllimites": "رسائل تنبيه غير محدودة",
     "mesNotifications": "إشعاراتي", "enAttente": "قيد الانتظار", "seConnecter": "تسجيل الدخول", "creerCompte": "إنشاء حساب",
     "pied": "Label Collectes، رصد المناقصات من Label Technology.", "accueilLien": "Label Collectes، الصفحة الرئيسية"
   },

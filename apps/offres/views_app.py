@@ -169,7 +169,8 @@ def moi(request):
     user, fiche = request.user, Profil.de(request.user)
     return Response(s.MoiSerializer({
         "id": user.pk, "email": user.email, "prenom": user.first_name, "nom": user.last_name,
-        "admin": est_admin(user), "avatar": _avatar(user, fiche), "completion": fiche.completion()}).data)
+        "admin": est_admin(user), "avatar": _avatar(user, fiche), "completion": fiche.completion(),
+        "emails_restants": alertes.emails_restants(user)}).data)
 
 
 # ------------------------------------------------------------------ offres

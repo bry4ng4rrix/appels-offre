@@ -54,7 +54,7 @@
     "principale": "Main navigation",
     "carte": "Map",
     "suivi": "Sales follow-up",
-    "aide": "Help and FAQ",
+    "emailsRestants": "{n} alert emails left", "emailsIllimites": "Unlimited alert emails",
     "mesNotifications": "My notifications",
     "enAttente": "pending",
     "seConnecter": "Sign in",

@@ -201,7 +201,7 @@
   },
   "nav": {
     "accepter": "继续即表示您接受：",
-    "principale": "主导航", "carte": "地图", "suivi": "商务跟进", "aide": "帮助与常见问题",
+    "principale": "主导航", "carte": "地图", "suivi": "商务跟进", "emailsRestants": "剩余 {n} 封提醒邮件", "emailsIllimites": "提醒邮件不限量",
     "mesNotifications": "我的通知", "enAttente": "待处理", "seConnecter": "登录", "creerCompte": "创建账户",
     "pied": "Label Collectes，Label Technology 的招标信息监测。", "accueilLien": "Label Collectes，首页"
   },
