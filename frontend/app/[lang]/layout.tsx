@@ -5,6 +5,7 @@ import { Suspense } from "react"
 
 import { Fournisseurs } from "@/components/app/fournisseurs"
 import { Publicite } from "@/components/app/publicite"
+import { InscriptionPwa } from "@/components/app/inscription-pwa"
 import { DICOS } from "@/lib/i18n"
 import { LANGUES, RTL, estLangue } from "@/lib/i18n/langues"
 import { reference } from "@/lib/session"
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
     title: { default: d.titres.site, template: "%s · Label Collectes" },
     description: d.titres.description,
+    manifest: "/manifest.webmanifest",
     icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
     openGraph: { type: "website", images: "/og.png", locale: d.locale.split("-u-")[0].replace("-", "_"), siteName: "Label Collectes" },
   }
@@ -52,6 +54,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       className={`${poppins.variable} ${arabe.variable} ${devanagari.variable} ${cyrillique.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <InscriptionPwa />
         <Fournisseurs langue={lang}>
           <Suspense fallback={null}>
             <ReglagesPublicite />
