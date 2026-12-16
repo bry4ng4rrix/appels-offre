@@ -1,4 +1,5 @@
 {
+  "cookies": {"texte": "Avec votre accord, Google mesure l'efficacité de nos publicités et peut afficher des annonces. Sans accord, aucun cookie publicitaire n'est déposé.", "accepter": "Accepter", "refuser": "Refuser", "gerer": "Cookies", "fermerBandeau": "Fermer le bandeau"},
   "locale": "fr-FR",
   "langue": {
     "choisir": "Langue",
@@ -879,7 +880,9 @@
     }
   },
   "params": {
+    "pub": {"bandeau": "Bandeau défilant", "bandeauActif": "Afficher le bandeau", "bandeauTexte": "Texte", "bandeauTexteAide": "Une phrase courte, par exemple « Offre de lancement : formule annuelle à 79 $ ».", "bandeauLien": "Lien (facultatif)", "bandeauLienAide": "Une page du site (/abonnement) ou une adresse https://…", "google": "Google", "googleAide": "Les scripts Google ne se chargent qu'après l'accord du visiteur (bandeau cookies). Champ vide : rien n'est chargé.", "adsId": "Google Ads : identifiant (AW-…)", "convInscription": "Conversion « inscription » : libellé", "convPaiement": "Conversion « paiement » : libellé", "convAide": "Dans Google Ads > Objectifs > Conversions, ouvrez la conversion > Configuration de la balise : la partie après « AW-…/ ».", "adsense": "AdSense : éditeur (ca-pub-…)", "adsenseAide": "Annonces automatiques sur les pages publiques (accueil, offres, carte), jamais sur l'abonnement, le profil ou l'admin."},
     "onglets": {
+      "publicite": "Publicité",
       "collecte": "Collecte",
       "email": "Email",
       "pertinence": "Pertinence",
@@ -888,6 +891,7 @@
       "sources": "Sources"
     },
     "textes": {
+      "publicite": "Google Ads, AdSense et le bandeau défilant en haut du site.",
       "collecte": "Quand la collecte passe, et la passe de nuit.",
       "email": "Le serveur d'envoi des alertes et du récapitulatif.",
       "pertinence": "Le poids de chaque critère dans le score des suggestions.",

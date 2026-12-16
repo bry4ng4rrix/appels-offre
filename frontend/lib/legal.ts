@@ -45,22 +45,23 @@ const FR: Record<DocLegal, Contenu> = {
           "Fournir le service : trier les offres selon votre profil, envoyer les emails d'alertes que vous avez demandés, activer et suivre votre abonnement.",
           "Sécurité et prévention de la fraude : vérification de l'email, empreintes d'inscription, journal des paiements.",
           "Obligations comptables : conservation des paiements.",
-          "Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité ciblée.",
+          "Nous ne vendons pas vos données. Votre profil et votre CV ne sont jamais transmis à Google ni à aucun annonceur.",
         ],
       },
       {
         titre: "Qui y a accès",
         texte: [
           "Votre CV et votre photo sont privés : seuls vous et les administrateurs de Label Technology peuvent les ouvrir.",
-          "Prestataires : Contabo (hébergement du serveur, en Allemagne), Papi.mg (paiement en ligne), notre fournisseur d'envoi d'emails, et Google si vous vous connectez avec Google. Chacun ne reçoit que ce qui lui est nécessaire.",
+          "Prestataires : Contabo (hébergement du serveur, en Allemagne), Papi.mg (paiement en ligne), notre fournisseur d'envoi d'emails, Google si vous vous connectez avec Google, et Google Ads et AdSense si vous acceptez les cookies publicitaires. Chacun ne reçoit que ce qui lui est nécessaire.",
           "Les résumés d'offres par intelligence artificielle sont produits sur notre propre serveur, à partir du texte des offres : votre profil n'est envoyé à aucun service d'IA extérieur.",
         ],
       },
       {
         titre: "Cookies",
         texte: [
-          "Le site n'utilise que des cookies nécessaires : session de connexion, langue choisie, et un identifiant d'appareil (2 ans) pour la limite des emails d'essai. Le thème clair ou sombre est retenu dans votre navigateur.",
-          "Aucun cookie publicitaire ni de mesure d'audience n'est déposé. Si cela change, cette page et un bandeau de consentement vous le diront.",
+          "Cookies nécessaires, toujours actifs : session de connexion, langue choisie, et un identifiant d'appareil (2 ans) pour la limite des emails d'essai. Le thème clair ou sombre, votre choix sur les cookies et la fermeture du bandeau d'annonce sont retenus dans votre navigateur.",
+          "Cookies publicitaires de Google, seulement avec votre accord : Google Ads mesure si nos publicités mènent à une inscription ou à un paiement (montant de la formule, sans vos coordonnées), et AdSense peut afficher des annonces sur les pages publiques. Tant que vous n'avez pas accepté dans le bandeau cookies, aucun script Google n'est chargé.",
+          "Vous pouvez changer d'avis à tout moment avec le lien « Cookies » en bas de page. Règles de Google : policies.google.com/technologies/ads.",
         ],
       },
       {
@@ -183,22 +184,23 @@ const EN: Record<DocLegal, Contenu> = {
           "To provide the service: sort offers for your profile, send the alert emails you asked for, activate and follow your subscription.",
           "Security and fraud prevention: email verification, sign-up fingerprints, payment log.",
           "Accounting obligations: keeping payment records.",
-          "We do not sell your data or use it for targeted advertising.",
+          "We do not sell your data. Your profile and CV are never sent to Google or any advertiser.",
         ],
       },
       {
         titre: "Who can access it",
         texte: [
           "Your CV and photo are private: only you and Label Technology administrators can open them.",
-          "Providers: Contabo (server hosting, in Germany), Papi.mg (online payment), our email delivery provider, and Google if you sign in with Google. Each receives only what it needs.",
+          "Providers: Contabo (server hosting, in Germany), Papi.mg (online payment), our email delivery provider, Google if you sign in with Google, and Google Ads and AdSense if you accept advertising cookies. Each receives only what it needs.",
           "AI summaries of offers are produced on our own server from the offers' text: your profile is not sent to any external AI service.",
         ],
       },
       {
         titre: "Cookies",
         texte: [
-          "The site only uses necessary cookies: sign-in session, chosen language, and a device identifier (2 years) for the trial email limit. The light or dark theme is remembered in your browser.",
-          "No advertising or audience measurement cookie is set. If this changes, this page and a consent banner will tell you.",
+          "Necessary cookies, always on: sign-in session, chosen language, and a device identifier (2 years) for the trial email limit. The light or dark theme, your cookie choice and the closing of the announcement banner are remembered in your browser.",
+          "Google advertising cookies, only with your consent: Google Ads measures whether our ads lead to a sign-up or a payment (plan amount, without your contact details), and AdSense may show ads on public pages. Until you accept in the cookie banner, no Google script is loaded.",
+          "You can change your mind at any time with the “Cookies” link at the bottom of the page. Google's rules: policies.google.com/technologies/ads.",
         ],
       },
       {

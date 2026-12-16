@@ -1,4 +1,5 @@
 {
+  "cookies": {"texte": "Con su consentimiento, Google mide la eficacia de nuestros anuncios y puede mostrar publicidad. Sin consentimiento, no se instala ninguna cookie publicitaria.", "accepter": "Aceptar", "refuser": "Rechazar", "gerer": "Cookies", "fermerBandeau": "Cerrar el banner"},
   "statuts": {
     "a_etudier": "Por revisar",
     "candidature": "Candidatura enviada",

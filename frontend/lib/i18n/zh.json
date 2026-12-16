@@ -1,4 +1,5 @@
 {
+  "cookies": {"texte": "经您同意，Google 会衡量我们广告的效果并可能展示广告。未经同意，不会设置任何广告 Cookie。", "accepter": "接受", "refuser": "拒绝", "gerer": "Cookie", "fermerBandeau": "关闭横幅"},
   "statuts": {
     "a_etudier": "待研究",
     "candidature": "已投标",

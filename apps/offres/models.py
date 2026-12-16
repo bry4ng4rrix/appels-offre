@@ -423,6 +423,18 @@ class Parametres(models.Model):
         "emails d'essai offerts", default=3,
         help_text="Emails du jour offerts à chaque compte, avant tout abonnement.")
 
+    # Publicite (onglet Parametres). Identifiants publics : ils figurent de toute facon dans la page.
+    #: Google Ads : « AW-123456789 » et les libelles des conversions (inscription, paiement).
+    google_ads_id = models.CharField("Google Ads (AW-…)", max_length=30, blank=True)
+    google_ads_inscription = models.CharField("conversion inscription", max_length=60, blank=True)
+    google_ads_paiement = models.CharField("conversion paiement", max_length=60, blank=True)
+    #: AdSense : « ca-pub-… », annonces automatiques sur les pages publiques.
+    adsense_client = models.CharField("AdSense (ca-pub-…)", max_length=40, blank=True)
+    #: Bandeau defilant en haut du site.
+    bandeau_actif = models.BooleanField("bandeau affiché", default=False)
+    bandeau_texte = models.CharField("texte du bandeau", max_length=200, blank=True)
+    bandeau_lien = models.CharField("lien du bandeau", max_length=300, blank=True)
+
     #: Au-dela, le planificateur est tenu pour arrete.
     SILENCE_MAX = timedelta(minutes=3)
 

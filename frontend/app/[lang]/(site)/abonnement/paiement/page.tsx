@@ -5,6 +5,7 @@ import { Suspense } from "react"
 
 import { Actualiser } from "@/components/abonnement/actualiser"
 import { Panneau } from "@/components/app/coque"
+import { Conversion } from "@/components/app/publicite"
 import { aplatir } from "@/components/app/page"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -76,6 +77,7 @@ async function Retour({ searchParams }: Pick<PageProps<"/[lang]/abonnement/paiem
         <p className="mt-6 text-xs text-muted-foreground tabular-nums">{f(t.reference, { ref: p.reference })}</p>
       </div>
       {p.statut === "attente" && <Actualiser />}
+      {p.statut === "paye" && <Conversion type="paiement" valeur={Number(p.plan.prix)} transaction={p.reference} />}
     </Panneau>
   )
 }

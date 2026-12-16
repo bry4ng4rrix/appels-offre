@@ -1,4 +1,5 @@
 {
+  "cookies": {"texte": "同意いただくと、Google が広告の効果を測定し、広告を表示することがあります。同意がない場合、広告用 Cookie は設定されません。", "accepter": "同意する", "refuser": "拒否する", "gerer": "Cookie", "fermerBandeau": "バナーを閉じる"},
   "statuts": {
     "a_etudier": "検討中",
     "candidature": "応募済み",

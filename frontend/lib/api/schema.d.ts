@@ -314,6 +314,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/parametres/publicite/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /api/v1/admin/parametres/publicite/ — Google Ads, AdSense, bandeau défilant (champs absents : inchangés). */
+        post: operations["admin_parametres_publicite_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/plans/": {
         parameters: {
             query?: never;
@@ -339,15 +356,28 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs emails). */
+        /**
+         * @description GET|PUT|PATCH|DELETE /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés
+         *     gardent leurs emails) ; le supprimer, ou seulement le retirer de l'offre s'il a déjà servi.
+         */
         get: operations["admin_plans_retrieve"];
-        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs emails). */
+        /**
+         * @description GET|PUT|PATCH|DELETE /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés
+         *     gardent leurs emails) ; le supprimer, ou seulement le retirer de l'offre s'il a déjà servi.
+         */
         put: operations["admin_plans_update"];
         post?: never;
-        delete?: never;
+        /**
+         * @description GET|PUT|PATCH|DELETE /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés
+         *     gardent leurs emails) ; le supprimer, ou seulement le retirer de l'offre s'il a déjà servi.
+         */
+        delete: operations["admin_plans_destroy"];
         options?: never;
         head?: never;
-        /** @description GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs emails). */
+        /**
+         * @description GET|PUT|PATCH|DELETE /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés
+         *     gardent leurs emails) ; le supprimer, ou seulement le retirer de l'offre s'il a déjà servi.
+         */
         patch: operations["admin_plans_partial_update"];
         trace?: never;
     };
@@ -879,7 +909,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description GET /api/v1/reference/ — les listes de choix (filtres, formulaires du profil). */
+        /** @description GET /api/v1/reference/ — les listes de choix (filtres, formulaires du profil), réglages publics. */
         get: operations["reference_retrieve"];
         put?: never;
         post?: never;
@@ -1336,6 +1366,7 @@ export interface components {
             email: components["schemas"]["ParametresEmail"];
             pertinence: components["schemas"]["Pertinence"][];
             sources: components["schemas"]["SourceParametre"][];
+            publicite: components["schemas"]["Publicite"];
         };
         ParametresCollecte: {
             intervalle_collecte: number;
@@ -1610,6 +1641,30 @@ export interface components {
             completion: number;
             resume: components["schemas"]["Resume"][];
         };
+        /** @description Reglages publicitaires : lus par toutes les pages (reference), modifies dans Parametres. */
+        Publicite: {
+            google_ads_id?: string;
+            google_ads_inscription?: string;
+            google_ads_paiement?: string;
+            adsense_client?: string;
+            /** Bandeau affiché */
+            bandeau_actif?: boolean;
+            /** Texte du bandeau */
+            bandeau_texte?: string;
+            bandeau_lien?: string;
+        };
+        /** @description Reglages publicitaires : lus par toutes les pages (reference), modifies dans Parametres. */
+        PubliciteRequest: {
+            google_ads_id?: string;
+            google_ads_inscription?: string;
+            google_ads_paiement?: string;
+            adsense_client?: string;
+            /** Bandeau affiché */
+            bandeau_actif?: boolean;
+            /** Texte du bandeau */
+            bandeau_texte?: string;
+            bandeau_lien?: string;
+        };
         Reference: {
             /** @description Valeurs de ?etat= (onglets de la liste). */
             etats: components["schemas"]["Choix"][];
@@ -1627,6 +1682,7 @@ export interface components {
             emails_gratuits: number;
             /** @description Papi.mg configuré : les plans se paient en ligne. */
             paiement_en_ligne: boolean;
+            publicite: components["schemas"]["Publicite"];
         };
         ReferenceProfil: {
             secteurs: components["schemas"]["IdNom"][];
@@ -3095,6 +3151,69 @@ export interface operations {
             };
         };
     };
+    admin_parametres_publicite_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PubliciteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+        };
+    };
     admin_plans_list: {
         parameters: {
             query?: never;
@@ -3219,6 +3338,67 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Plan"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erreur"];
+                };
+            };
+        };
+    };
+    admin_plans_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
                 };
             };
             400: {

@@ -7,6 +7,7 @@ import Script from "next/script"
 import { useEffect, useRef, useState, useTransition } from "react"
 
 import { Acceptation } from "@/components/app/acceptation"
+import { Conversion } from "@/components/app/publicite"
 import { Champ } from "@/components/app/champ"
 import { useEnvoi } from "@/components/app/formulaire"
 import { useDico, useLangue } from "@/components/app/traductions"
@@ -165,6 +166,7 @@ export function FormulaireInscription({ google }: { google?: string }) {
   if (etat?.ok)
     return (
       <div className="grid gap-6">
+        <Conversion type="inscription" />
         <Titre titre={tx.entree.verifierTitre} sous={etat.message} />
         <Link href="/connexion" className="text-center text-sm text-muted-foreground hover:text-foreground">
           {tx.entree.retourConnexion}

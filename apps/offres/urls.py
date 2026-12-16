@@ -131,6 +131,8 @@ urlpatterns = [
          name="api-v1-admin-parametres-email"),
     path("api/v1/admin/parametres/email/tester/", views_app.admin_parametres_email_tester,
          name="api-v1-admin-parametres-email-tester"),
+    path("api/v1/admin/parametres/publicite/", views_app.admin_parametres_publicite,
+         name="api-v1-admin-parametres-publicite"),
     path("api/v1/admin/parametres/pertinence/", views_app.admin_parametres_pertinence,
          name="api-v1-admin-parametres-pertinence"),
     path("api/v1/admin/<catalogue:catalogue>/", views_app.admin_catalogue, name="api-v1-admin-catalogue"),

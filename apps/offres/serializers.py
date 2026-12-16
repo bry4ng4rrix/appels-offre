@@ -67,6 +67,29 @@ class ReferenceProfilSerializer(S.Serializer):
     modes_travail = ChoixSerializer(many=True)
 
 
+class PubliciteSerializer(S.ModelSerializer):
+    """Reglages publicitaires : lus par toutes les pages (reference), modifies dans Parametres."""
+
+    google_ads_id = S.RegexField(r"^(AW-\d{6,15})?$", max_length=30, required=False, allow_blank=True,
+                                 error_messages={"invalid": "Format attendu : AW- suivi de chiffres."})
+    google_ads_inscription = S.RegexField(r"^[\w-]*$", max_length=60, required=False, allow_blank=True)
+    google_ads_paiement = S.RegexField(r"^[\w-]*$", max_length=60, required=False, allow_blank=True)
+    adsense_client = S.RegexField(r"^(ca-pub-\d{10,20})?$", max_length=40, required=False, allow_blank=True,
+                                  error_messages={"invalid": "Format attendu : ca-pub- suivi de chiffres."})
+    bandeau_lien = S.RegexField(r"^((/(?!/)|https://)\S*)?$", max_length=300, required=False, allow_blank=True,
+                                error_messages={"invalid": "Un lien du site (/abonnement) ou https://…"})
+
+    class Meta:
+        model = Parametres
+        fields = ["google_ads_id", "google_ads_inscription", "google_ads_paiement", "adsense_client",
+                  "bandeau_actif", "bandeau_texte", "bandeau_lien"]
+
+    def validate(self, donnees):
+        if donnees.get("bandeau_actif") and not (donnees.get("bandeau_texte") or self.instance.bandeau_texte).strip():
+            raise S.ValidationError({"bandeau_texte": "Un bandeau affiché a besoin d'un texte."})
+        return donnees
+
+
 class ReferenceSerializer(S.Serializer):
     etats = ChoixSerializer(many=True, help_text="Valeurs de ?etat= (onglets de la liste).")
     natures = ChoixSerializer(many=True)
@@ -77,6 +100,7 @@ class ReferenceSerializer(S.Serializer):
     profil = ReferenceProfilSerializer(help_text="Choix du profil, designes par id.")
     emails_gratuits = S.IntegerField(help_text="Emails d'essai offerts à chaque nouveau compte.")
     paiement_en_ligne = S.BooleanField(help_text="Papi.mg configuré : les plans se paient en ligne.")
+    publicite = PubliciteSerializer()
 
 
 # ------------------------------------------------------------------ compte
@@ -619,6 +643,7 @@ class ParametresSerializer(S.Serializer):
     email = ParametresEmailSerializer()
     pertinence = PertinenceSerializer(many=True)
     sources = SourceParametreSerializer(many=True)
+    publicite = PubliciteSerializer()
 
 
 class NomSerializer(S.Serializer):

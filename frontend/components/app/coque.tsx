@@ -7,6 +7,7 @@ import { ChoixLangue } from "@/components/app/choix-langue"
 import { BoutonLien } from "@/components/app/bouton-lien"
 import { LogoLabel, MarqueAO } from "@/components/app/marque"
 import { MenuCompte } from "@/components/app/menu-compte"
+import { LienCookies } from "@/components/app/publicite"
 import { BarreMobile, Rail, TitrePage, type LienNav } from "@/components/app/rail"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api/serveur"
@@ -122,6 +123,7 @@ export async function Coque({ children }: { children: React.ReactNode }) {
             <Link href="/conditions" className="hover:text-foreground">{d.titres.conditions}</Link>
             <Link href="/confidentialite" className="hover:text-foreground">{d.titres.confidentialite}</Link>
             <Link href="/mentions-legales" className="hover:text-foreground">{d.titres.mentions}</Link>
+            <LienCookies />
             <a href="mailto:contact@labeltechnology.mg" className="hover:text-foreground">
               contact@labeltechnology.mg
             </a>

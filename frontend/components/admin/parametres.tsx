@@ -23,6 +23,7 @@ import {
   reglerCollecte,
   reglerEmail,
   reglerPertinence,
+  reglerPublicite,
   renommerDansCatalogue,
   retirerDuCatalogue,
   testerEmail,
@@ -300,5 +301,54 @@ export function Catalogue({ catalogue, elements }: { catalogue: "secteurs" | "pa
         {visibles.length === 0 && <li className="p-4 text-sm text-muted-foreground">{tx.params.rien}</li>}
       </ul>
     </div>
+  )
+}
+
+export function FormPublicite({ pub }: { pub: Parametres["publicite"] }) {
+  const tx = useDico()
+  const t = tx.params.pub
+  const { surEnvoi, enCours, erreurs } = useFormulaire(reglerPublicite)
+  const [actif, setActif] = useState(pub.bandeau_actif ?? false)
+  return (
+    <form onSubmit={surEnvoi} className="grid gap-4">
+      <Carte>
+        <h3 className="font-medium">{t.bandeau}</h3>
+        <div className="flex items-center gap-3">
+          <Switch id="bandeau_actif" checked={actif} onCheckedChange={setActif} />
+          <input type="hidden" name="bandeau_actif" value={actif ? "on" : ""} />
+          <Label htmlFor="bandeau_actif">{t.bandeauActif}</Label>
+        </div>
+        <Champ nom="bandeau_texte" libelle={t.bandeauTexte} aide={t.bandeauTexteAide} erreurs={erreurs}>
+          <Input id="bandeau_texte" name="bandeau_texte" maxLength={200} defaultValue={pub.bandeau_texte} />
+        </Champ>
+        <Champ nom="bandeau_lien" libelle={t.bandeauLien} aide={t.bandeauLienAide} erreurs={erreurs}>
+          <Input id="bandeau_lien" name="bandeau_lien" defaultValue={pub.bandeau_lien} placeholder="/abonnement" />
+        </Champ>
+      </Carte>
+      <Carte>
+        <h3 className="font-medium">{t.google}</h3>
+        <p className="-mt-2 text-sm text-muted-foreground">{t.googleAide}</p>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Champ nom="google_ads_id" libelle={t.adsId} erreurs={erreurs} className="sm:col-span-2">
+            <Input id="google_ads_id" name="google_ads_id" defaultValue={pub.google_ads_id} placeholder="AW-123456789" />
+          </Champ>
+          <Champ nom="google_ads_inscription" libelle={t.convInscription} erreurs={erreurs}>
+            <Input id="google_ads_inscription" name="google_ads_inscription" defaultValue={pub.google_ads_inscription} />
+          </Champ>
+          <Champ nom="google_ads_paiement" libelle={t.convPaiement} erreurs={erreurs}>
+            <Input id="google_ads_paiement" name="google_ads_paiement" defaultValue={pub.google_ads_paiement} />
+          </Champ>
+          <p className="text-xs text-muted-foreground sm:col-span-2">{t.convAide}</p>
+          <Champ nom="adsense_client" libelle={t.adsense} aide={t.adsenseAide} erreurs={erreurs} className="sm:col-span-2">
+            <Input id="adsense_client" name="adsense_client" defaultValue={pub.adsense_client} placeholder="ca-pub-1234567890123456" />
+          </Champ>
+        </div>
+      </Carte>
+      <div>
+        <Button type="submit" size="lg" disabled={enCours}>
+          {enCours && <Spinner />} {tx.commun.enregistrer}
+        </Button>
+      </div>
+    </form>
   )
 }

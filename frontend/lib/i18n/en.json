@@ -1,4 +1,5 @@
 {
+  "cookies": {"texte": "With your consent, Google measures how well our ads work and may show ads. Without consent, no advertising cookie is set.", "accepter": "Accept", "refuser": "Refuse", "gerer": "Cookies", "fermerBandeau": "Close the banner"},
   "locale": "en-GB",
   "langue": {
     "choisir": "Language",
@@ -879,7 +880,9 @@
     }
   },
   "params": {
+    "pub": {"bandeau": "Scrolling banner", "bandeauActif": "Show the banner", "bandeauTexte": "Text", "bandeauTexteAide": "A short sentence, for example “Launch offer: annual plan at $79”.", "bandeauLien": "Link (optional)", "bandeauLienAide": "A page of the site (/abonnement) or an https://… address", "google": "Google", "googleAide": "Google scripts load only after the visitor agrees (cookie banner). Empty field: nothing is loaded.", "adsId": "Google Ads: ID (AW-…)", "convInscription": "“Sign-up” conversion: label", "convPaiement": "“Payment” conversion: label", "convAide": "In Google Ads > Goals > Conversions, open the conversion > Tag setup: the part after “AW-…/”.", "adsense": "AdSense: publisher (ca-pub-…)", "adsenseAide": "Auto ads on public pages (home, offers, map), never on subscription, profile or admin pages."},
     "onglets": {
+      "publicite": "Advertising",
       "collecte": "Collection",
       "email": "Email",
       "pertinence": "Relevance",
@@ -888,6 +891,7 @@
       "sources": "Sources"
     },
     "textes": {
+      "publicite": "Google Ads, AdSense and the scrolling banner at the top of the site.",
       "collecte": "When collection runs, and the night run.",
       "email": "The server that sends alerts and the summary.",
       "pertinence": "The weight of each criterion in the suggestion score.",

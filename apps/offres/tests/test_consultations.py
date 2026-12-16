@@ -167,3 +167,30 @@ class Utilisateurs(TestCase):
         self.assertEqual(self.client.delete(f"/api/v1/admin/utilisateurs/{admin.pk}/").status_code, 403)
         self.assertEqual(self.client.delete(url).status_code, 204)
         self.assertFalse(get_user_model().objects.filter(pk=self.membre.pk).exists())
+
+
+class Publicite(TestCase):
+    """Parametres > Publicite : Google Ads, AdSense, bandeau ; lus par toutes les pages (reference)."""
+
+    URL = "/api/v1/admin/parametres/publicite/"
+
+    def test_reservee_aux_admins(self):
+        connecter(self.client, admin=False)
+        self.assertEqual(poster_json(self.client, self.URL, {"bandeau_actif": False}).status_code, 403)
+
+    def test_regler_puis_lire(self):
+        connecter(self.client)
+        self.assertEqual(poster_json(self.client, self.URL, {"google_ads_id": "123"}).status_code, 400)
+        self.assertEqual(poster_json(self.client, self.URL, {"adsense_client": "pub-1"}).status_code, 400)
+        self.assertEqual(poster_json(self.client, self.URL, {"bandeau_actif": True}).status_code, 400)  # sans texte
+        self.assertEqual(poster_json(self.client, self.URL, {"bandeau_lien": "javascript:alert(1)"}).status_code, 400)
+        ok = poster_json(self.client, self.URL, {
+            "google_ads_id": "AW-123456789", "google_ads_inscription": "AbC-12_x",
+            "adsense_client": "ca-pub-1234567890123456",
+            "bandeau_actif": True, "bandeau_texte": "Offre de lancement", "bandeau_lien": "/abonnement"})
+        self.assertEqual(ok.status_code, 200, ok.content)
+        pub = self.client.get("/api/v1/reference/").json()["publicite"]
+        self.assertEqual((pub["google_ads_id"], pub["bandeau_texte"], pub["google_ads_paiement"]),
+                         ("AW-123456789", "Offre de lancement", ""))
+        self.assertEqual(self.client.get("/api/v1/admin/parametres/").json()["publicite"]["adsense_client"],
+                         "ca-pub-1234567890123456")

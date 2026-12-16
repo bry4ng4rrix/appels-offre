@@ -123,7 +123,8 @@ PageSuivi = s.page_de(s.SuiviLigneSerializer, "PageSuivi")
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def reference(request):
-    """GET /api/v1/reference/ — les listes de choix (filtres, formulaires du profil)."""
+    """GET /api/v1/reference/ — les listes de choix (filtres, formulaires du profil), réglages publics."""
+    reglages = Parametres.charger()
     return Response(s.ReferenceSerializer({
         "etats": s.choix(ETATS), "natures": s.choix(Offre.NATURE_CHOICES),
         "secteurs": s.choix(secteurs_disponibles()), "pays": s.choix(pays_disponibles()),
@@ -138,8 +139,9 @@ def reference(request):
             "types_contrat": s.choix(Profil.CONTRATS), "disponibilites": s.choix(Profil.DISPONIBILITES),
             "modes_travail": s.choix(Profil.MODES),
         },
-        "emails_gratuits": Parametres.charger().emails_gratuits,
+        "emails_gratuits": reglages.emails_gratuits,
         "paiement_en_ligne": papi.actif(),
+        "publicite": reglages,
     }).data)
 
 
@@ -729,6 +731,7 @@ def admin_parametres(request):
         "sources": [{"source": l["scraper"].source_key, "nom": l["scraper"].nom, "site": l["scraper"].site,
                      "domaine": l["domaine"], "total": l["total"], "derniere": l["derniere"]}
                     for l in _contexte_sources()["lignes_sources"]],
+        "publicite": reglages,
     }).data)
 
 
@@ -770,6 +773,17 @@ def admin_parametres_pertinence(request):
     """POST /api/v1/admin/parametres/pertinence/ — pondération du score de correspondance (0 à 100)."""
     return Response({"message": appliquer(operations.regler_poids, Parametres.charger(),
                                           _saisie(s.PoidsSerializer, request))})
+
+
+@extend_schema(tags=["admin"], request=s.PubliciteSerializer, responses={200: s.MessageSerializer, **ERREURS})
+@api_view(["POST"])
+@permission_classes(ADMIN)
+def admin_parametres_publicite(request):
+    """POST /api/v1/admin/parametres/publicite/ — Google Ads, AdSense, bandeau défilant (champs absents : inchangés)."""
+    saisie = s.PubliciteSerializer(Parametres.charger(), data=request.data, partial=True)
+    saisie.is_valid(raise_exception=True)
+    saisie.save()
+    return Response({"message": "Réglages de publicité enregistrés."})
 
 
 # ------------------------------------------------------ admin catalogues

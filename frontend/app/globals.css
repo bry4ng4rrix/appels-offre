@@ -194,6 +194,16 @@ body::before {
   animation: battement 1.6s ease-in-out infinite;
 }
 
+/* Bandeau publicitaire : le texte (double) defile en boucle ; arret au survol et sans animation si demande. */
+@keyframes ruban {
+  to { transform: translateX(-50%); }
+}
+@utility ruban {
+  animation: ruban 28s linear infinite;
+  &:hover { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
 /* Carte des offres (Leaflet) : fond "plan" lisible en theme sombre, mentions aux couleurs du site. */
 .dark .tuiles-plan {
   filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);

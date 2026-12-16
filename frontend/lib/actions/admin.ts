@@ -90,6 +90,21 @@ export async function reglerEmail(_: Resultat | null, f: FormData): Promise<Resu
   return executer(() => api<Message>(`${A}/parametres/email/`, { methode: "POST", corps }), (d) => d?.message)
 }
 
+export async function reglerPublicite(_: Resultat | null, f: FormData): Promise<Resultat> {
+  const corps = {
+    google_ads_id: texte(f, "google_ads_id"),
+    google_ads_inscription: texte(f, "google_ads_inscription"),
+    google_ads_paiement: texte(f, "google_ads_paiement"),
+    adsense_client: texte(f, "adsense_client"),
+    bandeau_actif: f.get("bandeau_actif") === "on",
+    bandeau_texte: texte(f, "bandeau_texte"),
+    bandeau_lien: texte(f, "bandeau_lien"),
+  }
+  const r = await executer(() => api<Message>(`${A}/parametres/publicite/`, { methode: "POST", corps }), (d) => d?.message)
+  if (r.ok) updateTag("reference") // toutes les pages lisent ces reglages
+  return r
+}
+
 export async function testerEmail() {
   return executer(() => api<{ message: string; niveau: string }>(`${A}/parametres/email/tester/`, { methode: "POST" }), (d) => d.message)
 }

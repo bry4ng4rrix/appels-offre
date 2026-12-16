@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next"
 import { Noto_Sans, Noto_Sans_Arabic, Noto_Sans_Devanagari, Poppins } from "next/font/google"
 import { notFound } from "next/navigation"
+import { Suspense } from "react"
 
 import { Fournisseurs } from "@/components/app/fournisseurs"
+import { Publicite } from "@/components/app/publicite"
 import { DICOS } from "@/lib/i18n"
 import { LANGUES, RTL, estLangue } from "@/lib/i18n/langues"
+import { reference } from "@/lib/session"
 import "../globals.css"
 
 const poppins = Poppins({
@@ -49,8 +52,19 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       className={`${poppins.variable} ${arabe.variable} ${devanagari.variable} ${cyrillique.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <Fournisseurs langue={lang}>{children}</Fournisseurs>
+        <Fournisseurs langue={lang}>
+          <Suspense fallback={null}>
+            <ReglagesPublicite />
+          </Suspense>
+          {children}
+        </Fournisseurs>
       </body>
     </html>
   )
+}
+
+/** Bandeau defilant, bandeau cookies et scripts Google : reglages de l'admin (Parametres > Publicite). */
+async function ReglagesPublicite() {
+  const ref = await reference().catch(() => null)
+  return ref?.publicite ? <Publicite pub={ref.publicite} /> : null
 }

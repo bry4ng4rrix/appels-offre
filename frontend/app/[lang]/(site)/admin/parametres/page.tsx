@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { Catalogue, FormCollecte, FormEmail, FormPertinence } from "@/components/admin/parametres"
+import { Catalogue, FormCollecte, FormEmail, FormPertinence, FormPublicite } from "@/components/admin/parametres"
 import { Panneau } from "@/components/app/coque"
 import { EnTetePage, aplatir } from "@/components/app/page"
 import { Onglets } from "@/components/offres/onglets"
@@ -13,7 +13,7 @@ import { dico, titre } from "@/lib/i18n/serveur"
 
 export const generateMetadata = titre("parametres")
 
-const ONGLETS = ["collecte", "email", "pertinence", "secteurs", "pays", "sources"] as const
+const ONGLETS = ["collecte", "email", "pertinence", "publicite", "secteurs", "pays", "sources"] as const
 
 export default function PageParametres({ searchParams }: PageProps<"/[lang]/admin/parametres">) {
   return (
@@ -45,6 +45,7 @@ async function ContenuParametres({ searchParams }: Pick<PageProps<"/[lang]/admin
           {onglet === "collecte" && <FormCollecte collecte={p.collecte} />}
           {onglet === "email" && <FormEmail email={p.email} />}
           {onglet === "pertinence" && <FormPertinence criteres={p.pertinence} />}
+          {onglet === "publicite" && <FormPublicite pub={p.publicite} />}
           {catalogue && <Catalogue key={catalogue} catalogue={catalogue} elements={elements} />}
           {onglet === "sources" && (
             <ul className="divide-y rounded-[22px] verre-carte ">
