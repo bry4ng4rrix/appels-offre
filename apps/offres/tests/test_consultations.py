@@ -118,6 +118,8 @@ class GestionAbonnements(TestCase):
         self.assertEqual(refus.status_code, 400)
         self.mensuel.refresh_from_db()
         self.assertEqual(self.mensuel.prix, Decimal("13.00"))  # 0 email refuse : rien n'est enregistre
+        trop_bas = self.client.put(url, json.dumps(corps | {"emails": 1, "prix": 0.04}), content_type="application/json")
+        self.assertEqual(trop_bas.status_code, 400)  # 200 Ar : sous le minimum de Papi
         ok = self.client.put(url, json.dumps(corps | {"emails": 1}), content_type="application/json")
         self.assertEqual(ok.status_code, 200, ok.content)
         self.mensuel.refresh_from_db()

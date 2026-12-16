@@ -67,7 +67,7 @@ def creer(user, plan) -> Paiement:
         raise ErreurPapi("Le paiement en ligne n'est pas disponible.")
     montant = plan.prix_ariary
     if montant < MINIMUM_AR:
-        raise ErreurPapi("Ce plan ne se paie pas en ligne : demandez-le.")
+        raise ErreurPapi(f"Ce plan coûte moins de {MINIMUM_AR} Ar, le minimum de Papi : il ne peut pas être payé.")
     maintenant = timezone.now()
     encours = (Paiement.objects.filter(user=user, plan=plan, montant=montant, statut=Paiement.ATTENTE,
                                        expire_le__gt=maintenant + timedelta(minutes=10)).first())

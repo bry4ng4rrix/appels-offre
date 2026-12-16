@@ -321,6 +321,12 @@ class PlanSerializer(S.ModelSerializer):
         fields = ["id", "nom", "prix", "emails", "par_jour", "duree_jours", "actif", "prix_email", "prix_ariary"]
         extra_kwargs = {"emails": {"min_value": 1}, "prix": {"coerce_to_string": False}}
 
+    def validate_prix(self, prix):
+        from apps.offres.services.papi import MINIMUM_AR
+        if Plan(prix=prix).prix_ariary < MINIMUM_AR:
+            raise S.ValidationError(f"Trop bas pour le paiement en ligne : Papi demande au moins {MINIMUM_AR} Ar.")
+        return prix
+
 
 class PlanCourtSerializer(S.Serializer):
     id = S.IntegerField()
