@@ -190,6 +190,7 @@
     "copierLien": "リンクをコピー", "lienCopie": "リンクをクリップボードにコピーしました。", "reessayer": "再試行", "fait": "完了しました。"
   },
   "titres": {
+    "confidentialite": "プライバシーポリシー", "conditions": "利用規約・販売条件", "mentions": "法的情報",
     "accueil": "ホーム", "fiche": "案件の詳細", "offres": "案件", "pourVous": "あなたへのおすすめ", "carte": "案件マップ", "profil": "マイプロフィール",
     "notifications": "通知", "abonnement": "プラン", "motDePasse": "パスワード", "taches": "タスク", "abonnements": "プラン管理",
     "parametres": "設定", "defaut": "Label Collectes", "connexion": "ログイン", "inscription": "アカウント作成", "oubli": "パスワードを忘れた場合",
@@ -198,6 +199,7 @@
     "description": "ドナー、国連、NGO、公共調達の入札と求人を、分野・国・締め切り順に整理。"
   },
   "nav": {
+    "accepter": "続行すると、以下に同意したことになります：",
     "principale": "メインナビゲーション", "carte": "マップ", "suivi": "営業フォロー", "aide": "ヘルプとよくある質問",
     "mesNotifications": "通知一覧", "enAttente": "保留中", "seConnecter": "ログイン", "creerCompte": "アカウント作成",
     "pied": "Label Collectes、Label Technology による入札情報モニタリング。", "accueilLien": "Label Collectes、ホーム"

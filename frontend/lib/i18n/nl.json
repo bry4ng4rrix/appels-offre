@@ -190,6 +190,7 @@
     "copierLien": "Link kopiëren", "lienCopie": "Link naar het klembord gekopieerd.", "reessayer": "Opnieuw proberen", "fait": "Klaar."
   },
   "titres": {
+    "confidentialite": "Privacybeleid", "conditions": "Gebruiks- en verkoopvoorwaarden", "mentions": "Juridische informatie",
     "accueil": "Home", "fiche": "Details van de aanbieding", "offres": "Aanbiedingen", "pourVous": "Voor u", "carte": "Kaart van de aanbiedingen", "profil": "Mijn profiel",
     "notifications": "Meldingen", "abonnement": "Abonnement", "motDePasse": "Wachtwoord", "taches": "Taken", "abonnements": "Abonnementen",
     "parametres": "Instellingen", "defaut": "Label Collectes", "connexion": "Inloggen", "inscription": "Account aanmaken", "oubli": "Wachtwoord vergeten",
@@ -198,6 +199,7 @@
     "description": "Aanbestedingen en vacatures van donoren, de Verenigde Naties, ngo's en overheidsopdrachten, gesorteerd op sector, land en deadline."
   },
   "nav": {
+    "accepter": "Door verder te gaan, accepteert u:",
     "principale": "Hoofdnavigatie", "carte": "Kaart", "suivi": "Commerciële opvolging", "aide": "Hulp en veelgestelde vragen",
     "mesNotifications": "Mijn meldingen", "enAttente": "in behandeling", "seConnecter": "Inloggen", "creerCompte": "Account aanmaken",
     "pied": "Label Collectes, het volgen van aanbestedingen door Label Technology.", "accueilLien": "Label Collectes, home"

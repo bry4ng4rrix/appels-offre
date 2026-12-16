@@ -190,6 +190,7 @@
     "copierLien": "Copiar enlace", "lienCopie": "Enlace copiado al portapapeles.", "reessayer": "Reintentar", "fait": "Hecho."
   },
   "titres": {
+    "confidentialite": "Política de privacidad", "conditions": "Condiciones de uso y venta", "mentions": "Aviso legal",
     "accueil": "Inicio", "fiche": "Ficha de la oferta", "offres": "Ofertas", "pourVous": "Para usted", "carte": "Mapa de ofertas", "profil": "Mi perfil",
     "notifications": "Notificaciones", "abonnement": "Suscripción", "motDePasse": "Contraseña", "taches": "Tareas", "abonnements": "Suscripciones",
     "parametres": "Ajustes", "defaut": "Label Collectes", "connexion": "Iniciar sesión", "inscription": "Crear una cuenta", "oubli": "Contraseña olvidada",
@@ -198,6 +199,7 @@
     "description": "Licitaciones y ofertas de empleo de donantes, Naciones Unidas, ONG y contratación pública, ordenadas por sector, país y fecha límite."
   },
   "nav": {
+    "accepter": "Al continuar, acepta:",
     "principale": "Navegación principal", "carte": "Mapa", "suivi": "Seguimiento comercial", "aide": "Ayuda y preguntas frecuentes",
     "mesNotifications": "Mis notificaciones", "enAttente": "pendientes", "seConnecter": "Iniciar sesión", "creerCompte": "Crear una cuenta",
     "pied": "Label Collectes, la vigilancia de licitaciones de Label Technology.", "accueilLien": "Label Collectes, inicio"

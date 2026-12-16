@@ -6,6 +6,7 @@ import Link from "next/link"
 import Script from "next/script"
 import { useEffect, useRef, useState, useTransition } from "react"
 
+import { Acceptation } from "@/components/app/acceptation"
 import { Champ } from "@/components/app/champ"
 import { useEnvoi } from "@/components/app/formulaire"
 import { useDico, useLangue } from "@/components/app/traductions"
@@ -197,6 +198,7 @@ export function FormulaireInscription({ google }: { google?: string }) {
         {enCours && <Spinner />} {tx.entree.creerMonCompte}
       </Button>
       {google && <BoutonGoogle clientId={google} texte="signup_with" />}
+      <Acceptation d={tx} />
     </form>
   )
 }

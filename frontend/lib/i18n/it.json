@@ -190,6 +190,7 @@
     "copierLien": "Copia il link", "lienCopie": "Link copiato negli appunti.", "reessayer": "Riprova", "fait": "Fatto."
   },
   "titres": {
+    "confidentialite": "Informativa sulla privacy", "conditions": "Condizioni d'uso e di vendita", "mentions": "Note legali",
     "accueil": "Home", "fiche": "Scheda dell'offerta", "offres": "Offerte", "pourVous": "Per te", "carte": "Mappa delle offerte", "profil": "Il mio profilo",
     "notifications": "Notifiche", "abonnement": "Abbonamento", "motDePasse": "Password", "taches": "Attività", "abonnements": "Abbonamenti",
     "parametres": "Impostazioni", "defaut": "Label Collectes", "connexion": "Accedi", "inscription": "Crea un account", "oubli": "Password dimenticata",
@@ -198,6 +199,7 @@
     "description": "Gare d'appalto e offerte di lavoro di donatori, Nazioni Unite, ONG e appalti pubblici, ordinate per settore, paese e scadenza."
   },
   "nav": {
+    "accepter": "Continuando, accetti:",
     "principale": "Navigazione principale", "carte": "Mappa", "suivi": "Follow-up commerciale", "aide": "Aiuto e domande frequenti",
     "mesNotifications": "Le mie notifiche", "enAttente": "in attesa", "seConnecter": "Accedi", "creerCompte": "Crea un account",
     "pied": "Label Collectes, il monitoraggio delle gare d'appalto di Label Technology.", "accueilLien": "Label Collectes, home"

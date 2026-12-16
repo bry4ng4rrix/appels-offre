@@ -25,6 +25,7 @@
     "fait": "Fait."
   },
   "titres": {
+    "confidentialite": "Politique de confidentialité", "conditions": "Conditions d'utilisation et de vente", "mentions": "Mentions légales",
     "accueil": "Accueil",
     "fiche": "Fiche de l'offre",
     "offres": "Offres",
@@ -48,6 +49,7 @@
     "utilisateurs": "Utilisateurs"
   },
   "nav": {
+    "accepter": "En continuant, vous acceptez :",
     "principale": "Navigation principale",
     "carte": "Carte",
     "suivi": "Suivi commercial",

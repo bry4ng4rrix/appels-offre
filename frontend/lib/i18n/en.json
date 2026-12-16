@@ -25,6 +25,7 @@
     "fait": "Done."
   },
   "titres": {
+    "confidentialite": "Privacy policy", "conditions": "Terms of use and sale", "mentions": "Legal notice",
     "accueil": "Home",
     "fiche": "Opportunity",
     "offres": "Opportunities",
@@ -48,6 +49,7 @@
     "utilisateurs": "Users"
   },
   "nav": {
+    "accepter": "By continuing, you accept:",
     "principale": "Main navigation",
     "carte": "Map",
     "suivi": "Sales follow-up",

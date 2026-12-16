@@ -190,6 +190,7 @@
     "copierLien": "Копировать ссылку", "lienCopie": "Ссылка скопирована в буфер обмена.", "reessayer": "Повторить", "fait": "Готово."
   },
   "titres": {
+    "confidentialite": "Политика конфиденциальности", "conditions": "Условия использования и продажи", "mentions": "Правовая информация",
     "accueil": "Главная", "fiche": "Карточка предложения", "offres": "Предложения", "pourVous": "Для вас", "carte": "Карта предложений", "profil": "Мой профиль",
     "notifications": "Уведомления", "abonnement": "Подписка", "motDePasse": "Пароль", "taches": "Задачи", "abonnements": "Подписки",
     "parametres": "Настройки", "defaut": "Label Collectes", "connexion": "Войти", "inscription": "Создать аккаунт", "oubli": "Забыли пароль",
@@ -198,6 +199,7 @@
     "description": "Тендеры и вакансии доноров, Организации Объединённых Наций, НКО и государственных закупок, отсортированные по отрасли, стране и сроку."
   },
   "nav": {
+    "accepter": "Продолжая, вы принимаете:",
     "principale": "Основная навигация", "carte": "Карта", "suivi": "Коммерческое сопровождение", "aide": "Помощь и частые вопросы",
     "mesNotifications": "Мои уведомления", "enAttente": "ожидают", "seConnecter": "Войти", "creerCompte": "Создать аккаунт",
     "pied": "Label Collectes, мониторинг тендеров от Label Technology.", "accueilLien": "Label Collectes, главная"

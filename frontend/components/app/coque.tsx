@@ -118,9 +118,14 @@ export async function Coque({ children }: { children: React.ReactNode }) {
             <LogoLabel />
             <span className="max-w-56">{d.nav.pied}</span>
           </a>
-          <a href="mailto:contact@labeltechnology.mg" className="hover:text-foreground">
-            contact@labeltechnology.mg
-          </a>
+          <nav aria-label={d.titres.mentions} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link href="/conditions" className="hover:text-foreground">{d.titres.conditions}</Link>
+            <Link href="/confidentialite" className="hover:text-foreground">{d.titres.confidentialite}</Link>
+            <Link href="/mentions-legales" className="hover:text-foreground">{d.titres.mentions}</Link>
+            <a href="mailto:contact@labeltechnology.mg" className="hover:text-foreground">
+              contact@labeltechnology.mg
+            </a>
+          </nav>
         </footer>
       </div>
       <Suspense fallback={null}>

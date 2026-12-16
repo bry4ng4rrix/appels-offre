@@ -190,6 +190,7 @@
     "copierLien": "Copiar ligação", "lienCopie": "Ligação copiada para a área de transferência.", "reessayer": "Tentar novamente", "fait": "Feito."
   },
   "titres": {
+    "confidentialite": "Política de privacidade", "conditions": "Condições de utilização e venda", "mentions": "Aviso legal",
     "accueil": "Início", "fiche": "Ficha da oportunidade", "offres": "Oportunidades", "pourVous": "Para si", "carte": "Mapa das oportunidades", "profil": "O meu perfil",
     "notifications": "Notificações", "abonnement": "Assinatura", "motDePasse": "Palavra-passe", "taches": "Tarefas", "abonnements": "Assinaturas",
     "parametres": "Definições", "defaut": "Label Collectes", "connexion": "Iniciar sessão", "inscription": "Criar uma conta", "oubli": "Palavra-passe esquecida",
@@ -198,6 +199,7 @@
     "description": "Concursos e ofertas de emprego de doadores, Nações Unidas, ONG e contratação pública, ordenados por setor, país e prazo."
   },
   "nav": {
+    "accepter": "Ao continuar, aceita:",
     "principale": "Navegação principal", "carte": "Mapa", "suivi": "Acompanhamento comercial", "aide": "Ajuda e perguntas frequentes",
     "mesNotifications": "As minhas notificações", "enAttente": "pendentes", "seConnecter": "Iniciar sessão", "creerCompte": "Criar uma conta",
     "pied": "Label Collectes, a vigilância de concursos da Label Technology.", "accueilLien": "Label Collectes, início"

@@ -190,6 +190,7 @@
     "copierLien": "نسخ الرابط", "lienCopie": "تم نسخ الرابط إلى الحافظة.", "reessayer": "إعادة المحاولة", "fait": "تم."
   },
   "titres": {
+    "confidentialite": "سياسة الخصوصية", "conditions": "شروط الاستخدام والبيع", "mentions": "إشعار قانوني",
     "accueil": "الرئيسية", "fiche": "بطاقة العرض", "offres": "العروض", "pourVous": "لك", "carte": "خريطة العروض", "profil": "ملفي الشخصي",
     "notifications": "الإشعارات", "abonnement": "الاشتراك", "motDePasse": "كلمة المرور", "taches": "المهام", "abonnements": "الاشتراكات",
     "parametres": "الإعدادات", "defaut": "Label Collectes", "connexion": "تسجيل الدخول", "inscription": "إنشاء حساب", "oubli": "نسيت كلمة المرور",
@@ -198,6 +199,7 @@
     "description": "مناقصات وعروض عمل من الجهات المانحة والأمم المتحدة والمنظمات غير الحكومية والمشتريات العامة، مرتبة حسب القطاع والبلد والموعد النهائي."
   },
   "nav": {
+    "accepter": "بالمتابعة، فإنك توافق على:",
     "principale": "التنقل الرئيسي", "carte": "الخريطة", "suivi": "المتابعة التجارية", "aide": "المساعدة والأسئلة الشائعة",
     "mesNotifications": "إشعاراتي", "enAttente": "قيد الانتظار", "seConnecter": "تسجيل الدخول", "creerCompte": "إنشاء حساب",
     "pied": "Label Collectes، رصد المناقصات من Label Technology.", "accueilLien": "Label Collectes، الصفحة الرئيسية"

@@ -190,6 +190,7 @@
     "copierLien": "Nakili kiungo", "lienCopie": "Kiungo kimenakiliwa kwenye ubao wa kunakili.", "reessayer": "Jaribu tena", "fait": "Imekamilika."
   },
   "titres": {
+    "confidentialite": "Sera ya faragha", "conditions": "Masharti ya matumizi na mauzo", "mentions": "Taarifa za kisheria",
     "accueil": "Mwanzo", "fiche": "Maelezo ya fursa", "offres": "Fursa", "pourVous": "Kwa ajili yako", "carte": "Ramani ya fursa", "profil": "Wasifu wangu",
     "notifications": "Arifa", "abonnement": "Usajili", "motDePasse": "Nenosiri", "taches": "Kazi", "abonnements": "Usajili",
     "parametres": "Mipangilio", "defaut": "Label Collectes", "connexion": "Ingia", "inscription": "Fungua akaunti", "oubli": "Umesahau nenosiri",
@@ -198,6 +199,7 @@
     "description": "Zabuni na nafasi za kazi kutoka kwa wafadhili, Umoja wa Mataifa, mashirika yasiyo ya kiserikali na ununuzi wa umma, zimepangwa kwa sekta, nchi na tarehe ya mwisho."
   },
   "nav": {
+    "accepter": "Kwa kuendelea, unakubali:",
     "principale": "Urambazaji mkuu", "carte": "Ramani", "suivi": "Ufuatiliaji wa kibiashara", "aide": "Msaada na maswali ya mara kwa mara",
     "mesNotifications": "Arifa zangu", "enAttente": "zinasubiri", "seConnecter": "Ingia", "creerCompte": "Fungua akaunti",
     "pied": "Label Collectes, ufuatiliaji wa zabuni wa Label Technology.", "accueilLien": "Label Collectes, mwanzo"

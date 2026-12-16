@@ -155,6 +155,9 @@ const TITRES: [RegExp, keyof Dico["titres"]][] = [
   [/^\/admin\/abonnements/, "abonnements"],
   [/^\/admin\/utilisateurs/, "utilisateurs"],
   [/^\/admin\/parametres/, "parametres"],
+  [/^\/confidentialite/, "confidentialite"],
+  [/^\/conditions/, "conditions"],
+  [/^\/mentions-legales/, "mentions"],
 ]
 
 /** Le titre de la barre du haut suit la page ouverte. */

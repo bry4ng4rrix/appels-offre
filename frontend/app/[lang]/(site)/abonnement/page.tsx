@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 
 import { CartePlan } from "@/components/abonnement/carte-plan"
+import { Acceptation } from "@/components/app/acceptation"
 import { PayerPlan } from "@/components/abonnement/payer"
 import { Panneau } from "@/components/app/coque"
 import { NombreAnime } from "@/components/app/nombre-anime"
@@ -83,6 +84,7 @@ async function Abonnement() {
         <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
           {d.abonnement.paiementEnLigne} {d.abonnement.paiementApres}
         </p>
+        <Acceptation d={d} className="mt-2 max-w-2xl text-start" />
       </section>
 
       {mes.abonnements.length > 0 && (

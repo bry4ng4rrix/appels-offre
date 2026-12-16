@@ -1,0 +1,55 @@
+# Copie quotidienne de la base hors du VPS, chiffree (le depot est public : l'artefact est lisible
+# par tout compte GitHub, d'ou le chiffrement AES-256 avec le secret SAUVEGARDE_CLE).
+# Gardee 30 jours dans l'onglet Actions > Sauvegarde > artefact « base-AAAAMMJJ ».
+# Restaurer :
+#   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:CLE -in veille.sql.gz.enc | gunzip > veille.sql
+#   puis : docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"' < veille.sql
+name: Sauvegarde
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # 01:00 UTC = 04:00 a Madagascar
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sauvegarde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VPS_HOST: ${{ vars.VPS_HOST }}
+      VPS_USER: ${{ vars.VPS_USER }}
+    steps:
+      - name: Cle SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploiement
+          chmod 600 ~/.ssh/deploiement
+          ssh-keyscan "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Dump chiffre
+        env:
+          SAUVEGARDE_CLE: ${{ secrets.SAUVEGARDE_CLE }}
+        run: |
+          set -euo pipefail
+          test -n "$SAUVEGARDE_CLE" || { echo "::error::Secret SAUVEGARDE_CLE manquant."; exit 1; }
+          umask 077
+          # bash explicite : le shell de connexion du VPS est fish.
+          ssh -i ~/.ssh/deploiement "$VPS_USER@$VPS_HOST" bash appels-offre/deploiement/sauvegarde.sh --sortie \
+            | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SAUVEGARDE_CLE -out veille.sql.gz.enc
+          # Verification : le fichier se dechiffre et le dump est complet.
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SAUVEGARDE_CLE -in veille.sql.gz.enc \
+            | gunzip | tail -c 300 | grep -q "PostgreSQL database dump complete"
+          echo "DATE=$(date -u +%Y%m%d)" >> "$GITHUB_ENV"
+          ls -l veille.sql.gz.enc | awk '{print "Taille :", $5}'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base-${{ env.DATE }}
+          path: veille.sql.gz.enc
+          retention-days: 30
+          if-no-files-found: error

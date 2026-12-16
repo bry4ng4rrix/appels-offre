@@ -190,6 +190,7 @@
     "copierLien": "Link kopieren", "lienCopie": "Link in die Zwischenablage kopiert.", "reessayer": "Erneut versuchen", "fait": "Erledigt."
   },
   "titres": {
+    "confidentialite": "Datenschutzerklärung", "conditions": "Nutzungs- und Verkaufsbedingungen", "mentions": "Impressum",
     "accueil": "Startseite", "fiche": "Angebotsdetails", "offres": "Angebote", "pourVous": "Für Sie", "carte": "Angebotskarte", "profil": "Mein Profil",
     "notifications": "Benachrichtigungen", "abonnement": "Abonnement", "motDePasse": "Passwort", "taches": "Aufgaben", "abonnements": "Abonnements",
     "parametres": "Einstellungen", "defaut": "Label Collectes", "connexion": "Anmelden", "inscription": "Konto erstellen", "oubli": "Passwort vergessen",
@@ -198,6 +199,7 @@
     "description": "Ausschreibungen und Stellenangebote von Gebern, Vereinten Nationen, NGOs und öffentlicher Beschaffung, sortiert nach Sektor, Land und Frist."
   },
   "nav": {
+    "accepter": "Mit dem Fortfahren akzeptieren Sie:",
     "principale": "Hauptnavigation", "carte": "Karte", "suivi": "Vertriebsverfolgung", "aide": "Hilfe und häufige Fragen",
     "mesNotifications": "Meine Benachrichtigungen", "enAttente": "ausstehend", "seConnecter": "Anmelden", "creerCompte": "Konto erstellen",
     "pied": "Label Collectes, die Ausschreibungsbeobachtung von Label Technology.", "accueilLien": "Label Collectes, Startseite"

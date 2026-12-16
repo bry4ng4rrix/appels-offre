@@ -190,6 +190,7 @@
     "copierLien": "Bağlantıyı kopyala", "lienCopie": "Bağlantı panoya kopyalandı.", "reessayer": "Tekrar dene", "fait": "Tamam."
   },
   "titres": {
+    "confidentialite": "Gizlilik politikası", "conditions": "Kullanım ve satış koşulları", "mentions": "Yasal bilgiler",
     "accueil": "Ana sayfa", "fiche": "İlan ayrıntısı", "offres": "İlanlar", "pourVous": "Size özel", "carte": "İlan haritası", "profil": "Profilim",
     "notifications": "Bildirimler", "abonnement": "Abonelik", "motDePasse": "Şifre", "taches": "Görevler", "abonnements": "Abonelikler",
     "parametres": "Ayarlar", "defaut": "Label Collectes", "connexion": "Giriş yap", "inscription": "Hesap oluştur", "oubli": "Şifremi unuttum",
@@ -198,6 +199,7 @@
     "description": "Bağışçıların, Birleşmiş Milletlerin, STK'ların ve kamu alımlarının ihaleleri ve iş ilanları; sektöre, ülkeye ve son tarihe göre sıralı."
   },
   "nav": {
+    "accepter": "Devam ederek şunları kabul edersiniz:",
     "principale": "Ana gezinme", "carte": "Harita", "suivi": "Ticari takip", "aide": "Yardım ve sık sorulan sorular",
     "mesNotifications": "Bildirimlerim", "enAttente": "beklemede", "seConnecter": "Giriş yap", "creerCompte": "Hesap oluştur",
     "pied": "Label Collectes, Label Technology'nin ihale takibi.", "accueilLien": "Label Collectes, ana sayfa"

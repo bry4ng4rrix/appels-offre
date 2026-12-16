@@ -190,6 +190,7 @@
     "copierLien": "复制链接", "lienCopie": "链接已复制到剪贴板。", "reessayer": "重试", "fait": "完成。"
   },
   "titres": {
+    "confidentialite": "隐私政策", "conditions": "使用与销售条款", "mentions": "法律声明",
     "accueil": "首页", "fiche": "机会详情", "offres": "机会", "pourVous": "为您推荐", "carte": "机会地图", "profil": "我的资料",
     "notifications": "通知", "abonnement": "订阅", "motDePasse": "密码", "taches": "任务", "abonnements": "订阅管理",
     "parametres": "设置", "defaut": "Label Collectes", "connexion": "登录", "inscription": "创建账户", "oubli": "忘记密码",
@@ -198,6 +199,7 @@
     "description": "来自捐助方、联合国、非政府组织和公共采购的招标与职位，按行业、国家和截止日期排序。"
   },
   "nav": {
+    "accepter": "继续即表示您接受：",
     "principale": "主导航", "carte": "地图", "suivi": "商务跟进", "aide": "帮助与常见问题",
     "mesNotifications": "我的通知", "enAttente": "待处理", "seConnecter": "登录", "creerCompte": "创建账户",
     "pied": "Label Collectes，Label Technology 的招标信息监测。", "accueilLien": "Label Collectes，首页"
