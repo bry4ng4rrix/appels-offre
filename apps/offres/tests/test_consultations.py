@@ -123,6 +123,20 @@ class GestionAbonnements(TestCase):
         self.mensuel.refresh_from_db()
         self.assertEqual((self.mensuel.prix, self.mensuel.actif), (Decimal(14), False))
 
+    def test_supprimer_un_plan(self):
+        from apps.offres.models import Plan
+        connecter(self.client)
+        neuf = Plan.objects.create(nom="Essai", prix=2)
+        self.assertEqual(self.client.delete(f"/api/v1/admin/plans/{neuf.pk}/").status_code, 200)
+        self.assertFalse(Plan.objects.filter(pk=neuf.pk).exists())
+        # Mensuel a une demande (setUp) : retire de l'offre, pas supprime.
+        r = self.client.delete(f"/api/v1/admin/plans/{self.mensuel.pk}/")
+        self.assertEqual(r.status_code, 200)
+        self.mensuel.refresh_from_db()
+        self.assertFalse(self.mensuel.actif)
+        connecter(self.client, admin=False)
+        self.assertEqual(self.client.delete(f"/api/v1/admin/plans/{self.mensuel.pk}/").status_code, 403)
+
 
 class Utilisateurs(TestCase):
     """Page admin Utilisateurs : statut des comptes, suspendre, supprimer."""

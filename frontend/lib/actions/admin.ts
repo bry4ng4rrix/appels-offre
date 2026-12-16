@@ -35,6 +35,12 @@ export async function enregistrerPlan(id: number | null, _: Resultat | null, f: 
   return r
 }
 
+export async function supprimerPlan(id: number) {
+  const r = await executer(() => api<Message>(`${A}/plans/${id}/`, { methode: "DELETE" }), (d) => d?.message)
+  if (r.ok) updateTag("plans")
+  return r
+}
+
 // Utilisateurs
 export async function suspendreUtilisateur(id: number) {
   const d = await dicoAction()

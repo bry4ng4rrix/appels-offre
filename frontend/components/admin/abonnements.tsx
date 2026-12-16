@@ -1,19 +1,30 @@
 "use client"
 
-import { CheckIcon, PencilIcon, PlusIcon, XIcon } from "lucide-react"
+import { CheckIcon, PencilIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react"
 import { useState, useTransition } from "react"
 import { toast } from "sonner"
 
 import { Champ } from "@/components/app/champ"
 import { useFormulaire } from "@/components/app/formulaire"
 import { useDico } from "@/components/app/traductions"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
-import { deciderAbonnement, enregistrerPlan } from "@/lib/actions/admin"
+import { deciderAbonnement, enregistrerPlan, supprimerPlan } from "@/lib/actions/admin"
 import type { Plan } from "@/lib/api/types"
 import { f } from "@/lib/i18n"
 
@@ -106,5 +117,43 @@ export function DialoguePlan({ plan }: { plan?: Plan }) {
         </form>
       </DialogContent>
     </Dialog>
+  )
+}
+
+/** Supprimer un plan, apres confirmation. Deja utilise, le serveur le retire seulement de l'offre. */
+export function SupprimerPlan({ plan }: { plan: Plan }) {
+  const tx = useDico()
+  const [enCours, demarrer] = useTransition()
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger
+        render={
+          <Button variant="destructive" size="sm" disabled={enCours}>
+            {enCours ? <Spinner /> : <Trash2Icon />} {tx.adminAbo.supprimer}
+          </Button>
+        }
+      />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{f(tx.adminAbo.supprimerTitre, { nom: plan.nom })}</AlertDialogTitle>
+          <AlertDialogDescription>{tx.adminAbo.supprimerTexte}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{tx.commun.annuler}</AlertDialogCancel>
+          <AlertDialogAction
+            variant="destructive"
+            onClick={() =>
+              demarrer(async () => {
+                const r = await supprimerPlan(plan.id)
+                if (r.ok) toast.success(r.message)
+                else toast.error(r.erreur)
+              })
+            }
+          >
+            {tx.adminAbo.supprimer}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }

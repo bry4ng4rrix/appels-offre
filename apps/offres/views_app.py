@@ -605,13 +605,24 @@ def admin_plans(request):
 @extend_schema(tags=["admin"], methods=["GET"], responses=s.PlanSerializer)
 @extend_schema(tags=["admin"], methods=["PUT", "PATCH"], request=s.PlanSerializer,
                responses={200: s.PlanSerializer, **ERREURS})
-@api_view(["GET", "PUT", "PATCH"])
+@extend_schema(tags=["admin"], methods=["DELETE"], responses={200: s.MessageSerializer, **ERREURS})
+@api_view(["GET", "PUT", "PATCH", "DELETE"])
 @permission_classes(ADMIN)
 def admin_plan(request, plan_id):
-    """GET|PUT|PATCH /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés gardent leurs emails)."""
+    """GET|PUT|PATCH|DELETE /api/v1/admin/plans/<id>/ — un plan ; le modifier (les abonnements validés
+    gardent leurs emails) ; le supprimer, ou seulement le retirer de l'offre s'il a déjà servi."""
     plan = get_object_or_404(Plan, pk=plan_id)
     if request.method == "GET":
         return Response(s.PlanSerializer(plan).data)
+    if request.method == "DELETE":
+        # Abonnements et paiements protegent leur plan : l'historique reste lisible.
+        if plan.abonnements.exists() or plan.paiements.exists():
+            plan.actif = False
+            plan.save(update_fields=["actif"])
+            return Response({"message": f"« {plan.nom} » a déjà des abonnements : il est retiré de l'offre "
+                                        "et gardé pour l'historique."})
+        plan.delete()
+        return Response({"message": f"Plan « {plan.nom} » supprimé."})
     saisie = s.PlanSerializer(plan, data=request.data, partial=request.method == "PATCH")
     saisie.is_valid(raise_exception=True)
     return Response(s.PlanSerializer(saisie.save()).data)

@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 
 import { dureePlan } from "@/components/abonnement/carte-plan"
-import { DeciderDemande, DialoguePlan } from "@/components/admin/abonnements"
+import { DeciderDemande, DialoguePlan, SupprimerPlan } from "@/components/admin/abonnements"
 import { Panneau } from "@/components/app/coque"
 import { EnTetePage, Pagination, Vide, aplatir, avecParams } from "@/components/app/page"
 import { Statut, tonAbonnement } from "@/components/app/statut"
@@ -114,8 +114,9 @@ async function Abonnements({ searchParams }: Pick<PageProps<"/[lang]/admin/abonn
                 {plan.par_jour ? a.parJourN : f(a.lotN, { n: plan.emails })}
                 {plan.duree_jours ? f(a.jours, { j: dureePlan(plan.duree_jours, d.plan) }) : a.sansLimite}. {f(a.leCredit, { prix: dollar(plan.prix_email) })}
               </p>
-              <div className="mt-auto">
+              <div className="mt-auto flex gap-2">
                 <DialoguePlan plan={plan} />
+                <SupprimerPlan plan={plan} />
               </div>
             </li>
           ))}
