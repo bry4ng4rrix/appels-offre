@@ -1,4 +1,4 @@
-# Frontend Next.js de Label Collectes : image de production (sortie « standalone »).
+# Frontend Next.js de TenderScope : image de production (sortie « standalone »).
 #
 #   docker build -t label-frontend --build-arg API_URL=http://157.173.103.147:8001 .
 #   docker run -p 3000:3000 -e API_URL=http://web:8001 label-frontend

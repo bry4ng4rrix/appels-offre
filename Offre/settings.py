@@ -153,7 +153,7 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_CONFIRM_EMAIL_ON_GET = False  # un POST : un antivirus qui suit le lien ne valide rien
 ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
 ACCOUNT_SESSION_REMEMBER = None  # case « Rester connecte »
-ACCOUNT_EMAIL_SUBJECT_PREFIX = "[Label Collectes] "
+ACCOUNT_EMAIL_SUBJECT_PREFIX = "[TenderScope] "
 ACCOUNT_ADAPTER = "apps.offres.comptes.CompteAdapter"
 ACCOUNT_SIGNUP_FORM_CLASS = "apps.offres.inscription.FormulaireInscription"  # un compte par appareil
 # Limites par defaut d'allauth : 5 echecs de connexion / 5 min par compte,
@@ -210,7 +210,7 @@ REST_FRAMEWORK = {
     "UNAUTHENTICATED_USER": "django.contrib.auth.models.AnonymousUser",
 }
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Label Collectes — API des frontends",
+    "TITLE": "TenderScope — API des frontends",
     "DESCRIPTION": ("Connexion : POST /_allauth/app/v1/auth/login, puis l'en-tête X-Session-Token "
                     "(routes d'authentification : /_allauth/app/v1/). Erreurs : {\"erreur\", \"champs\"}."),
     "VERSION": "1",

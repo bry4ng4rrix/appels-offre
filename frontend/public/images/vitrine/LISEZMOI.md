@@ -10,7 +10,7 @@ Avatars (public/images/avatars, 128 x 128, recadrés sur le visage), Unsplash :
 - profil.webp : Jimmy Fermin — unsplash.com/photos/bqe0J0b26RQ
 
 Présentation (« Une veille qui travaille pour vous ») et tarifs, recadrés 800 x 500 (plans : 900 x 360) :
-- avant.webp (polaroïd de la démo « sans Label Collectes ») : Vitaly Gariev — unsplash.com/photos/bu5LEzvtAKY
+- avant.webp (polaroïd de la démo « sans TenderScope ») : Vitaly Gariev — unsplash.com/photos/bu5LEzvtAKY
 - email.webp : Rodeo Project Management Software — unsplash.com/photos/zWQsz8ol8Uo
 - correspondance.webp : Vitaly Gariev — unsplash.com/photos/lWWWz8YOz_A
 - criteres.webp : Vitaly Gariev — unsplash.com/photos/g_k5yBcyS98

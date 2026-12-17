@@ -199,7 +199,7 @@ def contenu(user, prefs, jour):
 def corps(user, sections, restants: int | None = None) -> str:
     """restants : emails d'alertes qui resteront apres celui-ci (None : sans limite, rien n'est dit)."""
     lignes = [f"Bonjour {user.first_name}," if user.first_name else "Bonjour,", "",
-              "Voici votre récapitulatif Label Collectes du jour.", ""]
+              "Voici votre récapitulatif TenderScope du jour.", ""]
     for s in sections:
         lignes += s
     if restants == 0:
@@ -209,8 +209,8 @@ def corps(user, sections, restants: int | None = None) -> str:
         lignes += [f"Il vous reste {_nombre(restants, 'email', 'emails')} d'alertes. "
                    f"Détail de vos formules : {_lien('/abonnement')}", ""]
     lignes += ["Nous vous souhaitons pleine réussite dans vos démarches.", "",
-               "Bien cordialement,", "L'équipe Label Collectes", "", "",
-               "Vous recevez cet email car vous avez activé les alertes par email sur Label Collectes.",
+               "Bien cordialement,", "L'équipe TenderScope", "", "",
+               "Vous recevez cet email car vous avez activé les alertes par email sur TenderScope.",
                "Vous pouvez à tout moment choisir les jours d'envoi, le contenu de ces emails "
                f"ou vous désinscrire depuis votre profil : {_lien('/profil')}"]
     return "\n".join(lignes)

@@ -9,7 +9,7 @@
   },
   "promo": {
     "titre": "为您工作的监测",
-    "texte": "Label Collectes 会搜索、排序并通知您。以下是账户每天为您做的事。",
+    "texte": "TenderScope 会搜索、排序并通知您。以下是账户每天为您做的事。",
     "exemple": "示例",
     "avant": {
       "label": "之前与之后",
@@ -18,8 +18,8 @@
       "b1": "不再需要几十个标签页：一切都在一个地方。",
       "b2": "机会按您的资料排序后送到您面前。",
       "b3": "截止日期一目了然，不会错过。",
-      "sans": "没有 Label Collectes",
-      "avec": "有 Label Collectes",
+      "sans": "没有 TenderScope",
+      "avec": "有 TenderScope",
       "citationSans": "“我手动寻找机会。”",
       "citationAvec": "“我接收并发现符合我需求的机会。”",
       "recherche": "招标 水井 马达加斯加",
@@ -30,7 +30,7 @@
       "d5": "那个公告在哪儿？",
       "trie": "按相关度排序，附截止日期。",
       "ariaSans": "示例：手动搜索时塞满标签页和笔记的浏览器。",
-      "ariaAvec": "示例：一封 Label Collectes 邮件，包含三个已排序的机会。"
+      "ariaAvec": "示例：一封 TenderScope 邮件，包含三个已排序的机会。"
     },
     "email": {
       "label": "今日邮件",
@@ -52,7 +52,7 @@
       "bonjour": "您好，以下是符合您资料的机会：",
       "consulter": "查看机会",
       "toast": "新邮件",
-      "aria": "示例：三封 Label Collectes 邮件进入收件箱；最后一封列出三个机会及其评分和截止日期。",
+      "aria": "示例：三封 TenderScope 邮件进入收件箱；最后一封列出三个机会及其评分和截止日期。",
       "o1": "图利亚拉 12 口水井修复",
       "o1Org": "水利部",
       "o2": "小学教师培训",
@@ -155,7 +155,7 @@
     },
     "langues": {
       "label": "{n} 种语言",
-      "titre": "Label Collectes 说您的语言。",
+      "titre": "TenderScope 说您的语言。",
       "texte": "在“语言”菜单的 {n} 种语言中选择。无论公告是什么语言，AI 都会用您阅读的语言撰写每个机会的摘要。",
       "b1": "您的选择会在下次访问时保留。",
       "b2": "英语、法语或葡萄牙语的公告，都会以您的语言摘要。",
@@ -194,16 +194,16 @@
     "confidentialite": "隐私政策", "conditions": "使用与销售条款", "mentions": "法律声明",
     "accueil": "首页", "fiche": "机会详情", "offres": "机会", "pourVous": "为您推荐", "carte": "机会地图", "profil": "我的资料",
     "notifications": "通知", "abonnement": "订阅", "motDePasse": "密码", "taches": "任务", "abonnements": "订阅管理",
-    "parametres": "设置", "defaut": "Label Collectes", "connexion": "登录", "inscription": "创建账户", "oubli": "忘记密码",
-    "changerMdp": "修改密码", "accueilComplet": "本周截止的国际招标 · Label Collectes",
-    "site": "Label Collectes，招标信息监测",
+    "parametres": "设置", "defaut": "TenderScope", "connexion": "登录", "inscription": "创建账户", "oubli": "忘记密码",
+    "changerMdp": "修改密码", "accueilComplet": "本周截止的国际招标 · TenderScope",
+    "site": "TenderScope，招标信息监测",
     "description": "来自捐助方、联合国、非政府组织和公共采购的招标与职位，按行业、国家和截止日期排序。"
   },
   "nav": {
     "accepter": "继续即表示您接受：",
     "principale": "主导航", "carte": "地图", "suivi": "商务跟进", "emailsRestants": "剩余 {n} 封提醒邮件", "emailsIllimites": "提醒邮件不限量",
     "mesNotifications": "我的通知", "enAttente": "待处理", "seConnecter": "登录", "creerCompte": "创建账户",
-    "pied": "Label Collectes，Label Technology 的招标信息监测。", "accueilLien": "Label Collectes，首页"
+    "pied": "TenderScope，Label Technology 的招标信息监测。", "accueilLien": "TenderScope，首页"
   },
   "theme": { "clair": "切换到浅色主题", "sombre": "切换到深色主题", "titreClair": "浅色主题", "titreSombre": "深色主题" },
   "compte": {
@@ -331,7 +331,7 @@
     "cvAide": "PDF 或 DOCX，最大 5 MB。简历保持私密：只有管理员可以查看。", "choisirFichier": "选择文件",
     "deposerLeCv": "上传简历", "ongletPerso": "身份信息", "ongletPro": "职业经历", "ongletDomaines": "领域", "ongletPreferences": "偏好",
     "ongletCv": "简历", "vosInfos": "您的信息", "vosInfosTexte": "{email}。资料越完整，推荐越准确。",
-    "bienvenueTitre": "欢迎使用 Label Collectes", "bienvenueTexte": "填写您的领域和地点：推荐将显示在「为您推荐」中。",
+    "bienvenueTitre": "欢迎使用 TenderScope", "bienvenueTexte": "填写您的领域和地点：推荐将显示在「为您推荐」中。",
     "enregistre": "资料已保存。", "cvDepose": "简历已上传。", "cvSupprime": "简历已删除。", "cvChoisir": "请选择 PDF 或 DOCX 文件。",
     "sectionInconnue": "未知部分。"
   },
@@ -394,7 +394,7 @@
     "ouvertes": "开放中", "sous7": "7 天内", "sources": "来源", "urgentesTitre": "7 天内截止",
     "urgentesTexte": "本周有 {n} 个机会截止。以下是离截止日期最近的。", "toutes": "所有机会",
     "aucuneUrgente": "未来 7 天内没有机会截止。", "faqTitre": "常见问题", "faqTexte": "开始之前需要了解的内容。",
-    "q1": "Label Collectes 是什么？",
+    "q1": "TenderScope 是什么？",
     "r1": "对 {sources} 个来源发布的招标和职位进行监测：捐助方、联合国机构、非政府组织和各国公共采购门户。迄今已收集 {total} 个机会，按行业、国家和截止日期排序。",
     "q2": "这里显示哪些机会？", "r2": "未来 7 天内截止的机会，按截止时间由近到远排列。地图按地点显示所有开放中的机会。",
     "q3": "如何查看官方公告？",

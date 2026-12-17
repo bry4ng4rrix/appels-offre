@@ -1,5 +1,5 @@
 {% extends "account/email/base_message.txt" %}
-{% block content %}{% autoescape off %}Une demande d'inscription a été effectuée sur Label Collectes avec votre adresse email ({{ email }}). Or, un compte existe déjà avec cette adresse : il n'est donc pas possible d'en créer un second.
+{% block content %}{% autoescape off %}Une demande d'inscription a été effectuée sur TenderScope avec votre adresse email ({{ email }}). Or, un compte existe déjà avec cette adresse : il n'est donc pas possible d'en créer un second.
 
 Si vous vous souvenez de votre mot de passe, vous pouvez vous connecter directement ici :
 

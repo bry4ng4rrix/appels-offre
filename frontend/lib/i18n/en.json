@@ -39,13 +39,13 @@
     "taches": "Tasks",
     "abonnements": "Subscriptions",
     "parametres": "Settings",
-    "defaut": "Label Collectes",
+    "defaut": "TenderScope",
     "connexion": "Sign in",
     "inscription": "Create an account",
     "oubli": "Forgot password",
     "changerMdp": "Change password",
-    "accueilComplet": "International tenders closing this week · Label Collectes",
-    "site": "Label Collectes, tender monitoring",
+    "accueilComplet": "International tenders closing this week · TenderScope",
+    "site": "TenderScope, tender monitoring",
     "description": "Tenders and job openings from donors, the United Nations, NGOs and public procurement, sorted by sector, country and deadline.",
     "utilisateurs": "Users"
   },
@@ -59,8 +59,8 @@
     "enAttente": "pending",
     "seConnecter": "Sign in",
     "creerCompte": "Create an account",
-    "pied": "Label Collectes, tender monitoring by Label Technology.",
-    "accueilLien": "Label Collectes, home"
+    "pied": "TenderScope, tender monitoring by Label Technology.",
+    "accueilLien": "TenderScope, home"
   },
   "theme": {
     "clair": "Switch to light theme",
@@ -458,7 +458,7 @@
     "ongletCv": "CV",
     "vosInfos": "Your information",
     "vosInfosTexte": "{email}. The more complete your profile, the better your suggestions.",
-    "bienvenueTitre": "Welcome to Label Collectes",
+    "bienvenueTitre": "Welcome to TenderScope",
     "bienvenueTexte": "Add your fields and places: your suggestions will appear in \"For you\".",
     "enregistre": "Profile saved.",
     "cvDepose": "CV uploaded.",
@@ -530,7 +530,7 @@
     "aucuneUrgente": "No opportunity closes in the next 7 days.",
     "faqTitre": "Frequently asked questions",
     "faqTexte": "What to know before you start.",
-    "q1": "What is Label Collectes?",
+    "q1": "What is TenderScope?",
     "r1": "A watch on tenders and job openings published by {sources} sources: donors, United Nations agencies, NGOs and national public procurement portals. {total} opportunities collected to date, sorted by sector, country and deadline.",
     "q2": "Which opportunities are shown here?",
     "r2": "Those closing in the next 7 days, from nearest to furthest. The map shows all open opportunities by place.",
@@ -611,7 +611,7 @@
   },
   "promo": {
     "titre": "Monitoring that works for you",
-    "texte": "Label Collectes searches, sorts and lets you know. Here is what an account does for you every day.",
+    "texte": "TenderScope searches, sorts and lets you know. Here is what an account does for you every day.",
     "exemple": "Example",
     "avant": {
       "label": "Before and after",
@@ -620,8 +620,8 @@
       "b1": "No more dozens of tabs: everything is in one place.",
       "b2": "Offers come to you, sorted for your profile.",
       "b3": "Deadlines in sight, before it's too late.",
-      "sans": "Without Label Collectes",
-      "avec": "With Label Collectes",
+      "sans": "Without TenderScope",
+      "avec": "With TenderScope",
       "citationSans": "“I search for my opportunities by hand.”",
       "citationAvec": "“I receive and discover opportunities that fit my needs.”",
       "recherche": "tender borehole Madagascar",
@@ -632,7 +632,7 @@
       "d5": "Where was that notice?",
       "trie": "Sorted by relevance, with their deadline.",
       "ariaSans": "Example: a browser cluttered with tabs and notes during a manual search.",
-      "ariaAvec": "Example: a single Label Collectes email with three sorted offers."
+      "ariaAvec": "Example: a single TenderScope email with three sorted offers."
     },
     "email": {
       "label": "Daily email",
@@ -654,7 +654,7 @@
       "bonjour": "Hello, here are the offers that match your profile:",
       "consulter": "View the offer",
       "toast": "New email",
-      "aria": "Example: three Label Collectes emails arrive in an inbox; the latest lists three offers with their score and deadline.",
+      "aria": "Example: three TenderScope emails arrive in an inbox; the latest lists three offers with their score and deadline.",
       "o1": "Rehabilitation of 12 boreholes in Toliara",
       "o1Org": "Ministry of Water",
       "o2": "Primary school teacher training",
@@ -757,7 +757,7 @@
     },
     "langues": {
       "label": "{n} languages",
-      "titre": "Label Collectes speaks your language.",
+      "titre": "TenderScope speaks your language.",
       "texte": "Pick your language from {n} in the Language menu. The AI writes each offer's summary in the language you read, whatever language the notice is in.",
       "b1": "Your choice is kept from one visit to the next.",
       "b2": "A notice in English, Spanish or Portuguese, summarized in your language.",

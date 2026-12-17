@@ -80,7 +80,7 @@ def creer(user, plan) -> Paiement:
         "amount": montant,
         "reference": reference,
         "clientName": (user.get_full_name() or user.email)[:100],
-        "description": f"Label Collectes : abonnement {plan.nom}"[:255],
+        "description": f"TenderScope : abonnement {plan.nom}"[:255],
         "successUrl": f"{settings.FRONTEND_URL}/abonnement/paiement?ref={reference}",
         "failureUrl": f"{settings.FRONTEND_URL}/abonnement/paiement?ref={reference}",
         "validDuration": VALIDITE_HEURES,

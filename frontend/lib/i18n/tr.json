@@ -9,7 +9,7 @@
   },
   "promo": {
     "titre": "Sizin için çalışan bir takip",
-    "texte": "Label Collectes arar, sıralar ve sizi haberdar eder. Bir hesabın her gün sizin için yaptıkları.",
+    "texte": "TenderScope arar, sıralar ve sizi haberdar eder. Bir hesabın her gün sizin için yaptıkları.",
     "exemple": "Örnek",
     "avant": {
       "label": "Önce ve sonra",
@@ -18,8 +18,8 @@
       "b1": "Onlarca sekmeye son: her şey tek yerde.",
       "b2": "Fırsatlar profilinize göre sıralanmış olarak size gelir.",
       "b3": "Son tarihler göz önünde, iş işten geçmeden.",
-      "sans": "Label Collectes olmadan",
-      "avec": "Label Collectes ile",
+      "sans": "TenderScope olmadan",
+      "avec": "TenderScope ile",
       "citationSans": "“Fırsatlarımı elle arıyorum.”",
       "citationAvec": "“İhtiyaçlarıma uygun fırsatları alıyor ve keşfediyorum.”",
       "recherche": "ihale sondaj kuyusu Madagaskar",
@@ -30,7 +30,7 @@
       "d5": "O ilan neredeydi?",
       "trie": "Uygunluğa göre sıralı, son tarihleriyle.",
       "ariaSans": "Örnek: elle arama sırasında sekmeler ve notlarla dolu bir tarayıcı.",
-      "ariaAvec": "Örnek: üç sıralı fırsat içeren tek bir Label Collectes e-postası."
+      "ariaAvec": "Örnek: üç sıralı fırsat içeren tek bir TenderScope e-postası."
     },
     "email": {
       "label": "Günün e-postası",
@@ -52,7 +52,7 @@
       "bonjour": "Merhaba, profilinize uyan fırsatlar şunlar:",
       "consulter": "Fırsatı gör",
       "toast": "Yeni e-posta",
-      "aria": "Örnek: bir gelen kutusuna üç Label Collectes e-postası gelir; sonuncusu puanı ve son tarihiyle üç fırsat listeler.",
+      "aria": "Örnek: bir gelen kutusuna üç TenderScope e-postası gelir; sonuncusu puanı ve son tarihiyle üç fırsat listeler.",
       "o1": "Toliara’da 12 sondaj kuyusunun onarımı",
       "o1Org": "Su Bakanlığı",
       "o2": "İlkokul öğretmenlerinin eğitimi",
@@ -155,7 +155,7 @@
     },
     "langues": {
       "label": "{n} dil",
-      "titre": "Label Collectes sizin dilinizi konuşur.",
+      "titre": "TenderScope sizin dilinizi konuşur.",
       "texte": "Dil menüsünden {n} dil arasından seçin. Yapay zekâ, ilanın dili ne olursa olsun her fırsatın özetini okuduğunuz dilde yazar.",
       "b1": "Seçiminiz bir ziyaretten diğerine saklanır.",
       "b2": "İngilizce, Fransızca veya Portekizce bir ilan, sizin dilinizde özetlenir.",
@@ -194,16 +194,16 @@
     "confidentialite": "Gizlilik politikası", "conditions": "Kullanım ve satış koşulları", "mentions": "Yasal bilgiler",
     "accueil": "Ana sayfa", "fiche": "İlan ayrıntısı", "offres": "İlanlar", "pourVous": "Size özel", "carte": "İlan haritası", "profil": "Profilim",
     "notifications": "Bildirimler", "abonnement": "Abonelik", "motDePasse": "Şifre", "taches": "Görevler", "abonnements": "Abonelikler",
-    "parametres": "Ayarlar", "defaut": "Label Collectes", "connexion": "Giriş yap", "inscription": "Hesap oluştur", "oubli": "Şifremi unuttum",
-    "changerMdp": "Şifreyi değiştir", "accueilComplet": "Bu hafta kapanan uluslararası ihaleler · Label Collectes",
-    "site": "Label Collectes, ihale takibi",
+    "parametres": "Ayarlar", "defaut": "TenderScope", "connexion": "Giriş yap", "inscription": "Hesap oluştur", "oubli": "Şifremi unuttum",
+    "changerMdp": "Şifreyi değiştir", "accueilComplet": "Bu hafta kapanan uluslararası ihaleler · TenderScope",
+    "site": "TenderScope, ihale takibi",
     "description": "Bağışçıların, Birleşmiş Milletlerin, STK'ların ve kamu alımlarının ihaleleri ve iş ilanları; sektöre, ülkeye ve son tarihe göre sıralı."
   },
   "nav": {
     "accepter": "Devam ederek şunları kabul edersiniz:",
     "principale": "Ana gezinme", "carte": "Harita", "suivi": "Ticari takip", "emailsRestants": "{n} uyarı e-postası kaldı", "emailsIllimites": "Sınırsız uyarı e-postası",
     "mesNotifications": "Bildirimlerim", "enAttente": "beklemede", "seConnecter": "Giriş yap", "creerCompte": "Hesap oluştur",
-    "pied": "Label Collectes, Label Technology'nin ihale takibi.", "accueilLien": "Label Collectes, ana sayfa"
+    "pied": "TenderScope, Label Technology'nin ihale takibi.", "accueilLien": "TenderScope, ana sayfa"
   },
   "theme": { "clair": "Açık temaya geç", "sombre": "Koyu temaya geç", "titreClair": "Açık tema", "titreSombre": "Koyu tema" },
   "compte": {
@@ -331,7 +331,7 @@
     "cvAide": "PDF veya DOCX, en fazla 5 MB. Gizli kalır: yalnızca yöneticiler okuyabilir.", "choisirFichier": "Dosya seç",
     "deposerLeCv": "Özgeçmişi yükle", "ongletPerso": "Kimlik", "ongletPro": "Kariyer", "ongletDomaines": "Alanlar", "ongletPreferences": "Tercihler",
     "ongletCv": "Özgeçmiş", "vosInfos": "Bilgileriniz", "vosInfosTexte": "{email}. Profiliniz ne kadar eksiksizse önerileriniz o kadar isabetli olur.",
-    "bienvenueTitre": "Label Collectes'e hoş geldiniz", "bienvenueTexte": "Alanlarınızı ve yerlerinizi belirtin: önerileriniz «Size özel» bölümünde görünecek.",
+    "bienvenueTitre": "TenderScope'e hoş geldiniz", "bienvenueTexte": "Alanlarınızı ve yerlerinizi belirtin: önerileriniz «Size özel» bölümünde görünecek.",
     "enregistre": "Profil kaydedildi.", "cvDepose": "Özgeçmiş yüklendi.", "cvSupprime": "Özgeçmiş silindi.", "cvChoisir": "Bir PDF veya DOCX dosyası seçin.",
     "sectionInconnue": "Bilinmeyen bölüm."
   },
@@ -394,7 +394,7 @@
     "ouvertes": "Açık", "sous7": "7 gün içinde", "sources": "Kaynaklar", "urgentesTitre": "7 gün içinde kapanıyor",
     "urgentesTexte": "{n} ilan bu hafta kapanıyor. İşte son tarihine en yakın olanlar.", "toutes": "Tüm ilanlar",
     "aucuneUrgente": "Önümüzdeki 7 gün içinde kapanan ilan yok.", "faqTitre": "Sık sorulan sorular", "faqTexte": "Başlamadan önce bilmeniz gerekenler.",
-    "q1": "Label Collectes nedir?",
+    "q1": "TenderScope nedir?",
     "r1": "{sources} kaynağın yayımladığı ihale ve iş ilanlarının takibi: bağışçılar, BM ajansları, STK'lar ve ulusal kamu alım portalları. Bugüne kadar {total} ilan toplandı; sektöre, ülkeye ve son tarihe göre sıralı.",
     "q2": "Burada hangi ilanlar gösteriliyor?", "r2": "Önümüzdeki 7 gün içinde kapananlar, en yakından en uzağa. Harita tüm açık ilanları yerlerine göre gösterir.",
     "q3": "Resmî ilanlara nasıl erişirim?",

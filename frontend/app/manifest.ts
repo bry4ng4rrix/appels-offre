@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Label Collectes",
-    short_name: "Label",
+    name: "TenderScope",
+    short_name: "TenderScope",
     description: "Retrouvez les appels d'offres adaptés à votre profil.",
     start_url: "/",
     scope: "/",

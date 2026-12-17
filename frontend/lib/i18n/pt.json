@@ -9,7 +9,7 @@
   },
   "promo": {
     "titre": "Uma vigilância que trabalha para si",
-    "texte": "A Label Collectes procura, ordena e avisa-o. Eis o que uma conta faz por si todos os dias.",
+    "texte": "A TenderScope procura, ordena e avisa-o. Eis o que uma conta faz por si todos os dias.",
     "exemple": "Exemplo",
     "avant": {
       "label": "Antes e depois",
@@ -18,8 +18,8 @@
       "b1": "Acabaram-se as dezenas de separadores: tudo está num só lugar.",
       "b2": "As ofertas chegam até si, ordenadas segundo o seu perfil.",
       "b3": "Os prazos à vista, antes que seja tarde.",
-      "sans": "Sem a Label Collectes",
-      "avec": "Com a Label Collectes",
+      "sans": "Sem a TenderScope",
+      "avec": "Com a TenderScope",
       "citationSans": "«Procuro as minhas oportunidades à mão.»",
       "citationAvec": "«Recebo e descubro oportunidades adaptadas às minhas necessidades.»",
       "recherche": "concurso furo Madagáscar",
@@ -30,7 +30,7 @@
       "d5": "Onde estava aquele anúncio?",
       "trie": "Ordenadas por pertinência, com o seu prazo.",
       "ariaSans": "Exemplo: um navegador cheio de separadores e notas durante uma pesquisa manual.",
-      "ariaAvec": "Exemplo: um único email da Label Collectes com três ofertas ordenadas."
+      "ariaAvec": "Exemplo: um único email da TenderScope com três ofertas ordenadas."
     },
     "email": {
       "label": "Email do dia",
@@ -52,7 +52,7 @@
       "bonjour": "Olá, eis as ofertas que correspondem ao seu perfil:",
       "consulter": "Ver a oferta",
       "toast": "Novo email",
-      "aria": "Exemplo: três emails da Label Collectes chegam a uma caixa de entrada; o último lista três ofertas com a sua pontuação e o seu prazo.",
+      "aria": "Exemplo: três emails da TenderScope chegam a uma caixa de entrada; o último lista três ofertas com a sua pontuação e o seu prazo.",
       "o1": "Reabilitação de 12 furos em Toliara",
       "o1Org": "Ministério da Água",
       "o2": "Formação de professores do ensino primário",
@@ -155,7 +155,7 @@
     },
     "langues": {
       "label": "{n} idiomas",
-      "titre": "A Label Collectes fala o seu idioma.",
+      "titre": "A TenderScope fala o seu idioma.",
       "texte": "Escolha o seu idioma entre {n} no menu Idioma. A IA redige o resumo de cada oferta no idioma em que lê, seja qual for o idioma do anúncio.",
       "b1": "A sua escolha é guardada de uma visita para a outra.",
       "b2": "Um anúncio em inglês, francês ou espanhol, resumido no seu idioma.",
@@ -194,16 +194,16 @@
     "confidentialite": "Política de privacidade", "conditions": "Condições de utilização e venda", "mentions": "Aviso legal",
     "accueil": "Início", "fiche": "Ficha da oportunidade", "offres": "Oportunidades", "pourVous": "Para si", "carte": "Mapa das oportunidades", "profil": "O meu perfil",
     "notifications": "Notificações", "abonnement": "Assinatura", "motDePasse": "Palavra-passe", "taches": "Tarefas", "abonnements": "Assinaturas",
-    "parametres": "Definições", "defaut": "Label Collectes", "connexion": "Iniciar sessão", "inscription": "Criar uma conta", "oubli": "Palavra-passe esquecida",
-    "changerMdp": "Alterar a palavra-passe", "accueilComplet": "Concursos internacionais que fecham esta semana · Label Collectes",
-    "site": "Label Collectes, a vigilância de concursos",
+    "parametres": "Definições", "defaut": "TenderScope", "connexion": "Iniciar sessão", "inscription": "Criar uma conta", "oubli": "Palavra-passe esquecida",
+    "changerMdp": "Alterar a palavra-passe", "accueilComplet": "Concursos internacionais que fecham esta semana · TenderScope",
+    "site": "TenderScope, a vigilância de concursos",
     "description": "Concursos e ofertas de emprego de doadores, Nações Unidas, ONG e contratação pública, ordenados por setor, país e prazo."
   },
   "nav": {
     "accepter": "Ao continuar, aceita:",
     "principale": "Navegação principal", "carte": "Mapa", "suivi": "Acompanhamento comercial", "emailsRestants": "Restam {n} emails de alerta", "emailsIllimites": "Emails de alerta ilimitados",
     "mesNotifications": "As minhas notificações", "enAttente": "pendentes", "seConnecter": "Iniciar sessão", "creerCompte": "Criar uma conta",
-    "pied": "Label Collectes, a vigilância de concursos da Label Technology.", "accueilLien": "Label Collectes, início"
+    "pied": "TenderScope, a vigilância de concursos da Label Technology.", "accueilLien": "TenderScope, início"
   },
   "theme": { "clair": "Mudar para o tema claro", "sombre": "Mudar para o tema escuro", "titreClair": "Tema claro", "titreSombre": "Tema escuro" },
   "compte": {
@@ -331,7 +331,7 @@
     "cvAide": "PDF ou DOCX, 5 MB no máximo. Fica privado: só os administradores o podem ler.", "choisirFichier": "Escolher um ficheiro",
     "deposerLeCv": "Carregar o CV", "ongletPerso": "Identidade", "ongletPro": "Percurso", "ongletDomaines": "Áreas", "ongletPreferences": "Preferências",
     "ongletCv": "CV", "vosInfos": "Os seus dados", "vosInfosTexte": "{email}. Quanto mais completo for o perfil, mais certeiras serão as sugestões.",
-    "bienvenueTitre": "Bem-vindo à Label Collectes", "bienvenueTexte": "Indique as suas áreas e os seus locais: as sugestões aparecerão em «Para si».",
+    "bienvenueTitre": "Bem-vindo à TenderScope", "bienvenueTexte": "Indique as suas áreas e os seus locais: as sugestões aparecerão em «Para si».",
     "enregistre": "Perfil guardado.", "cvDepose": "CV carregado.", "cvSupprime": "CV eliminado.", "cvChoisir": "Escolha um ficheiro PDF ou DOCX.",
     "sectionInconnue": "Secção desconhecida."
   },
@@ -394,7 +394,7 @@
     "ouvertes": "Abertas", "sous7": "Em 7 dias", "sources": "Fontes", "urgentesTitre": "Fecham em menos de 7 dias",
     "urgentesTexte": "{n} oportunidades fecham esta semana. Eis as mais próximas do prazo.", "toutes": "Todas as oportunidades",
     "aucuneUrgente": "Nenhuma oportunidade fecha nos próximos 7 dias.", "faqTitre": "Perguntas frequentes", "faqTexte": "O que deve saber antes de começar.",
-    "q1": "O que é a Label Collectes?",
+    "q1": "O que é a TenderScope?",
     "r1": "Uma vigilância de concursos e ofertas de emprego publicados por {sources} fontes: doadores, agências das Nações Unidas, ONG e portais nacionais de contratação pública. {total} oportunidades recolhidas até hoje, ordenadas por setor, país e prazo.",
     "q2": "Que oportunidades são mostradas aqui?", "r2": "As que fecham nos próximos 7 dias, da mais próxima à mais distante. O mapa mostra todas as oportunidades abertas por local.",
     "q3": "Como aceder aos anúncios oficiais?",

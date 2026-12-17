@@ -1,6 +1,6 @@
-# Label Collectes, frontend Next.js
+# TenderScope, frontend Next.js
 
-L'interface de Label Collectes en Next.js 16 et shadcn/ui (Base UI), branchée sur l'API
+L'interface de TenderScope en Next.js 16 et shadcn/ui (Base UI), branchée sur l'API
 Django (`/api/v1/`, voir `../docs/endpoint.md`).
 
 ## Lancer

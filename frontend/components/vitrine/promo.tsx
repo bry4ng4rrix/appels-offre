@@ -286,7 +286,7 @@ function EnTeteEmail({ sujet, className = "", style }: { sujet: string; classNam
       <MarqueAO className="size-9 text-[0.8rem]" pastille="ring-popover" />
       <span className="min-w-0 flex-1">
         <span className="flex justify-between gap-2 text-sm font-medium">
-          Label Collectes <span className="font-normal text-muted-foreground tabular-nums">07:00</span>
+          TenderScope <span className="font-normal text-muted-foreground tabular-nums">07:00</span>
         </span>
         <span className="block truncate text-sm text-muted-foreground">{sujet}</span>
       </span>
@@ -402,7 +402,7 @@ function Courriel({
   style,
 }: {
   de: string
-  /** Visage de l'expediteur (les emails de Label Collectes portent la marque) */
+  /** Visage de l'expediteur (les emails de TenderScope portent la marque) */
   photo?: string
   sujet: string
   quand: string
@@ -442,10 +442,10 @@ function BoiteMail({ t, d }: { t: T; d: Dico }) {
       <Fenetre aria={e.aria} exemple={t.exemple} titre={e.boite} icone={<InboxIcon className="size-3.5" />}>
         <div className="grid md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
           <ul className="grid grid-cols-1 content-start divide-y border-b md:border-r md:border-b-0">
-            <Courriel label de="Label Collectes" sujet={d.vitrine.emailSujet} quand="07:00" nouveau={e.nouveau} className="pr-arrive" style={apres(1.1)} />
-            <Courriel label de="Label Collectes" sujet={e.sujetHier} quand={e.hier} className="pr-arrive" style={apres(0.6)} />
+            <Courriel label de="TenderScope" sujet={d.vitrine.emailSujet} quand="07:00" nouveau={e.nouveau} className="pr-arrive" style={apres(1.1)} />
+            <Courriel label de="TenderScope" sujet={e.sujetHier} quand={e.hier} className="pr-arrive" style={apres(0.6)} />
             <Courriel de={e.autre1} photo="/images/avatars/equipe.webp" sujet={e.autre1Sujet} quand={e.hier} />
-            <Courriel label de="Label Collectes" sujet={e.sujetLundi} quand={e.lundi} className="pr-arrive" style={apres(0.1)} />
+            <Courriel label de="TenderScope" sujet={e.sujetLundi} quand={e.lundi} className="pr-arrive" style={apres(0.1)} />
             <Courriel de={e.autre2} photo="/images/avatars/comptabilite.webp" sujet={e.autre2Sujet} quand={e.lundi} />
           </ul>
           <div className="pr-monte grid content-start gap-2.5 p-4 sm:p-5" style={apres(1.7)}>

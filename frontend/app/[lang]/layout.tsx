@@ -32,11 +32,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const d = DICOS[estLangue(lang) ? lang : "fr"]
   return {
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
-    title: { default: d.titres.site, template: "%s · Label Collectes" },
+    title: { default: d.titres.site, template: "%s · TenderScope" },
     description: d.titres.description,
     manifest: "/manifest.webmanifest",
     icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
-    openGraph: { type: "website", images: "/og.png", locale: d.locale.split("-u-")[0].replace("-", "_"), siteName: "Label Collectes" },
+    openGraph: { type: "website", images: "/og.png", locale: d.locale.split("-u-")[0].replace("-", "_"), siteName: "TenderScope" },
   }
 }
 

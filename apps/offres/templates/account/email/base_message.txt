@@ -5,6 +5,6 @@
 Nous restons à votre disposition pour toute question.
 
 Bien cordialement,
-L'équipe Label Collectes
+L'équipe TenderScope
 {{ site_url }}
 {% endautoescape %}

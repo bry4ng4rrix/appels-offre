@@ -15,7 +15,7 @@ export function ApercuEmail({ libelle, sujet, prefixe }: { libelle: string; suje
         <MarqueAO className="size-9 text-[0.8rem]" pastille="ring-background" />
         <div className="min-w-0 flex-1">
           <p className="flex justify-between text-sm font-medium">
-            Label Collectes <span className="font-normal text-muted-foreground tabular-nums">07:00</span>
+            TenderScope <span className="font-normal text-muted-foreground tabular-nums">07:00</span>
           </p>
           <p className="truncate text-sm text-muted-foreground">{sujet}</p>
         </div>

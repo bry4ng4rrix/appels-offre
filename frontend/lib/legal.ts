@@ -27,7 +27,7 @@ const E = EDITEUR.email
 const FR: Record<DocLegal, Contenu> = {
   confidentialite: {
     titre: "Politique de confidentialité",
-    intro: `Label Collectes est un service de Label Technology. Cette page explique quelles données nous gardons, pourquoi, combien de temps, et comment exercer vos droits. Pour toute question : ${E}.`,
+    intro: `TenderScope est un service de Label Technology. Cette page explique quelles données nous gardons, pourquoi, combien de temps, et comment exercer vos droits. Pour toute question : ${E}.`,
     sections: [
       {
         titre: "Données que nous collectons",
@@ -84,12 +84,12 @@ const FR: Record<DocLegal, Contenu> = {
   },
   conditions: {
     titre: "Conditions d'utilisation et de vente",
-    intro: `Ces conditions s'appliquent à toute utilisation de Label Collectes et à tout achat d'une formule. Créer un compte ou payer une formule vaut acceptation. Contact : ${E}.`,
+    intro: `Ces conditions s'appliquent à toute utilisation de TenderScope et à tout achat d'une formule. Créer un compte ou payer une formule vaut acceptation. Contact : ${E}.`,
     sections: [
       {
         titre: "Le service",
         texte: [
-          "Label Collectes rassemble des appels d'offres et des offres d'emploi publiés par des bailleurs, des agences des Nations unies, des ONG et des portails de marchés publics, et les trie par secteur, pays et date limite.",
+          "TenderScope rassemble des appels d'offres et des offres d'emploi publiés par des bailleurs, des agences des Nations unies, des ONG et des portails de marchés publics, et les trie par secteur, pays et date limite.",
           "Chercher, filtrer, lire les fiches et ouvrir les annonces officielles est gratuit. Les formules payantes concernent les emails d'alertes.",
         ],
       },
@@ -155,7 +155,7 @@ const FR: Record<DocLegal, Contenu> = {
       {
         titre: "Propriété intellectuelle",
         texte: [
-          "La marque Label Collectes, le site et ses textes appartiennent à Label Technology. Les annonces restent la propriété de leurs auteurs ; les liens renvoient vers les publications officielles.",
+          "La marque TenderScope, le site et ses textes appartiennent à Label Technology. Les annonces restent la propriété de leurs auteurs ; les liens renvoient vers les publications officielles.",
           "Photos : Unsplash (licence Unsplash).",
         ],
       },
@@ -166,7 +166,7 @@ const FR: Record<DocLegal, Contenu> = {
 const EN: Record<DocLegal, Contenu> = {
   confidentialite: {
     titre: "Privacy policy",
-    intro: `Label Collectes is a service of Label Technology. This page explains what data we keep, why, for how long, and how to exercise your rights. Questions: ${E}.`,
+    intro: `TenderScope is a service of Label Technology. This page explains what data we keep, why, for how long, and how to exercise your rights. Questions: ${E}.`,
     sections: [
       {
         titre: "Data we collect",
@@ -223,12 +223,12 @@ const EN: Record<DocLegal, Contenu> = {
   },
   conditions: {
     titre: "Terms of use and sale",
-    intro: `These terms apply to any use of Label Collectes and any plan purchase. Creating an account or paying for a plan means you accept them. Contact: ${E}. The French version prevails.`,
+    intro: `These terms apply to any use of TenderScope and any plan purchase. Creating an account or paying for a plan means you accept them. Contact: ${E}. The French version prevails.`,
     sections: [
       {
         titre: "The service",
         texte: [
-          "Label Collectes gathers tenders and job offers published by donors, United Nations agencies, NGOs and public procurement portals, sorted by sector, country and deadline.",
+          "TenderScope gathers tenders and job offers published by donors, United Nations agencies, NGOs and public procurement portals, sorted by sector, country and deadline.",
           "Searching, filtering, reading offer pages and opening official notices is free. Paid plans are for alert emails.",
         ],
       },
@@ -294,7 +294,7 @@ const EN: Record<DocLegal, Contenu> = {
       {
         titre: "Intellectual property",
         texte: [
-          "The Label Collectes brand, the site and its texts belong to Label Technology. Notices remain the property of their authors; links lead to the official publications.",
+          "The TenderScope brand, the site and its texts belong to Label Technology. Notices remain the property of their authors; links lead to the official publications.",
           "Photos: Unsplash (Unsplash license).",
         ],
       },

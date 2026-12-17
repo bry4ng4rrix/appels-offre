@@ -9,7 +9,7 @@
   },
   "promo": {
     "titre": "Un monitoraggio che lavora per te",
-    "texte": "Label Collectes cerca, ordina e ti avvisa. Ecco cosa fa per te un account ogni giorno.",
+    "texte": "TenderScope cerca, ordina e ti avvisa. Ecco cosa fa per te un account ogni giorno.",
     "exemple": "Esempio",
     "avant": {
       "label": "Prima e dopo",
@@ -18,8 +18,8 @@
       "b1": "Basta decine di schede: tutto è in un solo posto.",
       "b2": "Le offerte arrivano a te, ordinate per il tuo profilo.",
       "b3": "Le scadenze in vista, prima che sia troppo tardi.",
-      "sans": "Senza Label Collectes",
-      "avec": "Con Label Collectes",
+      "sans": "Senza TenderScope",
+      "avec": "Con TenderScope",
       "citationSans": "«Cerco le mie opportunità a mano.»",
       "citationAvec": "«Ricevo e scopro opportunità adatte alle mie esigenze.»",
       "recherche": "gara pozzo Madagascar",
@@ -30,7 +30,7 @@
       "d5": "Dov'era quell'avviso?",
       "trie": "Ordinate per pertinenza, con la loro scadenza.",
       "ariaSans": "Esempio: un browser pieno di schede e note durante una ricerca manuale.",
-      "ariaAvec": "Esempio: una sola email di Label Collectes con tre offerte ordinate."
+      "ariaAvec": "Esempio: una sola email di TenderScope con tre offerte ordinate."
     },
     "email": {
       "label": "Email del giorno",
@@ -52,7 +52,7 @@
       "bonjour": "Ciao, ecco le offerte adatte al tuo profilo:",
       "consulter": "Vedi l'offerta",
       "toast": "Nuova email",
-      "aria": "Esempio: tre email di Label Collectes arrivano in una casella di posta; l'ultima elenca tre offerte con il loro punteggio e la loro scadenza.",
+      "aria": "Esempio: tre email di TenderScope arrivano in una casella di posta; l'ultima elenca tre offerte con il loro punteggio e la loro scadenza.",
       "o1": "Ripristino di 12 pozzi a Toliara",
       "o1Org": "Ministero dell'Acqua",
       "o2": "Formazione degli insegnanti della scuola primaria",
@@ -155,7 +155,7 @@
     },
     "langues": {
       "label": "{n} lingue",
-      "titre": "Label Collectes parla la tua lingua.",
+      "titre": "TenderScope parla la tua lingua.",
       "texte": "Scegli la tua lingua tra {n} nel menu Lingua. L'IA scrive il riassunto di ogni offerta nella lingua in cui leggi, qualunque sia la lingua dell'avviso.",
       "b1": "La tua scelta resta salvata da una visita all'altra.",
       "b2": "Un avviso in inglese, francese o portoghese, riassunto nella tua lingua.",
@@ -194,16 +194,16 @@
     "confidentialite": "Informativa sulla privacy", "conditions": "Condizioni d'uso e di vendita", "mentions": "Note legali",
     "accueil": "Home", "fiche": "Scheda dell'offerta", "offres": "Offerte", "pourVous": "Per te", "carte": "Mappa delle offerte", "profil": "Il mio profilo",
     "notifications": "Notifiche", "abonnement": "Abbonamento", "motDePasse": "Password", "taches": "Attività", "abonnements": "Abbonamenti",
-    "parametres": "Impostazioni", "defaut": "Label Collectes", "connexion": "Accedi", "inscription": "Crea un account", "oubli": "Password dimenticata",
-    "changerMdp": "Cambia la password", "accueilComplet": "Gare d'appalto internazionali in scadenza questa settimana · Label Collectes",
-    "site": "Label Collectes, il monitoraggio delle gare d'appalto",
+    "parametres": "Impostazioni", "defaut": "TenderScope", "connexion": "Accedi", "inscription": "Crea un account", "oubli": "Password dimenticata",
+    "changerMdp": "Cambia la password", "accueilComplet": "Gare d'appalto internazionali in scadenza questa settimana · TenderScope",
+    "site": "TenderScope, il monitoraggio delle gare d'appalto",
     "description": "Gare d'appalto e offerte di lavoro di donatori, Nazioni Unite, ONG e appalti pubblici, ordinate per settore, paese e scadenza."
   },
   "nav": {
     "accepter": "Continuando, accetti:",
     "principale": "Navigazione principale", "carte": "Mappa", "suivi": "Follow-up commerciale", "emailsRestants": "{n} email di avviso rimanenti", "emailsIllimites": "Email di avviso illimitate",
     "mesNotifications": "Le mie notifiche", "enAttente": "in attesa", "seConnecter": "Accedi", "creerCompte": "Crea un account",
-    "pied": "Label Collectes, il monitoraggio delle gare d'appalto di Label Technology.", "accueilLien": "Label Collectes, home"
+    "pied": "TenderScope, il monitoraggio delle gare d'appalto di Label Technology.", "accueilLien": "TenderScope, home"
   },
   "theme": { "clair": "Passa al tema chiaro", "sombre": "Passa al tema scuro", "titreClair": "Tema chiaro", "titreSombre": "Tema scuro" },
   "compte": {
@@ -331,7 +331,7 @@
     "cvAide": "PDF o DOCX, massimo 5 MB. Resta privato: solo gli amministratori possono leggerlo.", "choisirFichier": "Scegli un file",
     "deposerLeCv": "Carica il CV", "ongletPerso": "Identità", "ongletPro": "Percorso", "ongletDomaines": "Ambiti", "ongletPreferences": "Preferenze",
     "ongletCv": "CV", "vosInfos": "I tuoi dati", "vosInfosTexte": "{email}. Più il profilo è completo, più i suggerimenti sono precisi.",
-    "bienvenueTitre": "Benvenuto su Label Collectes", "bienvenueTexte": "Indica i tuoi ambiti e i tuoi luoghi: i suggerimenti compariranno in «Per te».",
+    "bienvenueTitre": "Benvenuto su TenderScope", "bienvenueTexte": "Indica i tuoi ambiti e i tuoi luoghi: i suggerimenti compariranno in «Per te».",
     "enregistre": "Profilo salvato.", "cvDepose": "CV caricato.", "cvSupprime": "CV eliminato.", "cvChoisir": "Scegli un file PDF o DOCX.",
     "sectionInconnue": "Sezione sconosciuta."
   },
@@ -394,7 +394,7 @@
     "ouvertes": "Aperte", "sous7": "Entro 7 giorni", "sources": "Fonti", "urgentesTitre": "In scadenza entro 7 giorni",
     "urgentesTexte": "{n} offerte scadono questa settimana. Ecco le più vicine alla scadenza.", "toutes": "Tutte le offerte",
     "aucuneUrgente": "Nessuna offerta scade nei prossimi 7 giorni.", "faqTitre": "Domande frequenti", "faqTexte": "Cosa sapere prima di iniziare.",
-    "q1": "Che cos'è Label Collectes?",
+    "q1": "Che cos'è TenderScope?",
     "r1": "Un monitoraggio delle gare d'appalto e delle offerte di lavoro pubblicate da {sources} fonti: donatori, agenzie delle Nazioni Unite, ONG e portali nazionali degli appalti pubblici. {total} offerte raccolte finora, ordinate per settore, paese e scadenza.",
     "q2": "Quali offerte sono mostrate qui?", "r2": "Quelle in scadenza nei prossimi 7 giorni, dalla più vicina alla più lontana. La mappa mostra tutte le offerte aperte per luogo.",
     "q3": "Come accedere ai bandi ufficiali?",

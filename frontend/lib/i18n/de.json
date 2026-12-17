@@ -9,7 +9,7 @@
   },
   "promo": {
     "titre": "Eine Beobachtung, die für Sie arbeitet",
-    "texte": "Label Collectes sucht, sortiert und benachrichtigt Sie. Das tut ein Konto jeden Tag für Sie.",
+    "texte": "TenderScope sucht, sortiert und benachrichtigt Sie. Das tut ein Konto jeden Tag für Sie.",
     "exemple": "Beispiel",
     "avant": {
       "label": "Vorher und nachher",
@@ -18,8 +18,8 @@
       "b1": "Schluss mit Dutzenden Tabs: Alles ist an einem Ort.",
       "b2": "Die Angebote kommen zu Ihnen, sortiert nach Ihrem Profil.",
       "b3": "Die Fristen im Blick, bevor es zu spät ist.",
-      "sans": "Ohne Label Collectes",
-      "avec": "Mit Label Collectes",
+      "sans": "Ohne TenderScope",
+      "avec": "Mit TenderScope",
       "citationSans": "„Ich suche meine Chancen von Hand.“",
       "citationAvec": "„Ich erhalte und entdecke Chancen, die zu mir passen.“",
       "recherche": "Ausschreibung Brunnen Madagaskar",
@@ -30,7 +30,7 @@
       "d5": "Wo war diese Ausschreibung?",
       "trie": "Nach Relevanz sortiert, mit ihrer Frist.",
       "ariaSans": "Beispiel: ein Browser voller Tabs und Notizen bei einer manuellen Suche.",
-      "ariaAvec": "Beispiel: eine einzige E-Mail von Label Collectes mit drei sortierten Angeboten."
+      "ariaAvec": "Beispiel: eine einzige E-Mail von TenderScope mit drei sortierten Angeboten."
     },
     "email": {
       "label": "E-Mail des Tages",
@@ -52,7 +52,7 @@
       "bonjour": "Hallo, hier sind die Angebote, die zu Ihrem Profil passen:",
       "consulter": "Angebot ansehen",
       "toast": "Neue E-Mail",
-      "aria": "Beispiel: Drei E-Mails von Label Collectes kommen in einem Posteingang an; die neueste listet drei Angebote mit Bewertung und Frist.",
+      "aria": "Beispiel: Drei E-Mails von TenderScope kommen in einem Posteingang an; die neueste listet drei Angebote mit Bewertung und Frist.",
       "o1": "Instandsetzung von 12 Bohrbrunnen in Toliara",
       "o1Org": "Wasserministerium",
       "o2": "Fortbildung von Grundschullehrkräften",
@@ -155,7 +155,7 @@
     },
     "langues": {
       "label": "{n} Sprachen",
-      "titre": "Label Collectes spricht Ihre Sprache.",
+      "titre": "TenderScope spricht Ihre Sprache.",
       "texte": "Wählen Sie Ihre Sprache aus {n} im Menü Sprache. Die KI schreibt die Zusammenfassung jedes Angebots in Ihrer Lesesprache, egal in welcher Sprache die Ausschreibung ist.",
       "b1": "Ihre Wahl bleibt von Besuch zu Besuch erhalten.",
       "b2": "Eine Ausschreibung auf Englisch, Französisch oder Portugiesisch, in Ihrer Sprache zusammengefasst.",
@@ -194,16 +194,16 @@
     "confidentialite": "Datenschutzerklärung", "conditions": "Nutzungs- und Verkaufsbedingungen", "mentions": "Impressum",
     "accueil": "Startseite", "fiche": "Angebotsdetails", "offres": "Angebote", "pourVous": "Für Sie", "carte": "Angebotskarte", "profil": "Mein Profil",
     "notifications": "Benachrichtigungen", "abonnement": "Abonnement", "motDePasse": "Passwort", "taches": "Aufgaben", "abonnements": "Abonnements",
-    "parametres": "Einstellungen", "defaut": "Label Collectes", "connexion": "Anmelden", "inscription": "Konto erstellen", "oubli": "Passwort vergessen",
-    "changerMdp": "Passwort ändern", "accueilComplet": "Internationale Ausschreibungen, die diese Woche enden · Label Collectes",
-    "site": "Label Collectes, die Ausschreibungsbeobachtung",
+    "parametres": "Einstellungen", "defaut": "TenderScope", "connexion": "Anmelden", "inscription": "Konto erstellen", "oubli": "Passwort vergessen",
+    "changerMdp": "Passwort ändern", "accueilComplet": "Internationale Ausschreibungen, die diese Woche enden · TenderScope",
+    "site": "TenderScope, die Ausschreibungsbeobachtung",
     "description": "Ausschreibungen und Stellenangebote von Gebern, Vereinten Nationen, NGOs und öffentlicher Beschaffung, sortiert nach Sektor, Land und Frist."
   },
   "nav": {
     "accepter": "Mit dem Fortfahren akzeptieren Sie:",
     "principale": "Hauptnavigation", "carte": "Karte", "suivi": "Vertriebsverfolgung", "emailsRestants": "Noch {n} Alarm-E-Mails", "emailsIllimites": "Unbegrenzte Alarm-E-Mails",
     "mesNotifications": "Meine Benachrichtigungen", "enAttente": "ausstehend", "seConnecter": "Anmelden", "creerCompte": "Konto erstellen",
-    "pied": "Label Collectes, die Ausschreibungsbeobachtung von Label Technology.", "accueilLien": "Label Collectes, Startseite"
+    "pied": "TenderScope, die Ausschreibungsbeobachtung von Label Technology.", "accueilLien": "TenderScope, Startseite"
   },
   "theme": { "clair": "Zum hellen Design wechseln", "sombre": "Zum dunklen Design wechseln", "titreClair": "Helles Design", "titreSombre": "Dunkles Design" },
   "compte": {
@@ -331,7 +331,7 @@
     "cvAide": "PDF oder DOCX, höchstens 5 MB. Er bleibt privat: Nur Administratoren können ihn lesen.", "choisirFichier": "Datei auswählen",
     "deposerLeCv": "Lebenslauf hochladen", "ongletPerso": "Identität", "ongletPro": "Werdegang", "ongletDomaines": "Fachgebiete", "ongletPreferences": "Einstellungen",
     "ongletCv": "Lebenslauf", "vosInfos": "Ihre Angaben", "vosInfosTexte": "{email}. Je vollständiger Ihr Profil, desto genauer Ihre Vorschläge.",
-    "bienvenueTitre": "Willkommen bei Label Collectes", "bienvenueTexte": "Geben Sie Ihre Fachgebiete und Orte an: Ihre Vorschläge erscheinen unter „Für Sie“.",
+    "bienvenueTitre": "Willkommen bei TenderScope", "bienvenueTexte": "Geben Sie Ihre Fachgebiete und Orte an: Ihre Vorschläge erscheinen unter „Für Sie“.",
     "enregistre": "Profil gespeichert.", "cvDepose": "Lebenslauf hochgeladen.", "cvSupprime": "Lebenslauf gelöscht.", "cvChoisir": "Wählen Sie eine PDF- oder DOCX-Datei.",
     "sectionInconnue": "Unbekannter Abschnitt."
   },
@@ -394,7 +394,7 @@
     "ouvertes": "Offen", "sous7": "In 7 Tagen", "sources": "Quellen", "urgentesTitre": "Enden in weniger als 7 Tagen",
     "urgentesTexte": "{n} Angebote enden diese Woche. Hier die, deren Frist am nächsten ist.", "toutes": "Alle Angebote",
     "aucuneUrgente": "In den nächsten 7 Tagen endet kein Angebot.", "faqTitre": "Häufige Fragen", "faqTexte": "Was Sie vor dem Start wissen sollten.",
-    "q1": "Was ist Label Collectes?",
+    "q1": "Was ist TenderScope?",
     "r1": "Eine Beobachtung von Ausschreibungen und Stellenangeboten aus {sources} Quellen: Geber, UN-Organisationen, NGOs und nationale Vergabeportale. Bisher {total} erfasste Angebote, sortiert nach Sektor, Land und Frist.",
     "q2": "Welche Angebote werden hier gezeigt?", "r2": "Die in den nächsten 7 Tagen endenden, vom nächsten bis zum fernsten. Die Karte zeigt alle offenen Angebote nach Ort.",
     "q3": "Wie erhalte ich Zugang zu den offiziellen Bekanntmachungen?",

@@ -9,7 +9,7 @@
   },
   "promo": {
     "titre": "Ufuatiliaji unaokufanyia kazi",
-    "texte": "Label Collectes hutafuta, hupanga na kukujulisha. Hivi ndivyo akaunti inavyokufanyia kila siku.",
+    "texte": "TenderScope hutafuta, hupanga na kukujulisha. Hivi ndivyo akaunti inavyokufanyia kila siku.",
     "exemple": "Mfano",
     "avant": {
       "label": "Kabla na baada",
@@ -18,8 +18,8 @@
       "b1": "Hakuna tena vichupo vingi: kila kitu kiko mahali pamoja.",
       "b2": "Fursa zinakujia, zimepangwa kulingana na wasifu wako.",
       "b3": "Tarehe za mwisho zinaonekana, kabla haijachelewa.",
-      "sans": "Bila Label Collectes",
-      "avec": "Na Label Collectes",
+      "sans": "Bila TenderScope",
+      "avec": "Na TenderScope",
       "citationSans": "“Natafuta fursa zangu kwa mkono.”",
       "citationAvec": "“Napokea na kugundua fursa zinazolingana na mahitaji yangu.”",
       "recherche": "zabuni kisima Madagaska",
@@ -30,7 +30,7 @@
       "d5": "Tangazo lile lilikuwa wapi?",
       "trie": "Zimepangwa kwa umuhimu, pamoja na tarehe ya mwisho.",
       "ariaSans": "Mfano: kivinjari kilichojaa vichupo na maelezo wakati wa utafutaji wa mkono.",
-      "ariaAvec": "Mfano: barua pepe moja ya Label Collectes yenye fursa tatu zilizopangwa."
+      "ariaAvec": "Mfano: barua pepe moja ya TenderScope yenye fursa tatu zilizopangwa."
     },
     "email": {
       "label": "Barua pepe ya siku",
@@ -52,7 +52,7 @@
       "bonjour": "Habari, hizi ndizo fursa zinazolingana na wasifu wako:",
       "consulter": "Tazama fursa",
       "toast": "Barua pepe mpya",
-      "aria": "Mfano: barua pepe tatu za Label Collectes zinafika kwenye kikasha; ya mwisho inaorodhesha fursa tatu pamoja na alama na tarehe ya mwisho.",
+      "aria": "Mfano: barua pepe tatu za TenderScope zinafika kwenye kikasha; ya mwisho inaorodhesha fursa tatu pamoja na alama na tarehe ya mwisho.",
       "o1": "Ukarabati wa visima 12 huko Toliara",
       "o1Org": "Wizara ya Maji",
       "o2": "Mafunzo ya walimu wa shule za msingi",
@@ -155,7 +155,7 @@
     },
     "langues": {
       "label": "Lugha {n}",
-      "titre": "Label Collectes inazungumza lugha yako.",
+      "titre": "TenderScope inazungumza lugha yako.",
       "texte": "Chagua lugha yako kati ya {n} kwenye menyu ya Lugha. AI huandika muhtasari wa kila fursa kwa lugha unayosoma, bila kujali lugha ya tangazo.",
       "b1": "Chaguo lako huhifadhiwa kutoka ziara moja hadi nyingine.",
       "b2": "Tangazo kwa Kiingereza, Kifaransa au Kireno, limefupishwa kwa lugha yako.",
@@ -194,16 +194,16 @@
     "confidentialite": "Sera ya faragha", "conditions": "Masharti ya matumizi na mauzo", "mentions": "Taarifa za kisheria",
     "accueil": "Mwanzo", "fiche": "Maelezo ya fursa", "offres": "Fursa", "pourVous": "Kwa ajili yako", "carte": "Ramani ya fursa", "profil": "Wasifu wangu",
     "notifications": "Arifa", "abonnement": "Usajili", "motDePasse": "Nenosiri", "taches": "Kazi", "abonnements": "Usajili",
-    "parametres": "Mipangilio", "defaut": "Label Collectes", "connexion": "Ingia", "inscription": "Fungua akaunti", "oubli": "Umesahau nenosiri",
-    "changerMdp": "Badilisha nenosiri", "accueilComplet": "Zabuni za kimataifa zinazofungwa wiki hii · Label Collectes",
-    "site": "Label Collectes, ufuatiliaji wa zabuni",
+    "parametres": "Mipangilio", "defaut": "TenderScope", "connexion": "Ingia", "inscription": "Fungua akaunti", "oubli": "Umesahau nenosiri",
+    "changerMdp": "Badilisha nenosiri", "accueilComplet": "Zabuni za kimataifa zinazofungwa wiki hii · TenderScope",
+    "site": "TenderScope, ufuatiliaji wa zabuni",
     "description": "Zabuni na nafasi za kazi kutoka kwa wafadhili, Umoja wa Mataifa, mashirika yasiyo ya kiserikali na ununuzi wa umma, zimepangwa kwa sekta, nchi na tarehe ya mwisho."
   },
   "nav": {
     "accepter": "Kwa kuendelea, unakubali:",
     "principale": "Urambazaji mkuu", "carte": "Ramani", "suivi": "Ufuatiliaji wa kibiashara", "emailsRestants": "Barua pepe {n} za tahadhari zimebaki", "emailsIllimites": "Barua pepe za tahadhari bila kikomo",
     "mesNotifications": "Arifa zangu", "enAttente": "zinasubiri", "seConnecter": "Ingia", "creerCompte": "Fungua akaunti",
-    "pied": "Label Collectes, ufuatiliaji wa zabuni wa Label Technology.", "accueilLien": "Label Collectes, mwanzo"
+    "pied": "TenderScope, ufuatiliaji wa zabuni wa Label Technology.", "accueilLien": "TenderScope, mwanzo"
   },
   "theme": { "clair": "Badili kwenda mandhari angavu", "sombre": "Badili kwenda mandhari meusi", "titreClair": "Mandhari angavu", "titreSombre": "Mandhari meusi" },
   "compte": {
@@ -331,7 +331,7 @@
     "cvAide": "PDF au DOCX, MB 5 zaidi. Inabaki ya faragha: wasimamizi pekee wanaweza kuisoma.", "choisirFichier": "Chagua faili",
     "deposerLeCv": "Pakia CV", "ongletPerso": "Utambulisho", "ongletPro": "Uzoefu", "ongletDomaines": "Nyanja", "ongletPreferences": "Mapendeleo",
     "ongletCv": "CV", "vosInfos": "Taarifa zako", "vosInfosTexte": "{email}. Kadiri wasifu wako unavyokamilika, ndivyo mapendekezo yanavyokuwa sahihi zaidi.",
-    "bienvenueTitre": "Karibu Label Collectes", "bienvenueTexte": "Weka nyanja na maeneo yako: mapendekezo yako yataonekana katika «Kwa ajili yako».",
+    "bienvenueTitre": "Karibu TenderScope", "bienvenueTexte": "Weka nyanja na maeneo yako: mapendekezo yako yataonekana katika «Kwa ajili yako».",
     "enregistre": "Wasifu umehifadhiwa.", "cvDepose": "CV imepakiwa.", "cvSupprime": "CV imefutwa.", "cvChoisir": "Chagua faili la PDF au DOCX.",
     "sectionInconnue": "Sehemu isiyojulikana."
   },
@@ -394,7 +394,7 @@
     "ouvertes": "Zilizo wazi", "sous7": "Ndani ya siku 7", "sources": "Vyanzo", "urgentesTitre": "Zinafungwa ndani ya siku 7",
     "urgentesTexte": "Fursa {n} zinafungwa wiki hii. Hizi ndizo zilizo karibu zaidi na tarehe ya mwisho.", "toutes": "Fursa zote",
     "aucuneUrgente": "Hakuna fursa inayofungwa ndani ya siku 7 zijazo.", "faqTitre": "Maswali ya mara kwa mara", "faqTexte": "Unachopaswa kujua kabla ya kuanza.",
-    "q1": "Label Collectes ni nini?",
+    "q1": "TenderScope ni nini?",
     "r1": "Ufuatiliaji wa zabuni na nafasi za kazi zinazochapishwa na vyanzo {sources}: wafadhili, mashirika ya Umoja wa Mataifa, mashirika yasiyo ya kiserikali na tovuti za kitaifa za ununuzi wa umma. Hadi sasa fursa {total} zimekusanywa, zimepangwa kwa sekta, nchi na tarehe ya mwisho.",
     "q2": "Ni fursa gani zinazoonyeshwa hapa?", "r2": "Zile zinazofungwa ndani ya siku 7 zijazo, kuanzia iliyo karibu zaidi hadi iliyo mbali zaidi. Ramani inaonyesha fursa zote zilizo wazi kwa mahali.",
     "q3": "Ninawezaje kufikia matangazo rasmi?",

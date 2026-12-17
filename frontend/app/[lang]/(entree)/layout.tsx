@@ -15,7 +15,7 @@ export default async function LayoutEntree({ children }: LayoutProps<"/[lang]">)
       <aside className="order-2 flex flex-col verre rounded-[34px] p-8 sm:p-10 lg:order-1">
         <Link href="/" className="flex items-center gap-3" aria-label={d.nav.accueilLien}>
           <MarqueAO className="size-11" />
-          <span className="text-lg font-medium">Label Collectes</span>
+          <span className="text-lg font-medium">TenderScope</span>
         </Link>
         <h2 className="mt-10 max-w-md text-3xl leading-tight font-light tracking-tight text-balance sm:text-4xl">
           {d.entree.accroche}
@@ -29,7 +29,7 @@ export default async function LayoutEntree({ children }: LayoutProps<"/[lang]">)
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-2.5 lg:hidden" aria-label={d.nav.accueilLien}>
             <MarqueAO />
-            <span className="font-medium">Label Collectes</span>
+            <span className="font-medium">TenderScope</span>
           </Link>
           <Suspense fallback={null}>
             <ChoixLangue className="ms-auto" />

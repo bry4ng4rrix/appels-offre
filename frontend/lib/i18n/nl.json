@@ -9,7 +9,7 @@
   },
   "promo": {
     "titre": "Een monitoring die voor u werkt",
-    "texte": "Label Collectes zoekt, sorteert en waarschuwt u. Dit doet een account elke dag voor u.",
+    "texte": "TenderScope zoekt, sorteert en waarschuwt u. Dit doet een account elke dag voor u.",
     "exemple": "Voorbeeld",
     "avant": {
       "label": "Voor en na",
@@ -18,8 +18,8 @@
       "b1": "Geen tientallen tabbladen meer: alles staat op één plek.",
       "b2": "De aanbestedingen komen naar u toe, gesorteerd op uw profiel.",
       "b3": "De deadlines in zicht, voordat het te laat is.",
-      "sans": "Zonder Label Collectes",
-      "avec": "Met Label Collectes",
+      "sans": "Zonder TenderScope",
+      "avec": "Met TenderScope",
       "citationSans": "‘Ik zoek mijn kansen met de hand.’",
       "citationAvec": "‘Ik ontvang en ontdek kansen die bij mij passen.’",
       "recherche": "aanbesteding waterput Madagaskar",
@@ -30,7 +30,7 @@
       "d5": "Waar stond die aankondiging?",
       "trie": "Gesorteerd op relevantie, met hun deadline.",
       "ariaSans": "Voorbeeld: een browser vol tabbladen en notities tijdens handmatig zoeken.",
-      "ariaAvec": "Voorbeeld: één e-mail van Label Collectes met drie gesorteerde aanbestedingen."
+      "ariaAvec": "Voorbeeld: één e-mail van TenderScope met drie gesorteerde aanbestedingen."
     },
     "email": {
       "label": "E-mail van de dag",
@@ -52,7 +52,7 @@
       "bonjour": "Hallo, dit zijn de aanbestedingen die bij uw profiel passen:",
       "consulter": "Aanbesteding bekijken",
       "toast": "Nieuwe e-mail",
-      "aria": "Voorbeeld: drie e-mails van Label Collectes komen binnen in een inbox; de laatste noemt drie aanbestedingen met hun score en deadline.",
+      "aria": "Voorbeeld: drie e-mails van TenderScope komen binnen in een inbox; de laatste noemt drie aanbestedingen met hun score en deadline.",
       "o1": "Herstel van 12 boorputten in Toliara",
       "o1Org": "Ministerie van Water",
       "o2": "Opleiding van leraren basisonderwijs",
@@ -155,7 +155,7 @@
     },
     "langues": {
       "label": "{n} talen",
-      "titre": "Label Collectes spreekt uw taal.",
+      "titre": "TenderScope spreekt uw taal.",
       "texte": "Kies uw taal uit {n} in het menu Taal. De AI schrijft de samenvatting van elke aanbesteding in de taal waarin u leest, in welke taal de aankondiging ook is.",
       "b1": "Uw keuze blijft bewaard van bezoek tot bezoek.",
       "b2": "Een aankondiging in het Engels, Frans of Portugees, samengevat in uw taal.",
@@ -194,16 +194,16 @@
     "confidentialite": "Privacybeleid", "conditions": "Gebruiks- en verkoopvoorwaarden", "mentions": "Juridische informatie",
     "accueil": "Home", "fiche": "Details van de aanbieding", "offres": "Aanbiedingen", "pourVous": "Voor u", "carte": "Kaart van de aanbiedingen", "profil": "Mijn profiel",
     "notifications": "Meldingen", "abonnement": "Abonnement", "motDePasse": "Wachtwoord", "taches": "Taken", "abonnements": "Abonnementen",
-    "parametres": "Instellingen", "defaut": "Label Collectes", "connexion": "Inloggen", "inscription": "Account aanmaken", "oubli": "Wachtwoord vergeten",
-    "changerMdp": "Wachtwoord wijzigen", "accueilComplet": "Internationale aanbestedingen die deze week sluiten · Label Collectes",
-    "site": "Label Collectes, het volgen van aanbestedingen",
+    "parametres": "Instellingen", "defaut": "TenderScope", "connexion": "Inloggen", "inscription": "Account aanmaken", "oubli": "Wachtwoord vergeten",
+    "changerMdp": "Wachtwoord wijzigen", "accueilComplet": "Internationale aanbestedingen die deze week sluiten · TenderScope",
+    "site": "TenderScope, het volgen van aanbestedingen",
     "description": "Aanbestedingen en vacatures van donoren, de Verenigde Naties, ngo's en overheidsopdrachten, gesorteerd op sector, land en deadline."
   },
   "nav": {
     "accepter": "Door verder te gaan, accepteert u:",
     "principale": "Hoofdnavigatie", "carte": "Kaart", "suivi": "Commerciële opvolging", "emailsRestants": "Nog {n} waarschuwingsmails", "emailsIllimites": "Onbeperkte waarschuwingsmails",
     "mesNotifications": "Mijn meldingen", "enAttente": "in behandeling", "seConnecter": "Inloggen", "creerCompte": "Account aanmaken",
-    "pied": "Label Collectes, het volgen van aanbestedingen door Label Technology.", "accueilLien": "Label Collectes, home"
+    "pied": "TenderScope, het volgen van aanbestedingen door Label Technology.", "accueilLien": "TenderScope, home"
   },
   "theme": { "clair": "Naar licht thema", "sombre": "Naar donker thema", "titreClair": "Licht thema", "titreSombre": "Donker thema" },
   "compte": {
@@ -331,7 +331,7 @@
     "cvAide": "PDF of DOCX, maximaal 5 MB. Het blijft privé: alleen beheerders kunnen het lezen.", "choisirFichier": "Een bestand kiezen",
     "deposerLeCv": "Cv uploaden", "ongletPerso": "Identiteit", "ongletPro": "Loopbaan", "ongletDomaines": "Vakgebieden", "ongletPreferences": "Voorkeuren",
     "ongletCv": "Cv", "vosInfos": "Uw gegevens", "vosInfosTexte": "{email}. Hoe vollediger uw profiel, hoe beter uw suggesties.",
-    "bienvenueTitre": "Welkom bij Label Collectes", "bienvenueTexte": "Geef uw vakgebieden en plaatsen op: uw suggesties verschijnen onder „Voor u”.",
+    "bienvenueTitre": "Welkom bij TenderScope", "bienvenueTexte": "Geef uw vakgebieden en plaatsen op: uw suggesties verschijnen onder „Voor u”.",
     "enregistre": "Profiel opgeslagen.", "cvDepose": "Cv geüpload.", "cvSupprime": "Cv verwijderd.", "cvChoisir": "Kies een PDF- of DOCX-bestand.",
     "sectionInconnue": "Onbekende sectie."
   },
@@ -394,7 +394,7 @@
     "ouvertes": "Open", "sous7": "Binnen 7 dagen", "sources": "Bronnen", "urgentesTitre": "Sluiten binnen 7 dagen",
     "urgentesTexte": "{n} aanbiedingen sluiten deze week. Dit zijn de aanbiedingen die het dichtst bij hun deadline zitten.", "toutes": "Alle aanbiedingen",
     "aucuneUrgente": "Geen enkele aanbieding sluit in de komende 7 dagen.", "faqTitre": "Veelgestelde vragen", "faqTexte": "Wat u moet weten voordat u begint.",
-    "q1": "Wat is Label Collectes?",
+    "q1": "Wat is TenderScope?",
     "r1": "Het volgen van aanbestedingen en vacatures uit {sources} bronnen: donoren, VN-organisaties, ngo's en nationale aanbestedingsportalen. Tot nu toe {total} aanbiedingen verzameld, gesorteerd op sector, land en deadline.",
     "q2": "Welke aanbiedingen staan hier?", "r2": "Die in de komende 7 dagen sluiten, van de dichtstbijzijnde tot de verste. De kaart toont alle open aanbiedingen per plaats.",
     "q3": "Hoe krijg ik toegang tot de officiële aankondigingen?",

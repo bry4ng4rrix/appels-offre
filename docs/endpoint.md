@@ -1,4 +1,4 @@
-# Endpoints — Label Collectes
+# Endpoints — TenderScope
 
 Serveur : `http://157.173.103.147:8001` (en local : `http://localhost:8000`).
 

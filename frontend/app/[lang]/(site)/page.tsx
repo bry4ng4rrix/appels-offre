@@ -48,8 +48,8 @@ const SITE = process.env.SITE_URL ?? "http://localhost:3000"
 const DONNEES = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": `${SITE}/#organisation`, name: "Label Collectes", url: SITE, logo: `${SITE}/logo-label-encre.png`, email: "contact@labeltechnology.mg" },
-    { "@type": "WebSite", name: "Label Collectes", url: SITE, inLanguage: LANGUES, publisher: { "@id": `${SITE}/#organisation` } },
+    { "@type": "Organization", "@id": `${SITE}/#organisation`, name: "TenderScope", url: SITE, logo: `${SITE}/logo-label-encre.png`, email: "contact@labeltechnology.mg" },
+    { "@type": "WebSite", name: "TenderScope", url: SITE, inLanguage: LANGUES, publisher: { "@id": `${SITE}/#organisation` } },
   ],
 }).replace(/</g, "\\u003c")
 

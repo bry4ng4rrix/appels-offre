@@ -1,5 +1,5 @@
 {% extends "account/email/base_message.txt" %}
-{% block content %}{% autoescape off %}Nous vous remercions de votre inscription sur Label Collectes, la plateforme de veille des appels d'offres et des offres d'emploi.
+{% block content %}{% autoescape off %}Nous vous remercions de votre inscription sur TenderScope, la plateforme de veille des appels d'offres et des offres d'emploi.
 
 Afin d'activer votre compte, nous vous prions de bien vouloir confirmer votre adresse email ({{ email }}) en cliquant sur le lien ci-dessous :
 

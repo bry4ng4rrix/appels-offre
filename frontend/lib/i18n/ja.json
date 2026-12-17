@@ -9,7 +9,7 @@
   },
   "promo": {
     "titre": "あなたのために働く案件ウォッチ",
-    "texte": "Label Collectes が探し、並べ替え、お知らせします。アカウントが毎日あなたのためにしていることです。",
+    "texte": "TenderScope が探し、並べ替え、お知らせします。アカウントが毎日あなたのためにしていることです。",
     "exemple": "例",
     "avant": {
       "label": "導入前と導入後",
@@ -18,8 +18,8 @@
       "b1": "何十ものタブはもう不要。すべてが一か所に。",
       "b2": "案件がプロフィール順に並んで届きます。",
       "b3": "締切が手遅れになる前に見えます。",
-      "sans": "Label Collectes なし",
-      "avec": "Label Collectes あり",
+      "sans": "TenderScope なし",
+      "avec": "TenderScope あり",
       "citationSans": "「案件を手作業で探しています。」",
       "citationAvec": "「自分に合った案件を受け取り、見つけています。」",
       "recherche": "入札 井戸 マダガスカル",
@@ -30,7 +30,7 @@
       "d5": "あの公告はどこだった？",
       "trie": "関連度順、締切つき。",
       "ariaSans": "例：手作業の検索中、タブとメモであふれたブラウザ。",
-      "ariaAvec": "例：並べ替えた3件の案件が入った Label Collectes のメール1通。"
+      "ariaAvec": "例：並べ替えた3件の案件が入った TenderScope のメール1通。"
     },
     "email": {
       "label": "今日のメール",
@@ -52,7 +52,7 @@
       "bonjour": "こんにちは。プロフィールに合う案件はこちらです：",
       "consulter": "案件を見る",
       "toast": "新しいメール",
-      "aria": "例：受信トレイに Label Collectes のメールが3通届き、最後のメールにスコアと締切つきの案件が3件並んでいます。",
+      "aria": "例：受信トレイに TenderScope のメールが3通届き、最後のメールにスコアと締切つきの案件が3件並んでいます。",
       "o1": "トゥリアラの井戸12基の改修",
       "o1Org": "水資源省",
       "o2": "小学校教員の研修",
@@ -155,7 +155,7 @@
     },
     "langues": {
       "label": "{n} 言語",
-      "titre": "Label Collectes はあなたの言語を話します。",
+      "titre": "TenderScope はあなたの言語を話します。",
       "texte": "言語メニューの {n} 言語から選んでください。AI が各案件の要約を、公告の言語にかかわらず、あなたが読んでいる言語で書きます。",
       "b1": "選んだ言語は次回の訪問でも保持されます。",
       "b2": "英語、フランス語、ポルトガル語の公告も、あなたの言語で要約。",
@@ -194,16 +194,16 @@
     "confidentialite": "プライバシーポリシー", "conditions": "利用規約・販売条件", "mentions": "法的情報",
     "accueil": "ホーム", "fiche": "案件の詳細", "offres": "案件", "pourVous": "あなたへのおすすめ", "carte": "案件マップ", "profil": "マイプロフィール",
     "notifications": "通知", "abonnement": "プラン", "motDePasse": "パスワード", "taches": "タスク", "abonnements": "プラン管理",
-    "parametres": "設定", "defaut": "Label Collectes", "connexion": "ログイン", "inscription": "アカウント作成", "oubli": "パスワードを忘れた場合",
-    "changerMdp": "パスワードを変更", "accueilComplet": "今週締め切りの国際入札 · Label Collectes",
-    "site": "Label Collectes、入札情報モニタリング",
+    "parametres": "設定", "defaut": "TenderScope", "connexion": "ログイン", "inscription": "アカウント作成", "oubli": "パスワードを忘れた場合",
+    "changerMdp": "パスワードを変更", "accueilComplet": "今週締め切りの国際入札 · TenderScope",
+    "site": "TenderScope、入札情報モニタリング",
     "description": "ドナー、国連、NGO、公共調達の入札と求人を、分野・国・締め切り順に整理。"
   },
   "nav": {
     "accepter": "続行すると、以下に同意したことになります：",
     "principale": "メインナビゲーション", "carte": "マップ", "suivi": "営業フォロー", "emailsRestants": "通知メール残り {n} 通", "emailsIllimites": "通知メール無制限",
     "mesNotifications": "通知一覧", "enAttente": "保留中", "seConnecter": "ログイン", "creerCompte": "アカウント作成",
-    "pied": "Label Collectes、Label Technology による入札情報モニタリング。", "accueilLien": "Label Collectes、ホーム"
+    "pied": "TenderScope、Label Technology による入札情報モニタリング。", "accueilLien": "TenderScope、ホーム"
   },
   "theme": { "clair": "ライトテーマに切り替え", "sombre": "ダークテーマに切り替え", "titreClair": "ライトテーマ", "titreSombre": "ダークテーマ" },
   "compte": {
@@ -331,7 +331,7 @@
     "cvAide": "PDF または DOCX、最大 5 MB。非公開で、管理者のみが閲覧できます。", "choisirFichier": "ファイルを選ぶ",
     "deposerLeCv": "履歴書をアップロード", "ongletPerso": "基本情報", "ongletPro": "経歴", "ongletDomaines": "専門分野", "ongletPreferences": "希望条件",
     "ongletCv": "履歴書", "vosInfos": "あなたの情報", "vosInfosTexte": "{email}。プロフィールが充実するほど、おすすめの精度が上がります。",
-    "bienvenueTitre": "Label Collectes へようこそ", "bienvenueTexte": "専門分野と場所を入力すると、「あなたへのおすすめ」におすすめが表示されます。",
+    "bienvenueTitre": "TenderScope へようこそ", "bienvenueTexte": "専門分野と場所を入力すると、「あなたへのおすすめ」におすすめが表示されます。",
     "enregistre": "プロフィールを保存しました。", "cvDepose": "履歴書をアップロードしました。", "cvSupprime": "履歴書を削除しました。", "cvChoisir": "PDF または DOCX ファイルを選んでください。",
     "sectionInconnue": "不明なセクションです。"
   },
@@ -394,7 +394,7 @@
     "ouvertes": "受付中", "sous7": "7 日以内", "sources": "掲載元", "urgentesTitre": "7 日以内に締め切り",
     "urgentesTexte": "今週は {n} 件が締め切りです。締め切りが近い順に表示しています。", "toutes": "すべての案件",
     "aucuneUrgente": "今後 7 日以内に締め切りの案件はありません。", "faqTitre": "よくある質問", "faqTexte": "始める前に知っておきたいこと。",
-    "q1": "Label Collectes とは？",
+    "q1": "TenderScope とは？",
     "r1": "{sources} の掲載元が公開する入札と求人のモニタリングです。ドナー、国連機関、NGO、各国の公共調達ポータルが対象です。これまでに {total} 件を収集し、分野・国・締め切り順に整理しています。",
     "q2": "ここにはどの案件が表示されますか？", "r2": "今後 7 日以内に締め切りの案件を、締め切りが近い順に表示しています。マップでは受付中のすべての案件を場所別に確認できます。",
     "q3": "公式公告を見るには？",
