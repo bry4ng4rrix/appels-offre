@@ -2,13 +2,13 @@ import Image from "next/image"
 
 import { cn } from "@/lib/utils"
 
-/** La marque de l'app : « AO » sur fond sombre, avec la pastille rouge du favicon.
+/** La marque de l'app : « TS » (TenderScope) sur fond sombre, avec la pastille rouge du favicon.
  *  Elle s'inverse en theme sombre, comme le favicon. Le texte suit la taille de police du
  *  conteneur : une petite bulle passe par exemple className="size-7 text-[0.7rem]". */
 export function MarqueAO({ className, pastille = "ring-panneau" }: { className?: string; pastille?: string }) {
   return (
     <span className={cn("relative grid size-10 shrink-0 place-items-center rounded-full bg-primary text-[0.95rem] text-primary-foreground", className)}>
-      <span className="leading-none font-bold tracking-tight">AO</span>
+      <span className="leading-none font-bold tracking-tight">TS</span>
       <span className={cn("absolute top-[5%] end-[5%] size-1/4 rounded-full bg-[#dc2626] ring-2", pastille)} aria-hidden />
     </span>
   )
